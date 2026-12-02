@@ -6,12 +6,7 @@ automystics_hrms.brand = {
 	favicon: "/assets/automystics_hrms/images/automystics-favicon.svg",
 };
 
-frappe.ready(() => {
-	if (!frappe.boot || frappe.boot.developer_mode == null) return;
-	// Quick links into mobile ESS / persona home from Desk awesomebar shortcuts.
-	frappe.provide("frappe.ui.keys");
-});
-
+// Frappe Desk does not expose frappe.ready(); use app_ready instead.
 $(document).on("app_ready", () => {
 	if (frappe.user.has_role("Employee") || frappe.user.has_role("HR Admin")) {
 		frappe.ui.keys?.add_shortcut?.({
@@ -23,4 +18,3 @@ $(document).on("app_ready", () => {
 		});
 	}
 });
-
