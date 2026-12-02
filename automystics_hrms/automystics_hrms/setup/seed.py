@@ -19,6 +19,10 @@ def run() -> dict:
 	shift = _ensure_shift(company, holiday)
 	employees = _ensure_employees(company, dept, desig, holiday, shift)
 	_ensure_work_location(company)
+	_ensure_holiday_assignments(company, holiday, employees)
+	_ensure_fiscal_year(company)
+	structure = _ensure_salary_structure(company)
+	assignments = _ensure_salary_assignments(company, structure, employees)
 	return {
 		"company": company,
 		"department": dept,
@@ -26,6 +30,8 @@ def run() -> dict:
 		"holiday_list": holiday,
 		"shift": shift,
 		"employees": employees,
+		"salary_structure": structure,
+		"salary_assignments": assignments,
 	}
 
 
@@ -181,3 +187,157 @@ def _ensure_work_location(company: str) -> str:
 	)
 	doc.insert(ignore_permissions=True)
 	return doc.name
+
+
+def _ensure_holiday_assignments(company: str, holiday_list: str, employees: list[str]) -> None:
+	targets = [("Company", company), *[("Employee", e) for e in employees]]
+	for applicable_for, assigned_to in targets:
+		if frappe.db.exists("Holiday List Assignment", {"assigned_to": assigned_to, "docstatus": 1}):
+			continue
+		doc = frappe.get_doc(
+			{
+				"doctype": "Holiday List Assignment",
+				"applicable_for": applicable_for,
+				"assigned_to": assigned_to,
+				"holiday_list": holiday_list,
+				"from_date": f"{getdate(nowdate()).year}-01-01",
+			}
+		)
+		doc.insert(ignore_permissions=True)
+		doc.submit()
+
+
+def _ensure_fiscal_year(company: str) -> str:
+	year = getdate(nowdate()).year
+	if getdate(nowdate()).month >= 4:
+		name = f"{year}-{year + 1}"
+		start, end = f"{year}-04-01", f"{year + 1}-03-31"
+	else:
+		name = f"{year - 1}-{year}"
+		start, end = f"{year - 1}-04-01", f"{year}-03-31"
+
+	if not frappe.db.exists("Fiscal Year", name):
+		frappe.get_doc(
+			{
+				"doctype": "Fiscal Year",
+				"year": name,
+				"year_start_date": start,
+				"year_end_date": end,
+			}
+		).insert(ignore_permissions=True)
+
+	fy = frappe.get_doc("Fiscal Year", name)
+	linked = [row.company for row in (fy.companies or [])]
+	if company not in linked:
+		fy.append("companies", {"company": company})
+		fy.save(ignore_permissions=True)
+	return name
+
+
+def _ensure_salary_structure(company: str) -> str:
+	_ensure_component(
+		"Basic",
+		"B",
+		"Earning",
+		amount=30000,
+		depends_on_payment_days=1,
+		amount_based_on_formula=0,
+		is_tax_applicable=1,
+	)
+	_ensure_component(
+		"HRA",
+		"HRA",
+		"Earning",
+		formula="B * 0.4",
+		depends_on_payment_days=0,
+		amount_based_on_formula=1,
+		is_tax_applicable=1,
+	)
+	_ensure_component(
+		"Provident Fund",
+		"PF",
+		"Deduction",
+		formula="B * 0.12",
+		depends_on_payment_days=0,
+		amount_based_on_formula=1,
+		is_tax_applicable=0,
+	)
+
+	name = "Automystics Standard Monthly"
+	if frappe.db.exists("Salary Structure", name):
+		return name
+
+	doc = frappe.get_doc(
+		{
+			"doctype": "Salary Structure",
+			"name": name,
+			"company": company,
+			"is_active": "Yes",
+			"currency": "INR",
+			"payroll_frequency": "Monthly",
+			"earnings": [
+				{"salary_component": "Basic", "amount": 30000},
+				{"salary_component": "HRA", "amount_based_on_formula": 1, "formula": "B * 0.4"},
+			],
+			"deductions": [
+				{
+					"salary_component": "Provident Fund",
+					"amount_based_on_formula": 1,
+					"formula": "B * 0.12",
+				},
+			],
+		}
+	)
+	doc.insert(ignore_permissions=True)
+	doc.submit()
+	return doc.name
+
+
+def _ensure_component(name: str, abbr: str, typ: str, **kwargs) -> str:
+	if frappe.db.exists("Salary Component", name):
+		doc = frappe.get_doc("Salary Component", name)
+		changed = False
+		for key, value in kwargs.items():
+			if doc.get(key) != value:
+				doc.set(key, value)
+				changed = True
+		if changed:
+			doc.save(ignore_permissions=True)
+		return name
+	doc = frappe.get_doc(
+		{
+			"doctype": "Salary Component",
+			"salary_component": name,
+			"salary_component_abbr": abbr,
+			"type": typ,
+			**kwargs,
+		}
+	)
+	doc.insert(ignore_permissions=True)
+	return doc.name
+
+
+def _ensure_salary_assignments(company: str, structure: str, employees: list[str]) -> list[str]:
+	created = []
+	for employee in employees:
+		existing = frappe.db.exists(
+			"Salary Structure Assignment", {"employee": employee, "docstatus": 1}
+		)
+		if existing:
+			created.append(existing)
+			continue
+		doc = frappe.get_doc(
+			{
+				"doctype": "Salary Structure Assignment",
+				"employee": employee,
+				"salary_structure": structure,
+				"from_date": add_days(nowdate(), -60),
+				"company": company,
+				"currency": "INR",
+				"base": 30000,
+			}
+		)
+		doc.insert(ignore_permissions=True)
+		doc.submit()
+		created.append(doc.name)
+	return created

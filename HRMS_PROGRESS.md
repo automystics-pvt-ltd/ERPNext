@@ -32,12 +32,13 @@ Native DocTypes present and seeded: Employee, Department, Designation, Company, 
 
 Native: Employee Checkin, Attendance, Shift Assignment/Type, Leave Type/Allocation/Application. Custom: Attendance Correction Request + geofence.
 
-## Phase 4 — Payroll & India compliance (native installed; e2e payroll run pending)
+## Phase 4 — Payroll & India compliance (in progress)
 
-- `hrms` payroll DocTypes present (Salary Structure/Slip, Payroll Entry, Additional Salary, Gratuity, FnF)
-- `india_payroll` installed (PF/ESI/PT/LWF/TDS DocTypes)
+- `hrms` payroll DocTypes present; `india_payroll` installed
 - Duplicate payroll period guard in custom app
-- Full salary slip → JE → payment e2e still **pending** (needs structure assignment + accounts setup)
+- Seed now creates holiday assignments, fiscal year, salary components/structure/assignments
+- **Verified:** Salary Slip `Sal Slip/HR-EMP-00001/00001` submitted — Basic 30000 + HRA 12000 − PF 3600 → gross **42000**, net **38400**
+- Accounting JE via Payroll Entry / payment still pending (slip submit did not auto-create JE)
 
 ## Phase 5 — ESS / Expenses / Loans / Recruitment / Performance / Training / Assets / Exit
 
