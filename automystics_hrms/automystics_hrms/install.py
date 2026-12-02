@@ -22,6 +22,7 @@ def after_install() -> None:
 	ensure_role_permissions()
 	ensure_role_profiles()
 	ensure_checkin_custom_fields()
+	_ensure_workflows()
 	_ensure_branding_and_assets()
 	frappe.clear_cache()
 
@@ -31,7 +32,14 @@ def after_migrate() -> None:
 	ensure_role_permissions()
 	ensure_role_profiles()
 	ensure_checkin_custom_fields()
+	_ensure_workflows()
 	_ensure_branding_and_assets()
+
+
+def _ensure_workflows() -> None:
+	from automystics_hrms.setup.workflows import ensure_workflows
+
+	ensure_workflows()
 
 
 def _ensure_branding_and_assets() -> None:

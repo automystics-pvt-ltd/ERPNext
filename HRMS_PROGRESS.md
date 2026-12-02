@@ -25,8 +25,23 @@
 - Check-ins `EMP-CKIN-12-2026-000005/000006`
 - Payslip KPI ₹38,400 on Employee persona dashboard
 
+## Gap analysis pass (2026-12-02 IST)
+
+- [x] Application inventory + gap register (`HRMS_GAP_ANALYSIS.md`)
+- [x] Screen / functional / workflow / permission / responsive docs
+- [x] Fixed G-001 Shift Assignments + Attendance Present
+- [x] Fixed G-002 Leave / Correction / Expense workflows (`setup/workflows.py`)
+- [x] Fixed G-003 ESS OUT same-second timestamp nudge
+- [x] Automated gap test module `tests/test_gap_validation.py`
+- [ ] G-008 india_payroll statutory UI configuration
+- [ ] G-009 full User Permission packs + salary field permlevels
+- [ ] G-010 Payroll Entry approval workflow
+- [ ] G-011 ESS camera/profile upload
+- [ ] G-014 physical iOS/Android device farm
+
 ## Remaining
 
-- Company-wide Workflow documents + User Permission packs for dept isolation
+- User Permission packs for dept isolation + field permlevels
 - india_payroll statutory masters UI configuration
+- Payroll Entry approval workflow
 - Broader multi-device GUI video (iOS/Android real devices)

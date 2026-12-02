@@ -5,6 +5,8 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
+
 import frappe
 from frappe import _
 from frappe.utils import flt, get_datetime, getdate, now_datetime, today
@@ -178,12 +180,17 @@ def check_in_out(
 		if later_out:
 			frappe.throw(_("Already checked out."))
 
+	check_time = now_datetime()
+	# Native HRMS rejects IN/OUT with identical timestamps; nudge OUT by 1s when needed.
+	if log_type == "OUT" and last and get_datetime(check_time) <= get_datetime(last.time):
+		check_time = get_datetime(last.time) + timedelta(seconds=1)
+
 	doc = frappe.get_doc(
 		{
 			"doctype": "Employee Checkin",
 			"employee": employee,
 			"log_type": log_type,
-			"time": now_datetime(),
+			"time": check_time,
 			"device_id": f"ess:{device}:{browser}",
 			"latitude": latitude,
 			"longitude": longitude,
