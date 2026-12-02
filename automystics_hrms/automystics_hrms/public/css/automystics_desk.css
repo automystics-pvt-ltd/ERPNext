@@ -1,0 +1,23 @@
+/* Automystics Desk support styles
+ * Fixes Pilot lite-asset layouts where body stacks column-wise and
+ * list result containers collapse to zero height (KI-010).
+ */
+
+html body.full-width,
+html body {
+	flex-direction: row;
+}
+
+.list-paging-area .result-container,
+.result-container,
+.frappe-list .result-container {
+	height: auto !important;
+	min-height: 8rem;
+	overflow: visible !important;
+}
+
+/* Keep Automystics app mark crisp in the apps switcher */
+.app-logo img[src*="automystics-logo"],
+.apps-list img[src*="automystics-logo"] {
+	object-fit: contain;
+}

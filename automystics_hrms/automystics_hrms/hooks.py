@@ -4,6 +4,28 @@ app_publisher = "Automystics Pvt Ltd"
 app_description = "Automystics extensions for Frappe HR: roles, audit, location consent, FnF checklist, dashboards"
 app_email = "developers@automystics.com"
 app_license = "gpl-3.0"
+app_logo_url = "/assets/automystics_hrms/images/automystics-logo.svg"
+app_home = "/desk/hr-setup"
+
+add_to_apps_screen = [
+	{
+		"name": "automystics_hrms",
+		"logo": "/assets/automystics_hrms/images/automystics-logo.svg",
+		"title": "Automystics HRMS",
+		"route": app_home,
+		"setup_wizard_text": "Automystics HR extensions on native Frappe HR.",
+		"has_permission": "automystics_hrms.utils.check_app_permission",
+		"sequence_id": 3,
+	}
+]
+
+website_context = {
+	"favicon": "/assets/automystics_hrms/images/automystics-favicon.svg",
+	"splash_image": "/assets/automystics_hrms/images/automystics-logo.svg",
+}
+
+app_include_css = ["/assets/automystics_hrms/css/automystics_desk.css"]
+app_include_js = ["/assets/automystics_hrms/js/automystics_desk.js"]
 
 use_json_request_body = True
 

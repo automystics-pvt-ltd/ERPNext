@@ -54,6 +54,14 @@ Native: Employee Checkin, Attendance, Shift Assignment/Type, Leave Type/Allocati
 - Role Custom DocPerm matrix installed
 - Broader Desk dashboards + full permission matrix certification still in progress
 
+## Branding / public assets (2026-12-02 IST)
+
+- [x] Automystics logo, favicon, wordmark under `public/images/`
+- [x] `app_logo_url` + `add_to_apps_screen` + `website_context` favicon/splash
+- [x] Desk support CSS/JS includes (KI-010 list-view layout mitigation)
+- [x] `ensure_asset_links` salvages Pilot `dist/`-only asset dirs and relinks all app `public/` trees
+- [x] HTTP 200 for Frappe / ERPNext / HRMS / Automystics logos and Automystics CSS/JS
+
 ---
 
 ### Decisions

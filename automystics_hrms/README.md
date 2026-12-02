@@ -12,6 +12,15 @@ Custom Frappe app that **extends** Frappe HR (`hrms`) and India Payroll (`india_
 | `india_payroll` | PF, ESI, PT, LWF, TDS / tax regimes |
 | `automystics_hrms` | Roles, login audit, location consent + geofence, attendance corrections, exit clearance, duplicate payroll guard |
 
+## Branding & public assets
+
+- Logo: `/assets/automystics_hrms/images/automystics-logo.svg`
+- Favicon: `/assets/automystics_hrms/images/automystics-favicon.svg`
+- Wordmark: `/assets/automystics_hrms/images/automystics-wordmark.svg`
+- Desk support CSS/JS: `public/css/automystics_desk.css`, `public/js/automystics_desk.js`
+
+`after_install` / `after_migrate` call `automystics_hrms.setup.assets.ensure_asset_links` so Pilot lite installs that only unpack `dist/` still expose images and other public files under `/assets/<app>/…`.
+
 ## Install (Pilot)
 
 ```bash

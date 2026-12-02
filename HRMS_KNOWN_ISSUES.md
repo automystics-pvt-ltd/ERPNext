@@ -11,12 +11,12 @@
 
 | ID | Issue | Notes |
 |---|---|---|
-| KI-004 | Asset builds skipped on get-app (`--skip-assets`); CLI needs `assets` → `sites/assets` symlink for `assets.json` | Documented in seed/ops notes |
+| KI-004 | Asset builds skipped on get-app (`--skip-assets`); CLI needs `assets` → `sites/assets` symlink for `assets.json` | Documented in seed/ops notes; `automystics_hrms.setup.assets.ensure_asset_links` re-links each app `public/` (and salvages orphaned `dist/`) on install/migrate |
 | KI-006 | `Loan` / `Loan Application` DocTypes not in HRMS 17 | Use `Employee Advance` + `Salary Slip Loan`; install Frappe Lending if full loan lifecycle required |
 | KI-007 | india_payroll package version reports `16.0.1` on develop while targeting Frappe 17 | Monitor upstream versioning; app installed and DocTypes synced |
 | KI-008 | Full payroll e2e (structure → slip → JE → payment) not yet certified on this site | Next phase after COA/salary structure fixtures |
 | KI-009 | Pilot `systemctl` unavailable in this container | Existing MariaDB + systemctl shim + `mariadb_existing=true` |
-| KI-010 | Desk list views can render blank (body flex-direction / `.result-container` height 0) after skipped/partial asset install | Browser layout patches needed for demo; rebuild frappe assets with `pilot build --apps frappe`; root cause may be Desk CSS/layout regression under this Pilot lite asset link |
+| KI-010 | Desk list views can render blank (body flex-direction / `.result-container` height 0) after skipped/partial asset install | Mitigated via `automystics_desk.css` (`app_include_css`) + full `public/` asset relink so ERPNext/HR/Automystics logos and support files serve under `/assets/...` |
 
 ## Resolved
 

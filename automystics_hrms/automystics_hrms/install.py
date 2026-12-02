@@ -20,12 +20,21 @@ CUSTOM_ROLES = [
 def after_install() -> None:
 	ensure_roles()
 	ensure_role_permissions()
+	_ensure_branding_and_assets()
 	frappe.clear_cache()
 
 
 def after_migrate() -> None:
 	ensure_roles()
 	ensure_role_permissions()
+	_ensure_branding_and_assets()
+
+
+def _ensure_branding_and_assets() -> None:
+	from automystics_hrms.setup.assets import ensure_asset_links, ensure_website_branding
+
+	ensure_asset_links()
+	ensure_website_branding()
 
 
 def ensure_roles() -> None:
