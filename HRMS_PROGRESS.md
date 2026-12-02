@@ -44,8 +44,9 @@ Native: Employee Checkin, Attendance, Shift Assignment/Type, Leave Type/Allocati
 
 ## Phase 5 — ESS / Expenses / Loans / Recruitment / Performance / Training / Assets / Exit
 
-- Native DocTypes verified present except **Loan / Loan Application** (moved out of HRMS; use Employee Advance + Salary Slip Loan; full Lending app optional)
-- Exit Clearance Checklist custom layer on top of Employee Separation / FnF
+- Native DocTypes verified present except **Loan / Loan Application** (optional Lending app)
+- **Verified creates:** Expense Claim `HR-EXP-2026-00001`, Employee Advance `HR-EAD-2026-00001`, Job Opening `HR-OPN-2026-0001`, Training Program `Safety Induction`, Employee Separation `HR-EMP-SEP-2026-00001`, Exit Clearance Checklist
+- Desk UI demo recorded (`hrms-desk-demo.mp4`) — salary slip/net pay/JEs/corrections/locations confirmed visually
 
 ## Phase 6 — Dashboards / Notifications / Permission hardening / E2E certification
 

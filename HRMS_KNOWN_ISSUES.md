@@ -16,6 +16,7 @@
 | KI-007 | india_payroll package version reports `16.0.1` on develop while targeting Frappe 17 | Monitor upstream versioning; app installed and DocTypes synced |
 | KI-008 | Full payroll e2e (structure → slip → JE → payment) not yet certified on this site | Next phase after COA/salary structure fixtures |
 | KI-009 | Pilot `systemctl` unavailable in this container | Existing MariaDB + systemctl shim + `mariadb_existing=true` |
+| KI-010 | Desk list views can render blank (body flex-direction / `.result-container` height 0) after skipped/partial asset install | Browser layout patches needed for demo; rebuild frappe assets with `pilot build --apps frappe`; root cause may be Desk CSS/layout regression under this Pilot lite asset link |
 
 ## Resolved
 

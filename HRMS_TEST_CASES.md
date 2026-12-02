@@ -70,3 +70,16 @@ Results: `PASS` / `FAIL` / `BLOCKED` / `NOT RUN`
 | TC-C01 | Login creates Employee Login History row | PASS |
 | TC-C02 | Location check-in blocked without consent | NOT RUN (covered after consent path) |
 | TC-C03 | Location check-in outside geofence rejected | PASS |
+
+## Adjacent HR / ESS
+
+| ID | Case | Result |
+|---|---|---|
+| TC-X01 | Create Expense Claim with Travel type | PASS (HR-EXP-2026-00001) |
+| TC-X02 | Create Employee Advance | PASS (HR-EAD-2026-00001) |
+| TC-X03 | Create Job Opening | PASS (HR-OPN-2026-0001) |
+| TC-X04 | Create Training Program | PASS (Safety Induction) |
+| TC-X05 | Create Employee Separation | PASS (HR-EMP-SEP-2026-00001) |
+| TC-UI01 | Desk Employee list shows 2 employees | PASS |
+| TC-UI02 | Desk Salary Slip shows gross 42000 / net 38400 | PASS |
+| TC-UI03 | Desk Journal Entries ACC-JV-2026-00001/00002 | PASS |
