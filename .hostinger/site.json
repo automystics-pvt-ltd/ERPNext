@@ -7,34 +7,14 @@
   "vps_ipv6": "2a02:4780:41:32d2::1",
   "vps_plan": "KVM 4",
   "vps_template": "Ubuntu 24.04 with CloudPanel",
-  "cloudpanel": {
-    "site_user": "automystics-erp360",
-    "document_root": "/home/automystics-erp360/htdocs/erp360.automystics.tech",
-    "vhost": "/etc/nginx/sites-enabled/erp360.automystics.tech.conf",
-    "reverse_proxy_upstream": "http://127.0.0.1:8090",
-    "tls": "self-signed"
-  },
-  "erpnext": {
-    "status": "running",
-    "compose_path": "/opt/erp360/docker-compose.yml",
-    "image": "frappe/erpnext:v16.61.0",
-    "apps": ["frappe", "erpnext"],
-    "hrms": false,
-    "site_name": "erp360.automystics.tech",
-    "frontend_bind": "127.0.0.1:8090",
-    "credentials_file": "/root/erp360-credentials.txt"
-  },
-  "health": {
-    "https_status_code": 200,
-    "verified_at": "2026-12-02T13:57:00Z",
-    "verify_command": "curl -skI --resolve erp360.automystics.tech:443:76.13.4.214 https://erp360.automystics.tech/",
-    "x_page_name": "login"
-  },
+  "cloudpanel_username": "automystics-erp360",
+  "document_root": "/home/automystics-erp360/htdocs/erp360.automystics.tech",
   "shared_hosting": {
     "requested_username": "automystics-erp360",
+    "requested_document_root": "/home/automystics-erp360/htdocs/erp360.automystics.tech",
     "website_exists": false,
     "hosting_order_exists": false,
-    "note": "No shared hosting orders; runtime is VPS CloudPanel + Docker ERPNext."
+    "note": "Path is CloudPanel on VPS 1609330; no shared hosting order."
   },
   "dns": {
     "zone": "automystics.tech",
@@ -42,7 +22,24 @@
     "proposed_type": "A",
     "proposed_content": "76.13.4.214",
     "validated": true,
-    "applied": false,
-    "note": "Public DNS not modified in this run."
+    "applied": false
+  },
+  "runtime": {
+    "engine": "frappe_docker",
+    "compose_project": "erp360",
+    "compose_dir": "/opt/erp360/frappe_docker",
+    "frontend_bind": "127.0.0.1:8090",
+    "image": "frappe/erpnext:v16.61.0",
+    "apps": [
+      "frappe",
+      "erpnext",
+      "hrms"
+    ],
+    "versions": {
+      "frappe": "16.62.0",
+      "erpnext": "16.61.0",
+      "hrms": "16.60.1"
+    },
+    "status": "login_200"
   }
 }
