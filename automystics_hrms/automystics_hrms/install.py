@@ -1,0 +1,163 @@
+# Copyright (c) 2026, Automystics Pvt Ltd and contributors
+# License: GPL-3.0
+
+from __future__ import annotations
+
+import frappe
+
+
+CUSTOM_ROLES = [
+	"Super Admin",
+	"HR Admin",
+	"HR Executive",
+	"Payroll Admin",
+	"Finance Manager",
+	"Department Manager",
+	"Reporting Manager",
+]
+
+
+def after_install() -> None:
+	ensure_roles()
+	ensure_role_permissions()
+	frappe.clear_cache()
+
+
+def after_migrate() -> None:
+	ensure_roles()
+	ensure_role_permissions()
+
+
+def ensure_roles() -> None:
+	for role in CUSTOM_ROLES:
+		if frappe.db.exists("Role", role):
+			continue
+		frappe.get_doc({"doctype": "Role", "role_name": role, "desk_access": 1}).insert(
+			ignore_permissions=True
+		)
+
+
+def ensure_role_permissions() -> None:
+	"""Grant Automystics roles access to native + custom HR DocTypes."""
+	full = {"read": 1, "write": 1, "create": 1, "delete": 1, "submit": 1, "cancel": 1, "report": 1, "export": 1, "print": 1, "email": 1}
+	manage = {"read": 1, "write": 1, "create": 1, "submit": 1, "report": 1, "export": 1, "print": 1, "email": 1}
+	approve = {"read": 1, "write": 1, "submit": 1, "report": 1, "print": 1, "email": 1}
+	employee = {"read": 1, "write": 1, "create": 1, "report": 1, "print": 1}
+
+	matrix: dict[str, dict[str, dict]] = {
+		"HR Admin": {
+			"Employee": full,
+			"Attendance": full,
+			"Employee Checkin": full,
+			"Leave Application": full,
+			"Leave Allocation": full,
+			"Salary Structure": full,
+			"Salary Slip": full,
+			"Payroll Entry": full,
+			"Expense Claim": full,
+			"Employee Advance": full,
+			"Job Opening": full,
+			"Appraisal": full,
+			"Training Program": full,
+			"Employee Separation": full,
+			"Full and Final Statement": full,
+			"Employee Login History": {"read": 1, "report": 1, "export": 1, "print": 1},
+			"Employee Location Consent": full,
+			"Authorised Work Location": full,
+			"Attendance Correction Request": full,
+			"Exit Clearance Checklist": full,
+		},
+		"HR Executive": {
+			"Employee": manage,
+			"Attendance": manage,
+			"Employee Checkin": manage,
+			"Leave Application": manage,
+			"Leave Allocation": manage,
+			"Expense Claim": manage,
+			"Job Opening": manage,
+			"Job Applicant": manage,
+			"Attendance Correction Request": manage,
+			"Employee Login History": {"read": 1, "report": 1, "print": 1},
+		},
+		"Payroll Admin": {
+			"Salary Structure": full,
+			"Salary Structure Assignment": full,
+			"Salary Slip": full,
+			"Payroll Entry": full,
+			"Additional Salary": full,
+			"Employee Advance": manage,
+			"Full and Final Statement": full,
+			"Gratuity": full,
+		},
+		"Finance Manager": {
+			"Salary Slip": approve,
+			"Payroll Entry": approve,
+			"Expense Claim": approve,
+			"Employee Advance": approve,
+			"Journal Entry": approve,
+			"Payment Entry": approve,
+		},
+		"Department Manager": {
+			"Attendance": approve,
+			"Leave Application": approve,
+			"Expense Claim": approve,
+			"Attendance Correction Request": approve,
+			"Appraisal": manage,
+		},
+		"Reporting Manager": {
+			"Attendance": approve,
+			"Leave Application": approve,
+			"Expense Claim": approve,
+			"Attendance Correction Request": approve,
+		},
+		"Employee": {
+			"Employee Login History": {"read": 1, "print": 1},
+			"Employee Location Consent": employee,
+			"Attendance Correction Request": employee,
+			"Exit Clearance Checklist": {"read": 1, "print": 1},
+			"Authorised Work Location": {"read": 1},
+		},
+		"Super Admin": {
+			"Employee": full,
+			"Payroll Entry": full,
+			"Salary Slip": full,
+			"Employee Login History": full,
+		},
+	}
+
+	for role, doctypes in matrix.items():
+		for doctype, perms in doctypes.items():
+			if not frappe.db.exists("DocType", doctype):
+				continue
+			_ensure_custom_perm(doctype, role, perms)
+
+
+def _ensure_custom_perm(doctype: str, role: str, perms: dict) -> None:
+	if frappe.db.exists("DocPerm", {"parent": doctype, "role": role, "permlevel": 0}):
+		return
+	if frappe.db.exists("Custom DocPerm", {"parent": doctype, "role": role, "permlevel": 0}):
+		return
+	doc = frappe.get_doc(
+		{
+			"doctype": "Custom DocPerm",
+			"parent": doctype,
+			"parenttype": "DocType",
+			"parentfield": "permissions",
+			"role": role,
+			"permlevel": 0,
+			"read": perms.get("read", 0),
+			"write": perms.get("write", 0),
+			"create": perms.get("create", 0),
+			"delete": perms.get("delete", 0),
+			"submit": perms.get("submit", 0),
+			"cancel": perms.get("cancel", 0),
+			"amend": perms.get("amend", 0),
+			"report": perms.get("report", 0),
+			"export": perms.get("export", 0),
+			"import": perms.get("import", 0),
+			"share": perms.get("share", 0),
+			"print": perms.get("print", 0),
+			"email": perms.get("email", 0),
+		}
+	)
+	doc.insert(ignore_permissions=True)

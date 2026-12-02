@@ -1,0 +1,69 @@
+# HRMS Test Cases
+
+Format: `TC-ID` | precondition | steps | expected | result
+
+Results: `PASS` / `FAIL` / `BLOCKED` / `NOT RUN`
+
+## Platform
+
+| ID | Case | Result |
+|---|---|---|
+| TC-P01 | Bench lists apps: frappe, erpnext, hrms, india_payroll, automystics_hrms | PASS |
+| TC-P02 | Site migrate completes without error | PASS |
+| TC-P03 | Login as Administrator succeeds | NOT RUN |
+
+## Employee & org
+
+| ID | Case | Result |
+|---|---|---|
+| TC-E01 | Create Employee with company, dept, designation, reports_to | PASS (seed; reports_to pending) |
+| TC-E02 | Employee without permission cannot read another employee salary | NOT RUN |
+| TC-E03 | Promotion updates designation and retains history | NOT RUN |
+| TC-E04 | Transfer changes department with workflow approval | NOT RUN |
+| TC-E05 | Separation sets status Left and blocks new attendance | NOT RUN |
+
+## Attendance & leave
+
+| ID | Case | Result |
+|---|---|---|
+| TC-A01 | Check-in / check-out creates Employee Checkin | PASS |
+| TC-A02 | Auto attendance marks Present for valid shift | NOT RUN |
+| TC-A03 | Late arrival flagged per shift tolerance | NOT RUN |
+| TC-A04 | Missing punch correction requires approval | PASS (submit creates checkin) |
+| TC-L01 | Leave allocation increases balance | PASS |
+| TC-L02 | Leave application reduces balance on Approve | NOT RUN (draft created) |
+| TC-L03 | LOP leave reduces payable days on Salary Slip | NOT RUN |
+| TC-L04 | Leave encashment posts earning component | NOT RUN |
+
+## Payroll & statutory
+
+| ID | Case | Result |
+|---|---|---|
+| TC-Pay01 | Assign salary structure; create Payroll Entry for period | NOT RUN |
+| TC-Pay02 | Mid-month joiner gets pro-rated earnings | NOT RUN |
+| TC-Pay03 | Mid-month exit gets pro-rated + FnF components | NOT RUN |
+| TC-Pay04 | PF employee + employer within wage ceiling | NOT RUN |
+| TC-Pay05 | ESI skipped when gross above threshold | NOT RUN |
+| TC-Pay06 | PT applied for configured state slab | NOT RUN |
+| TC-Pay07 | LWF applied at correct frequency | NOT RUN |
+| TC-Pay08 | New vs old tax regime changes TDS | NOT RUN |
+| TC-Pay09 | Re-submit same Payroll Entry does not duplicate GL | NOT RUN |
+| TC-Pay10 | Loan installment appears as deduction | NOT RUN |
+| TC-Pay11 | Payslip PDF generates; email queue receives message | NOT RUN |
+
+## Permissions
+
+| ID | Case | Result |
+|---|---|---|
+| TC-Sec01 | Employee role: only own Leave/Attendance/Expense | NOT RUN |
+| TC-Sec02 | Reporting Manager: direct reports only | NOT RUN |
+| TC-Sec03 | Payroll Admin: salary fields visible; Employee: hidden | NOT RUN |
+| TC-Sec04 | Cross-company document blocked by User Permission | NOT RUN |
+
+## Custom audit
+
+| ID | Case | Result |
+|---|---|---|
+| TC-C01 | Login creates Employee Login History row | PASS |
+| TC-C02 | Location check-in blocked without consent | NOT RUN (covered after consent path) |
+| TC-C03 | Location check-in outside geofence rejected | PASS |

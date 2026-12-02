@@ -1,0 +1,58 @@
+# HRMS Progress Log
+
+## Phase 0 — Environment analysis (complete)
+
+- [x] Identified sparse repo (islands only); no in-tree Python `erpnext` package
+- [x] Confirmed Frappe `17.0.0-dev` / ERPNext develop / HRMS `17.0.0-dev` / India Payroll `16.0.1` (develop)
+- [x] Started MariaDB 11.8.10 + Redis; Pilot bench `automystics-hrms` on `:8001`
+- [x] Site `hrms.localhost` with apps: frappe, erpnext, hrms, india_payroll, automystics_hrms
+- [x] Architecture / requirements / test / known-issues docs
+
+## Phase 1 — Custom app foundation (complete for gaps)
+
+- [x] Scaffold `automystics_hrms` (linked into this repo)
+- [x] Roles: Super Admin, HR Admin, HR Executive, Payroll Admin, Finance Manager, Department Manager, Reporting Manager (+ native HR/Employee/Payroll Manager)
+- [x] DocTypes: Employee Login History, Employee Location Consent, Authorised Work Location, Attendance Correction Request, Exit Clearance Checklist/Item
+- [x] Hooks: check-in geofence+consent, payroll overlap guard, login/logout audit, daily leave expiry mail
+- [x] Idempotent seed: company Automystics India Pvt Ltd, 2 employees, shift, holiday list, HQ geofence
+
+### Smoke evidence (2026-12-02 IST)
+
+- Consent submit → outside Delhi check-in **blocked**; Bengaluru HQ check-in **allowed**
+- Attendance Correction Request submit → Employee Checkin created
+- Leave Allocation + Leave Application draft (1 day)
+- Exit Clearance Checklist submitted
+- Login History row written
+
+## Phase 2 — Organisation & Employee (native verified)
+
+Native DocTypes present and seeded: Employee, Department, Designation, Company, Holiday List, Shift Type, Employee Onboarding/Promotion/Transfer/Separation.
+
+## Phase 3 — Attendance, Shifts, Leave (native + custom corrections)
+
+Native: Employee Checkin, Attendance, Shift Assignment/Type, Leave Type/Allocation/Application. Custom: Attendance Correction Request + geofence.
+
+## Phase 4 — Payroll & India compliance (native installed; e2e payroll run pending)
+
+- `hrms` payroll DocTypes present (Salary Structure/Slip, Payroll Entry, Additional Salary, Gratuity, FnF)
+- `india_payroll` installed (PF/ESI/PT/LWF/TDS DocTypes)
+- Duplicate payroll period guard in custom app
+- Full salary slip → JE → payment e2e still **pending** (needs structure assignment + accounts setup)
+
+## Phase 5 — ESS / Expenses / Loans / Recruitment / Performance / Training / Assets / Exit
+
+- Native DocTypes verified present except **Loan / Loan Application** (moved out of HRMS; use Employee Advance + Salary Slip Loan; full Lending app optional)
+- Exit Clearance Checklist custom layer on top of Employee Separation / FnF
+
+## Phase 6 — Dashboards / Notifications / Permission hardening / E2E certification
+
+- Daily leave allocation reminder scheduler added
+- Role Custom DocPerm matrix installed
+- Broader Desk dashboards + full permission matrix certification still in progress
+
+---
+
+### Decisions
+
+- Extend `hrms` + `india_payroll`; never duplicate payroll math in Node/workspace.
+- Custom app only for Automystics gaps (audit, consent, geofence, corrections, exit checklist, roles, guards).
