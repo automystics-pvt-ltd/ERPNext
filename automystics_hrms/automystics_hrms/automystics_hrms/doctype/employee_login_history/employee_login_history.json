@@ -14,6 +14,9 @@
   "ip_address",
   "user_agent",
   "session_id",
+  "device_type",
+  "browser",
+  "session_duration_minutes",
   "section_break_loc",
   "latitude",
   "longitude",
@@ -70,6 +73,24 @@
    "fieldname": "session_id",
    "fieldtype": "Data",
    "label": "Session ID"
+  },
+  {
+   "fieldname": "device_type",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Device Type",
+   "options": "\nDesktop\nMobile\nTablet\nOther"
+  },
+  {
+   "fieldname": "browser",
+   "fieldtype": "Data",
+   "label": "Browser"
+  },
+  {
+   "fieldname": "session_duration_minutes",
+   "fieldtype": "Float",
+   "label": "Session Duration (min)",
+   "precision": "1"
   },
   {
    "fieldname": "section_break_loc",

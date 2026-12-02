@@ -1,0 +1,4 @@
+/* Persona home tweaks — inherits ess.css tokens */
+.hr-home .ess-top h1 {
+	font-size: clamp(1.25rem, 4.5vw, 1.75rem);
+}

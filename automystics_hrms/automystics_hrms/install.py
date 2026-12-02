@@ -20,6 +20,8 @@ CUSTOM_ROLES = [
 def after_install() -> None:
 	ensure_roles()
 	ensure_role_permissions()
+	ensure_role_profiles()
+	ensure_checkin_custom_fields()
 	_ensure_branding_and_assets()
 	frappe.clear_cache()
 
@@ -27,6 +29,8 @@ def after_install() -> None:
 def after_migrate() -> None:
 	ensure_roles()
 	ensure_role_permissions()
+	ensure_role_profiles()
+	ensure_checkin_custom_fields()
 	_ensure_branding_and_assets()
 
 
@@ -35,6 +39,81 @@ def _ensure_branding_and_assets() -> None:
 
 	ensure_asset_links()
 	ensure_website_branding()
+
+
+ROLE_PROFILES = {
+	"Automystics Super Admin": ["System Manager", "Super Admin", "HR Admin", "Payroll Admin"],
+	"Automystics HR Admin": ["HR Admin", "HR Manager", "HR User", "Employee"],
+	"Automystics HR Manager": ["HR Manager", "HR User", "Employee"],
+	"Automystics HR Executive": ["HR Executive", "HR User", "Employee"],
+	"Automystics Payroll Admin": ["Payroll Admin", "Employee"],
+	"Automystics Finance Manager": ["Finance Manager", "Accounts Manager", "Employee"],
+	"Automystics Department Manager": ["Department Manager", "Employee"],
+	"Automystics Reporting Manager": ["Reporting Manager", "Employee"],
+	"Automystics Employee": ["Employee"],
+}
+
+
+def ensure_role_profiles() -> None:
+	"""Create Role Profiles for each persona (idempotent)."""
+	if not frappe.db.exists("DocType", "Role Profile"):
+		return
+	for profile_name, roles in ROLE_PROFILES.items():
+		if frappe.db.exists("Role Profile", profile_name):
+			doc = frappe.get_doc("Role Profile", profile_name)
+		else:
+			doc = frappe.get_doc({"doctype": "Role Profile", "role_profile": profile_name})
+		existing = {r.role for r in doc.get("roles") or []}
+		for role in roles:
+			if role not in existing and frappe.db.exists("Role", role):
+				doc.append("roles", {"role": role})
+		if doc.is_new():
+			doc.insert(ignore_permissions=True)
+		else:
+			doc.save(ignore_permissions=True)
+
+
+def ensure_checkin_custom_fields() -> None:
+	"""Extend Employee Checkin with device/source/address without editing core JSON."""
+	fields = [
+		{
+			"fieldname": "attendance_source",
+			"label": "Attendance Source",
+			"fieldtype": "Select",
+			"options": "\nESS Portal\nDesk\nMobile App\nBiometric\nCorrection\nOther",
+			"insert_after": "device_id",
+		},
+		{
+			"fieldname": "device_type",
+			"label": "Device Type",
+			"fieldtype": "Select",
+			"options": "\nDesktop\nMobile\nTablet\nOther",
+			"insert_after": "attendance_source",
+		},
+		{
+			"fieldname": "browser",
+			"label": "Browser",
+			"fieldtype": "Data",
+			"insert_after": "device_type",
+		},
+		{
+			"fieldname": "location_address",
+			"label": "Location Address",
+			"fieldtype": "Small Text",
+			"insert_after": "longitude",
+		},
+	]
+	for spec in fields:
+		name = f"Employee Checkin-{spec['fieldname']}"
+		if frappe.db.exists("Custom Field", name):
+			continue
+		frappe.get_doc(
+			{
+				"doctype": "Custom Field",
+				"dt": "Employee Checkin",
+				**spec,
+			}
+		).insert(ignore_permissions=True)
 
 
 def ensure_roles() -> None:
@@ -120,6 +199,13 @@ def ensure_role_permissions() -> None:
 			"Attendance Correction Request": approve,
 		},
 		"Employee": {
+			"Employee": {"read": 1, "write": 1, "print": 1},
+			"Employee Checkin": employee,
+			"Attendance": {"read": 1, "report": 1, "print": 1},
+			"Leave Application": employee,
+			"Salary Slip": {"read": 1, "print": 1, "email": 1},
+			"Expense Claim": employee,
+			"Employee Advance": {"read": 1, "create": 1, "write": 1, "print": 1},
 			"Employee Login History": {"read": 1, "print": 1},
 			"Employee Location Consent": employee,
 			"Attendance Correction Request": employee,

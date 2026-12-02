@@ -83,3 +83,18 @@ Results: `PASS` / `FAIL` / `BLOCKED` / `NOT RUN`
 | TC-UI01 | Desk Employee list shows 2 employees | PASS |
 | TC-UI02 | Desk Salary Slip shows gross 42000 / net 38400 | PASS |
 | TC-UI03 | Desk Journal Entries ACC-JV-2026-00001/00002 | PASS |
+
+## Mobile ESS & personas (2026-12-02)
+
+| ID | Case | Result |
+|---|---|---|
+| TC-M01 | `/ess` requires login (guest redirect) | PASS (301) |
+| TC-M02 | Employee login loads `/ess` + assets (css/js/manifest/sw) | PASS |
+| TC-M03 | `/hr-home` loads for Employee + Administrator | PASS |
+| TC-M04 | ESS check-in with HQ GPS creates Employee Checkin IN | PASS (`EMP-CKIN-12-2026-000005`) |
+| TC-M05 | ESS check-out creates OUT + working_hours | PASS (`…000006`) |
+| TC-M06 | Duplicate OUT blocked | PASS |
+| TC-M07 | Persona dashboard Employee shows payslip KPI ₹38,400 | PASS |
+| TC-M08 | Persona dashboard Administrator resolves Super Admin | PASS |
+| TC-M09 | Login never creates Employee Checkin | PASS (session hooks write Login History only) |
+| TC-M10 | Responsive CSS renders at 390px and 1280px | PASS (screenshots) |

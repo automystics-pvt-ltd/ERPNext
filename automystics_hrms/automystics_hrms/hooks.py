@@ -27,6 +27,14 @@ website_context = {
 app_include_css = ["/assets/automystics_hrms/css/automystics_desk.css"]
 app_include_js = ["/assets/automystics_hrms/js/automystics_desk.js"]
 
+website_route_rules = [
+	{"from_route": "/hr-home", "to_route": "hr_home"},
+	{"from_route": "/ess", "to_route": "ess"},
+]
+
+# Prefer persona home for Employee desk users when configured via boot.
+# Individual users can still open Desk apps; ESS is at /ess.
+
 use_json_request_body = True
 
 required_apps = ["erpnext", "hrms"]
@@ -50,6 +58,8 @@ on_logout = ["automystics_hrms.auth.on_logout"]
 scheduler_events = {
 	"daily": [
 		"automystics_hrms.tasks.daily.send_leave_balance_reminders",
+		"automystics_hrms.tasks.daily.send_missing_checkout_reminders",
+		"automystics_hrms.tasks.daily.send_employee_document_expiry_alerts",
 	],
 }
 
