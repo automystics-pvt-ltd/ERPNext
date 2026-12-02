@@ -63,8 +63,8 @@ Status legend: `N` native (hrms/erpnext/india_payroll) · `C` custom app · `I` 
 
 | ID | Requirement | Owner | Status |
 |---|---|---|---|
-| Pay1 | Salary structure (monthly/annual) | N | - |
-| Pay2 | Fixed + formula components | N | - |
+| Pay1 | Salary structure (monthly/annual) | N | ✓ |
+| Pay2 | Fixed + formula components | N | ✓ |
 | Pay3 | Mid-month join/exit | N | - |
 | Pay4 | LOP / paid leave | N | - |
 | Pay5 | OT, incentives, arrears, revisions | N | - |
@@ -72,7 +72,7 @@ Status legend: `N` native (hrms/erpnext/india_payroll) · `C` custom app · `I` 
 | Pay7 | PF, ESI, PT, LWF | india_payroll | - |
 | Pay8 | TDS / regimes / gratuity | india_payroll + N | - |
 | Pay9 | Configurable effective-dated rates | india_payroll + C fixtures | - |
-| Pay10 | Idempotent GL posting | N + C guard | - |
+| Pay10 | Idempotent GL posting | N + C guard | ~ |
 | Pay11 | Payslip PDF / email | N | - |
 | Pay12 | FnF settlement | N + C | - |
 

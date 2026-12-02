@@ -39,7 +39,8 @@ Native: Employee Checkin, Attendance, Shift Assignment/Type, Leave Type/Allocati
 - Seed now creates holiday assignments, fiscal year, salary components/structure/assignments
 - **Verified:** Salary Slip `Sal Slip/HR-EMP-00001/00001` submitted — Basic 30000 + HRA 12000 − PF 3600 → gross **42000**, net **38400**
 - **Verified:** Payroll Entry `HR-PRUN-2026-00001` accrual → Journal Entry `ACC-JV-2026-00001` (debit **42000**, submitted), linked on Salary Slip
-- Payment Entry / bank payout still pending
+- **Verified:** Bank payout Journal Entry `ACC-JV-2026-00002` (debit **38400** net pay) submitted via Payroll Entry.make_bank_entry
+- india_payroll statutory enablement UI still pending
 
 ## Phase 5 — ESS / Expenses / Loans / Recruitment / Performance / Training / Assets / Exit
 

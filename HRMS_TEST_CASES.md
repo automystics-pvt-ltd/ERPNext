@@ -52,6 +52,7 @@ Results: `PASS` / `FAIL` / `BLOCKED` / `NOT RUN`
 | TC-Pay11 | Payslip PDF generates; email queue receives message | NOT RUN |
 | TC-Pay12 | Salary Slip calculates Basic+HRA-PF and submits | PASS (gross 42000 / net 38400) |
 | TC-Pay13 | Payroll accrual creates submitted Journal Entry | PASS (ACC-JV-2026-00001 debit 42000) |
+| TC-Pay14 | Payroll bank payout JE for net pay | PASS (ACC-JV-2026-00002 debit 38400) |
 
 ## Permissions
 
