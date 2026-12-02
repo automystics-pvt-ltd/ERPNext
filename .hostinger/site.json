@@ -1,20 +1,26 @@
 {
   "domain": "erp360.automystics.tech",
-  "type": "vps",
+  "type": "vps-docker-frappe",
+  "username": "automystics-erp360",
+  "document_root": "/home/automystics-erp360/htdocs/erp360.automystics.tech",
   "vps_id": 1609330,
   "vps_hostname": "srv1609330.hstgr.cloud",
   "vps_ipv4": "76.13.4.214",
   "vps_ipv6": "2a02:4780:41:32d2::1",
   "vps_plan": "KVM 4",
   "vps_template": "Ubuntu 24.04 with CloudPanel",
-  "cloudpanel_username": "automystics-erp360",
-  "document_root": "/home/automystics-erp360/htdocs/erp360.automystics.tech",
-  "shared_hosting": {
-    "requested_username": "automystics-erp360",
-    "requested_document_root": "/home/automystics-erp360/htdocs/erp360.automystics.tech",
-    "website_exists": false,
-    "hosting_order_exists": false,
-    "note": "Path is CloudPanel on VPS 1609330; no shared hosting order."
+  "cloudpanel": {
+    "site_exists": true,
+    "reverse_proxy_url": "http://127.0.0.1:8090",
+    "clpctl": "6.0.8"
+  },
+  "stack": {
+    "compose_project": "erp360",
+    "compose_path": "/opt/erp360/docker-compose.yml",
+    "image": "frappe/erpnext:v16.61.0",
+    "apps": ["frappe", "erpnext", "hrms"],
+    "frontend_bind": "127.0.0.1:8090",
+    "verified_host_header_http": 200
   },
   "dns": {
     "zone": "automystics.tech",
@@ -24,22 +30,9 @@
     "validated": true,
     "applied": false
   },
-  "runtime": {
-    "engine": "frappe_docker",
-    "compose_project": "erp360",
-    "compose_dir": "/opt/erp360/frappe_docker",
-    "frontend_bind": "127.0.0.1:8090",
-    "image": "frappe/erpnext:v16.61.0",
-    "apps": [
-      "frappe",
-      "erpnext",
-      "hrms"
-    ],
-    "versions": {
-      "frappe": "16.62.0",
-      "erpnext": "16.61.0",
-      "hrms": "16.60.1"
-    },
-    "status": "login_200"
+  "shared_hosting": {
+    "website_exists": false,
+    "hosting_order_exists": false,
+    "note": "Not used; ERPNext runs on VPS Docker behind CloudPanel."
   }
 }
