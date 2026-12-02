@@ -1,0 +1,57 @@
+{
+  "domain": "erp360.automystics.tech",
+  "type": "vps-docker-frappe",
+  "username": "automystics-erp360",
+  "document_root": "/home/automystics-erp360/htdocs/erp360.automystics.tech",
+  "vps_id": 1609330,
+  "vps_hostname": "srv1609330.hstgr.cloud",
+  "vps_ipv4": "76.13.4.214",
+  "vps_ipv6": "2a02:4780:41:32d2::1",
+  "vps_plan": "KVM 4",
+  "vps_template": "Ubuntu 24.04 with CloudPanel",
+  "cloudpanel": {
+    "site_exists": true,
+    "reverse_proxy_url": "http://127.0.0.1:8090",
+    "clpctl": "6.0.8"
+  },
+  "stack": {
+    "compose_project": "erp360",
+    "compose_path": "/opt/erp360/docker-compose.yml",
+    "image": "frappe/erpnext:v16.61.0",
+    "apps": [
+      "frappe",
+      "erpnext",
+      "hrms"
+    ],
+    "frontend_bind": "127.0.0.1:8090",
+    "verified_host_header_http": 200,
+    "verified_public_https": 200
+  },
+  "dns": {
+    "zone": "automystics.tech",
+    "record_name": "erp360",
+    "proposed_type": "A",
+    "proposed_content": "76.13.4.214",
+    "validated": true,
+    "applied": true,
+    "tls": "letsencrypt"
+  },
+  "shared_hosting": {
+    "website_exists": false,
+    "hosting_order_exists": false,
+    "note": "Not used; ERPNext runs on VPS Docker behind CloudPanel."
+  },
+  "fixes": {
+    "hrms_assets": {
+      "issue": "Habari second logo 404 at /assets/hrms/images/frappe-hr-logo.svg",
+      "fix": "ensure-hrms.sh links apps/hrms/hrms/public -> assets/hrms on frontend start; compose uses /opt/erp360/docker-compose.yml",
+      "verified_http": 200
+    },
+    "password_reset_email": {
+      "issue": "No outgoing Email Account; Administrator reset intentionally skipped by Frappe",
+      "fix": "Host Postfix + Email Account ERP360 Outgoing (noreply@automystics.tech via 172.18.0.1:25); System Manager user automystics.com@gmail.com; SPF TXT added",
+      "note": "Forgot Password for Administrator never emails by design; use automystics.com@gmail.com",
+      "verified_postfix_delivery": true
+    }
+  }
+}
