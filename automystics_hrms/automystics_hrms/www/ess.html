@@ -1,0 +1,52 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Employee Self-Service") }}{% endblock %}
+
+{% block head_include %}
+<link rel="manifest" href="/assets/automystics_hrms/ess/manifest.webmanifest" />
+<meta name="theme-color" content="#0f766e" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="apple-touch-icon" href="/assets/automystics_hrms/images/automystics-logo.svg" />
+<link rel="stylesheet" href="/assets/automystics_hrms/ess/ess.css" />
+{% endblock %}
+
+{% block page_content %}
+<div id="ess-app" class="ess-shell" data-csrf="{{ frappe.session.csrf_token }}">
+	<header class="ess-top">
+		<img class="ess-logo" src="{{ brand_logo }}" alt="Automystics" width="36" height="36" />
+		<div>
+			<p class="ess-eyebrow">{{ _("Employee Self-Service") }}</p>
+			<h1 id="ess-name">…</h1>
+		</div>
+		<a class="ess-link" href="/hr-home">{{ _("HR Home") }}</a>
+	</header>
+
+	<section id="ess-status" class="ess-card ess-status" aria-live="polite"></section>
+
+	<nav class="ess-tabs" role="tablist">
+		<button type="button" class="active" data-tab="home">{{ _("Home") }}</button>
+		<button type="button" data-tab="attendance">{{ _("Attendance") }}</button>
+		<button type="button" data-tab="leave">{{ _("Leave") }}</button>
+		<button type="button" data-tab="payslips">{{ _("Payslips") }}</button>
+		<button type="button" data-tab="access">{{ _("Access") }}</button>
+	</nav>
+
+	<main>
+		<section id="tab-home" class="ess-panel active"></section>
+		<section id="tab-attendance" class="ess-panel" hidden></section>
+		<section id="tab-leave" class="ess-panel" hidden></section>
+		<section id="tab-payslips" class="ess-panel" hidden></section>
+		<section id="tab-access" class="ess-panel" hidden></section>
+	</main>
+
+	<p id="ess-toast" class="ess-toast" role="status" hidden></p>
+</div>
+<script src="/assets/automystics_hrms/ess/ess.js" defer></script>
+<script>
+	if ("serviceWorker" in navigator) {
+		navigator.serviceWorker.register("/assets/automystics_hrms/ess/sw.js").catch(() => {});
+	}
+</script>
+{% endblock %}

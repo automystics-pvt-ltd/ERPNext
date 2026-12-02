@@ -1,0 +1,38 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("HR Home") }}{% endblock %}
+
+{% block head_include %}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="stylesheet" href="/assets/automystics_hrms/ess/ess.css" />
+<link rel="stylesheet" href="/assets/automystics_hrms/ess/hr_home.css" />
+{% endblock %}
+
+{% block page_content %}
+<div id="hr-home" class="ess-shell hr-home" data-csrf="{{ frappe.session.csrf_token }}">
+	<header class="ess-top">
+		<img class="ess-logo" src="{{ brand_logo }}" alt="Automystics" width="36" height="36" />
+		<div>
+			<p class="ess-eyebrow" id="hh-persona">…</p>
+			<h1 id="hh-title">{{ _("HR Home") }}</h1>
+		</div>
+		<a class="ess-link" href="/ess">{{ _("ESS") }}</a>
+	</header>
+	<section id="hh-kpis" class="hh-kpi-grid" aria-live="polite"></section>
+	<section class="ess-card">
+		<h2>{{ _("Pending") }}</h2>
+		<ul id="hh-pending" class="hh-list"></ul>
+	</section>
+	<section class="ess-card">
+		<h2>{{ _("Quick actions") }}</h2>
+		<div id="hh-actions" class="hh-actions"></div>
+	</section>
+	<section class="ess-card">
+		<h2>{{ _("Navigate") }}</h2>
+		<nav id="hh-nav" class="hh-nav"></nav>
+	</section>
+	<p id="ess-toast" class="ess-toast" role="status" hidden></p>
+</div>
+<script src="/assets/automystics_hrms/ess/hr_home.js" defer></script>
+{% endblock %}

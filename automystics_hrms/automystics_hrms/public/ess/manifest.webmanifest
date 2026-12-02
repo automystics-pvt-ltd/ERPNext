@@ -1,0 +1,18 @@
+{
+  "name": "Automystics Employee Self-Service",
+  "short_name": "Automystics ESS",
+  "description": "Mobile-friendly HR self-service for Automystics on ERPNext",
+  "start_url": "/ess",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f0fdfa",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/assets/automystics_hrms/images/automystics-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
