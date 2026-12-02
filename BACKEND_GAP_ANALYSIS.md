@@ -12,9 +12,11 @@ Status key: `OK` · `PARTIAL` · `MISSING` · `BLOCKED` · `RISK`
 | G-APP-01 | Habari / Company setup | MISSING | `setup_complete=0`, 0 companies | Complete wizard; seed first Company before any tenant work |
 | G-APP-02 | `automystics_hrms` on prod | MISSING | Not in installed apps | Compatibility test on v16 staging site → install-app |
 | G-APP-03 | `india_payroll` | MISSING | Not installed | Required for India statutory payroll; add after Company |
-| G-APP-04 | Workflows on prod | MISSING | count=0 | Arrive with custom migrate/seed |
+| G-APP-04 | Workflows on prod | MISSING | count=0 | Arrive with custom migrate/seed — review Leave/Expense/Payroll collisions |
 | G-APP-05 | Demo seed API | RISK | `seed_demo_data` whitelist | Gate to System Manager + disable in prod config |
-| G-APP-06 | Pilot vs prod version skew | RISK | Docs say Frappe 17; prod is 16.x | Align docs; test custom app on 16.x |
+| G-APP-06 | Pilot vs prod version skew | RISK | `pyproject.toml` pins frappe/erpnext/hrms **≥17**; prod **16.x**; Python ≥3.14 | Retarget deps or upgrade stack; block install until green on matching versions |
+| G-APP-07 | Custom DocPerm upgrade path | RISK | Insert-only if no perm exists | Document re-seed / manual perm sync for matrix changes |
+| G-APP-08 | Empty `patches.txt` | PARTIAL | Schema via DocType JSON + install | Add explicit patches for any data migrations |
 
 ## 2. Multi-tenancy gaps
 

@@ -38,9 +38,11 @@
 - Create HR Admin user (non-Administrator) for day-to-day + password reset.
 
 ### WP-2 — Custom app on staging clone
-- `bench new-site staging.erp360...` **or** local Docker clone.
+- **First:** reconcile `pyproject.toml` (currently `frappe/erpnext/hrms >=17`) with erp360 **v16** — either widen pins for 16.x or plan a controlled stack upgrade (separate change window).
+- `bench new-site staging.erp360...` **or** local Docker clone on matching versions.
 - `bench get-app` / copy `automystics_hrms`; `bench --site … install-app automystics_hrms`.
-- Run app tests; fix v16 incompatibilities **in custom app only**.
+- Run ~18 app tests; fix incompatibilities **in custom app only**.
+- Review seeded Leave/Expense/Payroll Entry workflows vs native HRMS UX; gate `seed_demo_data`.
 - Then install on production after backup.
 
 ### WP-3 — India payroll (if required)

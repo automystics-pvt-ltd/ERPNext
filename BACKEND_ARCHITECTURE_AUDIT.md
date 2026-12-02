@@ -69,7 +69,7 @@ Host Postfix :25 ← Docker bridge (outbound mail)
 
 `automystics_hrms` is the approved custom layer (no core forks). See `EXISTING_BACKEND_INVENTORY.md`.
 
-Designed against Pilot Frappe **17 develop** + `india_payroll` in older docs; production is **v16**. Compatibility must be re-validated before install-app.
+`pyproject.toml` pins frappe/erpnext/hrms **`>=17.0.0-dev,<18`** and Python **≥3.14**; production is **v16**. `india_payroll` is optional (not in `required_apps`). Compatibility must be re-validated / pins retargeted before install-app. Install also seeds workflows on Leave/Expense/Payroll Entry — review for UX collisions.
 
 ## 6. Security observations
 

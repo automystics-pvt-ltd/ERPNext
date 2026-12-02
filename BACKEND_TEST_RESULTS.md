@@ -11,7 +11,8 @@
 | HRMS assets `/assets/hrms/...` | Pass | after ensure-hrms fix |
 | Password reset email (System Manager) | Pass | Gmail delivery verified |
 | Administrator email reset | N/A | Framework skips by design |
-| Custom app installed on prod | Fail / not done | App in git only |
+| Custom app installed on prod | Fail / not done | App in git only; pyproject pins ≥17 vs prod 16.x |
+| Custom app unit tests on erp360 | Not run | ~18 IntegrationTestCase methods; need matching bench |
 | Habari Company created | Fail / incomplete | 0 Company |
 | innodb_buffer_pool ≥ 1G | Fail | still 128MB default |
 | Off-server backup automation | Fail / not done | Phase 7 |
