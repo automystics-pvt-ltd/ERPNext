@@ -40,5 +40,18 @@
     "website_exists": false,
     "hosting_order_exists": false,
     "note": "Not used; ERPNext runs on VPS Docker behind CloudPanel."
+  },
+  "fixes": {
+    "hrms_assets": {
+      "issue": "Habari second logo 404 at /assets/hrms/images/frappe-hr-logo.svg",
+      "fix": "ensure-hrms.sh links apps/hrms/hrms/public -> assets/hrms on frontend start; compose uses /opt/erp360/docker-compose.yml",
+      "verified_http": 200
+    },
+    "password_reset_email": {
+      "issue": "No outgoing Email Account; Administrator reset intentionally skipped by Frappe",
+      "fix": "Host Postfix + Email Account ERP360 Outgoing (noreply@automystics.tech via 172.18.0.1:25); System Manager user automystics.com@gmail.com; SPF TXT added",
+      "note": "Forgot Password for Administrator never emails by design; use automystics.com@gmail.com",
+      "verified_postfix_delivery": true
+    }
   }
 }
