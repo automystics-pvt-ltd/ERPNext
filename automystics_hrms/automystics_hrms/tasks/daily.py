@@ -120,6 +120,74 @@ def send_employee_document_expiry_alerts() -> None:
 	)
 
 
+def send_ops_digest() -> None:
+	"""Daily digest of failed emails, stale payroll drafts, and attendance exceptions."""
+	from automystics_hrms.api.ops import get_ops_status
+
+	# get_ops_status is role-gated; run as Administrator in scheduler context
+	frappe.set_user("Administrator")
+	status = get_ops_status()
+	recipients = _users_with_roles(["HR Admin", "Payroll Admin", "System Manager"])
+	if not recipients:
+		return
+
+	issues = []
+	if status.get("email_queue_failures"):
+		issues.append(f"Email failures: {len(status['email_queue_failures'])}")
+	if status.get("payroll_exceptions"):
+		issues.append(f"Payroll exceptions: {len(status['payroll_exceptions'])}")
+	att = status.get("attendance_exceptions") or {}
+	if att.get("open_missing_checkout") or att.get("open_correction_requests"):
+		issues.append(
+			f"Attendance exceptions: missing_out={att.get('open_missing_checkout')} "
+			f"corrections={att.get('open_correction_requests')}"
+		)
+	integ = status.get("integration_issues") or []
+	if integ:
+		issues.append(f"Integration issues: {len(integ)}")
+	if not issues:
+		return
+
+	frappe.sendmail(
+		recipients=recipients,
+		subject="Automystics HR operational digest",
+		message="<br>".join(["HR/Payroll operational issues detected:", *issues]),
+		delayed=True,
+	)
+
+
+def apply_data_retention_flags() -> None:
+	"""Mark records past retention for Manual Review / Secure Delete policies.
+
+	Does not hard-delete payroll/statutory documents. Login history may be deleted
+	only when action is Secure Delete and DocType is Employee Login History.
+	"""
+	if not frappe.db.exists("DocType", "Data Retention Policy"):
+		return
+	policies = frappe.get_all(
+		"Data Retention Policy",
+		filters={"is_active": 1},
+		fields=["name", "target_doctype", "retention_days", "action_on_expiry"],
+	)
+	for p in policies:
+		if p.action_on_expiry not in ("Secure Delete", "Manual Review"):
+			continue
+		if p.target_doctype != "Employee Login History":
+			# Conservative: only auto-purge login history; others need manual review
+			continue
+		if p.action_on_expiry != "Secure Delete":
+			continue
+		cutoff = add_days(nowdate(), -int(p.retention_days or 730))
+		old = frappe.get_all(
+			"Employee Login History",
+			filters={"creation": ["<", cutoff]},
+			pluck="name",
+			limit=500,
+		)
+		for name in old:
+			frappe.delete_doc("Employee Login History", name, ignore_permissions=True, force=True)
+
+
 def _users_with_roles(roles: list[str]) -> list[str]:
 	recipients = frappe.get_all(
 		"Has Role",

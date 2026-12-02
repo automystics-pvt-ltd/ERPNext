@@ -36,9 +36,36 @@ class TestHRMSGapValidation(FrappeTestCase):
 			"Leave Application Approval",
 			"Attendance Correction Approval",
 			"Expense Claim Approval",
+			"Payroll Entry Approval",
 		):
 			self.assertTrue(frappe.db.exists("Workflow", name), name)
 			self.assertEqual(frappe.db.get_value("Workflow", name, "is_active"), 1)
+
+	def test_enterprise_doctypes_exist(self):
+		for dt in [
+			"Company Policy",
+			"Policy Acknowledgement",
+			"Approval Delegation",
+			"HR Integration Registry",
+			"Data Retention Policy",
+		]:
+			self.assertTrue(frappe.db.exists("DocType", dt), dt)
+
+	def test_attendance_exceptions_report(self):
+		from automystics_hrms.automystics_hrms.report.attendance_exceptions.attendance_exceptions import (
+			execute,
+		)
+
+		columns, data = execute({"from_date": today(), "to_date": today()})
+		self.assertTrue(columns)
+		self.assertIsInstance(data, list)
+
+	def test_ops_status_permission(self):
+		frappe.set_user("Guest")
+		from automystics_hrms.api import ops
+
+		with self.assertRaises(Exception):
+			ops.get_ops_status()
 
 	def test_login_does_not_create_checkin(self):
 		before = frappe.db.count("Employee Checkin")

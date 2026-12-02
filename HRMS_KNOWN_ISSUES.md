@@ -4,26 +4,38 @@
 
 | ID | Issue | Impact | Mitigation |
 |---|---|---|---|
-| KI-001 | GitHub repo is a **sparse islands checkout** without in-tree `erpnext/` Python package | Cannot run native DocTypes from repo alone | Pilot bench links `/home/ubuntu/apps/erpnext-upstream` + get-app for `hrms` / `india_payroll`; custom app lives in-repo |
-| KI-003 | Workspace HR card on `:8000` is still fixture-only | Looks like HR without DB | Point portal at `hrms.localhost:8001` REST later; do not fake payroll in Node |
+| KI-001 | GitHub repo is a **sparse islands checkout** without in-tree `erpnext/` Python package | Cannot run native DocTypes from repo alone | Pilot bench links upstream + get-app; custom app in-repo |
+| KI-003 | Workspace HR card on `:8000` is still fixture-only | Looks like HR without DB | Use `hrms.localhost:8001` |
 
 ## Open
 
 | ID | Issue | Notes |
 |---|---|---|
-| KI-004 | Asset builds skipped on get-app (`--skip-assets`); CLI needs `assets` → `sites/assets` symlink for `assets.json` | Documented in seed/ops notes; `automystics_hrms.setup.assets.ensure_asset_links` re-links each app `public/` (and salvages orphaned `dist/`) on install/migrate |
-| KI-006 | `Loan` / `Loan Application` DocTypes not in HRMS 17 | Use `Employee Advance` + `Salary Slip Loan`; install Frappe Lending if full loan lifecycle required |
-| KI-007 | india_payroll package version reports `16.0.1` on develop while targeting Frappe 17 | Monitor upstream versioning; app installed and DocTypes synced |
-| KI-009 | Pilot `systemctl` unavailable in this container | Existing MariaDB + systemctl shim + `mariadb_existing=true` |
-| KI-010 | Desk list views can render blank (body flex-direction / `.result-container` height 0) after skipped/partial asset install | Mitigated via `automystics_desk.css` (`app_include_css`) + full `public/` asset relink so ERPNext/HR/Automystics logos and support files serve under `/assets/...` |
+| KI-004 | Asset builds skipped on get-app (`--skip-assets`) | `ensure_asset_links` re-links public/ on migrate |
+| KI-006 | `Loan` DocTypes not in HRMS 17 | Use Employee Advance; optional Frappe Lending |
+| KI-007 | india_payroll version `16.0.1` on Frappe 17 develop | Monitor upstream |
+| KI-009 | Pilot `systemctl` unavailable in container | MariaDB + shim |
+| KI-010 | Desk blank lists after partial assets | Mitigated via `automystics_desk.css` |
+| KI-011 | India statutory registration numbers blank | Payroll Settings toggles on; ops must enter EPF/ESIC/PT/LWF numbers |
+| KI-012 | Email Account (SMTP) not configured | Digests/payslip mail queued only when SMTP set |
+| KI-013 | Biometric + bank integrations Not Configured | Documented in HR Integration Registry; need vendor credentials |
+| KI-014 | Single company demo | Multi-company isolation native but 2nd entity not seeded |
+| KI-015 | ESS camera/profile upload | Desk Employee form interim |
+| KI-016 | Physical iOS/Android farm absent | Responsive 390/1280 evidence only |
+| KI-017 | Leave Policy Assignment count=0 | Assign Leave Policy to employees for accrual automation |
+| KI-018 | Field-level bank/salary permlevels incomplete | Role DocPerm matrix present; permlevel fine-tuning TBD |
 
 ## Resolved
 
 | ID | Issue | Resolution |
 |---|---|---|
-| KI-R04 | Payroll e2e not certified | Slip + accrual JE + bank JE verified on site |
-| KI-R05 | No mobile ESS | `/ess` + `/hr-home` + PWA assets shipped |
-| KI-R01 | Redis/MariaDB not running | Started services; Pilot Redis on 13001/11001 via `pilot start` |
-| KI-R02 | HRMS install failed (Redis 13001 refused) | Start Pilot before `install-app` |
-| KI-R03 | Company create failed (Warehouse Type Transit / Gender / assets.json) | Seed ensures warehouse types, genders; assets symlink for CLI |
-| KI-002 | Stuck Pilot bench `.initializing` | Dropped; created `automystics-hrms` |
+| KI-R04 | Payroll e2e not certified | Slip + accrual JE + bank JE verified |
+| KI-R05 | No mobile ESS | `/ess` + `/hr-home` shipped |
+| KI-R01 | Redis/MariaDB not running | Services started |
+| KI-R02 | HRMS install Redis refused | Start Pilot Redis first |
+| KI-R03 | Company create Warehouse/Gender/assets | Seed + assets symlink |
+| KI-002 | Stuck Pilot `.initializing` | Recreated bench |
+| KI-R06 | No approval workflows | Leave/Correction/Expense/Payroll Entry WFs |
+| KI-R07 | No enterprise policy/delegation/retention/ops | Custom DocTypes + APIs + report |
+| KI-R08 | Error Log table missing | Restored via migrate |
+| KI-R09 | Salary assignment seed before joining date | `from_date` uses `date_of_joining` |

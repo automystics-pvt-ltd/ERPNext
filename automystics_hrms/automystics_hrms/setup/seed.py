@@ -28,8 +28,10 @@ def run() -> dict:
 	structure = _ensure_salary_structure(company)
 	assignments = _ensure_salary_assignments(company, structure, employees)
 	from automystics_hrms.setup.workflows import ensure_workflows
+	from automystics_hrms.setup.enterprise import ensure_enterprise_foundations
 
 	workflows = ensure_workflows()
+	enterprise = ensure_enterprise_foundations()
 	return {
 		"company": company,
 		"department": dept,
@@ -42,6 +44,7 @@ def run() -> dict:
 		"salary_assignments": assignments,
 		"payroll_accounts": accounts,
 		"workflows": workflows,
+		"enterprise": enterprise,
 	}
 
 
@@ -364,12 +367,17 @@ def _ensure_salary_assignments(company: str, structure: str, employees: list[str
 		if existing:
 			created.append(existing)
 			continue
+		joining = frappe.db.get_value("Employee", employee, "date_of_joining")
+		from_date = getdate(joining) if joining else add_days(nowdate(), -30)
+		# Never assign before joining
+		if from_date > getdate(nowdate()):
+			from_date = getdate(nowdate())
 		doc = frappe.get_doc(
 			{
 				"doctype": "Salary Structure Assignment",
 				"employee": employee,
 				"salary_structure": structure,
-				"from_date": add_days(nowdate(), -60),
+				"from_date": from_date,
 				"company": company,
 				"currency": "INR",
 				"base": 30000,

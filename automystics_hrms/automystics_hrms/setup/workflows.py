@@ -59,6 +59,23 @@ def ensure_workflows() -> list[str]:
 				("Pending", "Reject", "Rejected", "Finance Manager"),
 			],
 		),
+		(
+			"Payroll Entry Approval",
+			"Payroll Entry",
+			[
+				("Draft Review", 0, "Payroll Admin"),
+				("Pending Finance", 0, "Payroll Admin"),
+				("Approved", 1, "Finance Manager"),
+				("Rejected", 0, "Finance Manager"),
+			],
+			[
+				("Draft Review", "Submit", "Pending Finance", "Payroll Admin"),
+				("Draft Review", "Submit", "Pending Finance", "HR Admin"),
+				("Pending Finance", "Approve", "Approved", "Finance Manager"),
+				("Pending Finance", "Approve", "Approved", "Accounts Manager"),
+				("Pending Finance", "Reject", "Rejected", "Finance Manager"),
+			],
+		),
 	]
 	for name, doctype, states, transitions in specs:
 		if _ensure_workflow(name, doctype, states, transitions):
@@ -73,6 +90,8 @@ def _ensure_states() -> None:
 		("Rejected", "Danger"),
 		("Open", "Primary"),
 		("Cancelled", "Danger"),
+		("Draft Review", "Primary"),
+		("Pending Finance", "Warning"),
 	]:
 		if frappe.db.exists("Workflow State", state):
 			continue
