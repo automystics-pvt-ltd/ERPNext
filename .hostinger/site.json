@@ -1,0 +1,25 @@
+{
+  "domain": "erp360.automystics.tech",
+  "type": "vps",
+  "vps_id": 1609330,
+  "vps_hostname": "srv1609330.hstgr.cloud",
+  "vps_ipv4": "76.13.4.214",
+  "vps_ipv6": "2a02:4780:41:32d2::1",
+  "vps_plan": "KVM 4",
+  "vps_template": "Ubuntu 24.04 with CloudPanel",
+  "shared_hosting": {
+    "requested_username": "automystics-erp360",
+    "requested_document_root": "/home/automystics-erp360/htdocs/erp360.automystics.tech",
+    "website_exists": false,
+    "hosting_order_exists": false,
+    "note": "Full Frappe/ERPNext/HRMS cannot run on shared hosting htdocs; use VPS."
+  },
+  "dns": {
+    "zone": "automystics.tech",
+    "record_name": "erp360",
+    "proposed_type": "A",
+    "proposed_content": "76.13.4.214",
+    "validated": true,
+    "applied": false
+  }
+}
