@@ -1,0 +1,73 @@
+# Copyright (c) 2026, Automystics Pvt Ltd and contributors
+# License: GPL-3.0
+
+from __future__ import annotations
+
+import frappe
+
+from automystics_crm.constants import CUSTOM_ROLES, ROLE_PROFILES
+
+# Re-export for install/migrate callers and tests that import from this module.
+__all__ = ["CUSTOM_ROLES", "ROLE_PROFILES", "after_install", "after_migrate", "ensure_roles", "ensure_role_profiles"]
+
+
+def after_install() -> None:
+	ensure_roles()
+	ensure_role_profiles()
+	_ensure_workspace()
+	frappe.clear_cache()
+
+
+def after_migrate() -> None:
+	ensure_roles()
+	ensure_role_profiles()
+	_ensure_workspace()
+
+
+def _ensure_workspace() -> None:
+	from automystics_crm.setup.workspace import ensure_workspace
+
+	ensure_workspace()
+
+
+def ensure_roles() -> None:
+	for role in CUSTOM_ROLES:
+		if frappe.db.exists("Role", role):
+			continue
+		doc = frappe.get_doc(
+			{
+				"doctype": "Role",
+				"role_name": role,
+				"desk_access": 1,
+				"is_custom": 1,
+			}
+		)
+		doc.insert(ignore_permissions=True)
+
+
+def ensure_role_profiles() -> None:
+	if not frappe.db.exists("DocType", "Role Profile"):
+		return
+	for profile_name, roles in ROLE_PROFILES.items():
+		existing_roles = [r for r in roles if frappe.db.exists("Role", r)]
+		if not existing_roles:
+			continue
+		if frappe.db.exists("Role Profile", profile_name):
+			doc = frappe.get_doc("Role Profile", profile_name)
+			have = {r.role for r in doc.roles}
+			changed = False
+			for role in existing_roles:
+				if role not in have:
+					doc.append("roles", {"role": role})
+					changed = True
+			if changed:
+				doc.save(ignore_permissions=True)
+			continue
+		doc = frappe.get_doc(
+			{
+				"doctype": "Role Profile",
+				"role_profile": profile_name,
+				"roles": [{"role": r} for r in existing_roles],
+			}
+		)
+		doc.insert(ignore_permissions=True)

@@ -1,0 +1,4 @@
+[pre_model_sync]
+# empty — schema via DocType JSON + install Custom Fields when introduced
+
+[post_model_sync]

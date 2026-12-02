@@ -1,0 +1,42 @@
+app_name = "automystics_crm"
+app_title = "Automystics CRM"
+app_publisher = "Automystics Pvt Ltd"
+app_description = "CRM and Project Management extensions on native ERPNext"
+app_email = "developers@automystics.com"
+app_license = "gpl-3.0"
+app_logo_url = "/assets/automystics_crm/images/automystics-logo.svg"
+app_home = "/desk/automystics-crm"
+
+add_to_apps_screen = [
+	{
+		"name": "automystics_crm",
+		"logo": "/assets/automystics_crm/images/automystics-logo.svg",
+		"title": "Automystics CRM",
+		"route": app_home,
+		"setup_wizard_text": "Automystics CRM / PM extensions on native ERPNext.",
+		"has_permission": "automystics_crm.utils.check_app_permission",
+		"sequence_id": 4,
+	}
+]
+
+website_context = {
+	"favicon": "/assets/automystics_crm/images/automystics-favicon.svg",
+	"splash_image": "/assets/automystics_crm/images/automystics-logo.svg",
+}
+
+app_include_css = ["/assets/automystics_crm/css/automystics_crm_desk.css"]
+app_include_js = ["/assets/automystics_crm/js/automystics_crm_desk.js"]
+
+use_json_request_body = True
+
+# erpnext supplies CRM/Projects/Selling. hrms is optional until Phase 6 resource allocation
+# (Employee lives in hrms on v16); do not hard-require it so staging sites without HR can install.
+required_apps = ["erpnext"]
+
+after_install = "automystics_crm.install.after_install"
+after_migrate = "automystics_crm.install.after_migrate"
+
+# Phase 2: no doc_events / scheduler yet — added with Lead/Project workflows in later phases.
+
+export_python_type_annotations = True
+require_type_annotated_api_methods = True

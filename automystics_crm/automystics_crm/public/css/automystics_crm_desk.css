@@ -1,0 +1,5 @@
+/* Automystics CRM desk helpers — keep minimal; prefer native Desk styling. */
+.automystics-crm-banner {
+	font-size: var(--text-sm);
+	color: var(--text-muted);
+}

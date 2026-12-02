@@ -1,0 +1,41 @@
+# CRM Workflow Matrix
+
+**Date:** 2026-12-03 (Asia/Calcutta)  
+**Engine:** Frappe Workflow (no custom state machine for approvals)
+
+Legend: **Planned** = Phase 2 design · **Live** = active on production
+
+| Workflow name | DocType | States (draft) | Phase | Status |
+|---|---|---|---|---|
+| Quotation Approval | Quotation | Draft → Pending Approval → Approved → Rejected | 4 | Planned |
+| Opportunity Commercial Hold | Opportunity | optional; prefer status + sales_stage | 4 | Optional |
+| Contract Approval | Contract | Draft → Pending → Active → Expired/Amended | 4 | Planned |
+| Project Lifecycle | Project | Draft → Planning → Active → On Hold → Completed → Closed / Cancelled | 5 | Planned |
+| Project Budget Override | Project / Budget note | Request → Approved / Rejected | 7 | Planned |
+| Timesheet Approval | Timesheet | Draft → Submitted → Approved / Rejected | 6 | Planned |
+| Resource Allocation Approval | Resource Allocation | Draft → Approved / Rejected | 6 | Planned |
+| Project Change Request | Project Change Request | Draft → Pending → Approved → Implemented / Rejected | 9 | Planned |
+| Deliverable Acceptance | Project Deliverable / Task | Pending Review → Accepted / Rework | 8 | Planned |
+
+### Existing (HR — do not collide)
+
+| Workflow | DocType | Status |
+|---|---|---|
+| Leave Application Approval | Leave Application | Live |
+| Expense Claim Approval | Expense Claim | Live |
+| Attendance Correction Approval | Attendance Correction Request | Live |
+
+### Notification companions (Phase 3+)
+
+| Event | Channel |
+|---|---|
+| New Lead / assignment | Email + in-app |
+| Follow-up due | Email + in-app |
+| Quotation pending approval | in-app |
+| Task overdue / blocked | Email + in-app |
+| Budget threshold | Email |
+| Contract expiry | Email |
+| SLA breach | Email + in-app |
+| Timesheet pending | in-app |
+
+All Notification documents must be idempotent (no duplicate spam on remigrate).

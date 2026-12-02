@@ -1,0 +1,24 @@
+# CRM Feature Traceability
+
+**Updated:** 2026-12-03 (Asia/Calcutta)
+
+| REQ | Feature | Phase | Status | Evidence |
+|---|---|---|---|---|
+| — | Live architecture audit | 1 | Done | `CRM_PROJECT_ARCHITECTURE_AUDIT.md` |
+| — | Module inventory / gaps / plan | 1 | Done | inventory + gap + plan docs |
+| REQ-S01 | Custom CRM/PM roles + Role Profiles | 2 | Scaffolded | `automystics_crm/install.py` |
+| — | Automystics CRM workspace (native links) | 2 | Scaffolded | `setup/workspace.py` |
+| — | Ops health API | 2 | Scaffolded | `api/ops.get_ops_status` |
+| — | Architecture / requirements / DB / workflow docs | 2 | Done | this doc set |
+| REQ-L01–L04 | Lead capture → convert | 3 | Planned | |
+| REQ-M01 | Campaign / UTM | 3–4 | Planned | |
+| REQ-P01 / REQ-Q01 | Pipeline + Quotation workflow | 4 | Planned | |
+| REQ-J01–J02 / REQ-R02 | Project/Task + Timesheet WF | 5–6 | Planned | |
+| REQ-R01 | Resource Allocation | 6 | Planned | |
+| REQ-F01–F03 | Budget / PO / billing | 7 | Planned | |
+| REQ-O01 | Customer portal | 8 | Planned | |
+| REQ-G01–G02 | Risk / Change / SLA | 9 | Planned | |
+| REQ-B01–B02 | Dashboards | 10 | Planned | |
+| REQ-S02 / REQ-T01 | Security + tenancy | 11 | Planned | |
+| REQ-D01 | Hostinger CRM mount | 12 | Planned | |
+| — | E2E acceptance | 13 | Planned | |

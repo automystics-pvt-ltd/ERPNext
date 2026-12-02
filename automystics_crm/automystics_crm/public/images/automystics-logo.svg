@@ -1,0 +1,6 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Automystics">
+  <rect width="64" height="64" rx="14" fill="#0F766E"/>
+  <path d="M32 14L46.5 48H40.2L36.7 39.1H27.3L23.8 48H17.5L32 14Z" fill="#F8FAFC"/>
+  <path d="M29.1 34.4H34.9L32 26.8L29.1 34.4Z" fill="#99F6E4"/>
+  <circle cx="48.5" cy="17.5" r="3.5" fill="#5EEAD4"/>
+</svg>
