@@ -24,6 +24,7 @@ def after_install() -> None:
 	ensure_checkin_custom_fields()
 	_ensure_workflows()
 	_ensure_enterprise()
+	_ensure_workspace()
 	_ensure_branding_and_assets()
 	frappe.clear_cache()
 
@@ -35,6 +36,7 @@ def after_migrate() -> None:
 	ensure_checkin_custom_fields()
 	_ensure_workflows()
 	_ensure_enterprise()
+	_ensure_workspace()
 	_ensure_branding_and_assets()
 
 
@@ -42,6 +44,12 @@ def _ensure_enterprise() -> None:
 	from automystics_hrms.setup.enterprise import ensure_enterprise_foundations
 
 	ensure_enterprise_foundations()
+
+
+def _ensure_workspace() -> None:
+	from automystics_hrms.setup.workspace import ensure_workspace
+
+	ensure_workspace()
 
 
 def _ensure_workflows() -> None:

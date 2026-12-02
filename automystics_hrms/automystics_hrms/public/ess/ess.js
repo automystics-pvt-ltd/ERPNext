@@ -98,6 +98,12 @@
 				<div class="ess-actions" style="margin-top:0.75rem">
 					<a class="ess-btn secondary" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="/app/employee/${e.name || ""}">Open profile</a>
 					<button type="button" class="ess-btn ghost" id="btn-share-login-gps">Share login location</button>
+					${
+						state.status?.location_consent
+							? ""
+							: `<button type="button" class="ess-btn primary" id="btn-grant-consent">Grant location consent</button>`
+					}
+					<a class="ess-btn ghost" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="/hr-help">Onboarding help</a>
 				</div>
 			</section>
 			<section class="ess-card">
@@ -114,6 +120,17 @@
 				}
 				await call("automystics_hrms.api.ess.record_login_location", pos);
 				toast("Login location saved (permission-based)");
+			} catch (err) {
+				toast(err.message);
+			}
+		});
+		document.querySelector("#btn-grant-consent")?.addEventListener("click", async () => {
+			try {
+				const r = await call("automystics_hrms.api.ess.grant_location_consent", {
+					valid_days: 365,
+				});
+				toast(r.already ? "Consent already active" : `Consent granted until ${r.valid_upto}`);
+				await boot();
 			} catch (err) {
 				toast(err.message);
 			}
@@ -259,6 +276,62 @@
 			.catch((err) => toast(err.message));
 	}
 
+	function renderHelp() {
+		const consent = state.status?.location_consent;
+		document.querySelector("#tab-help").innerHTML = `
+			<section class="ess-card">
+				<h2>Location consent</h2>
+				<p class="ess-meta">${
+					consent
+						? "GPS check-in is allowed (consent granted)."
+						: "Grant consent before geofenced check-in works."
+				}</p>
+				${
+					consent
+						? ""
+						: `<button type="button" class="ess-btn primary" id="btn-help-consent">Grant location consent</button>`
+				}
+			</section>
+			<section class="ess-card">
+				<h2>How to check in</h2>
+				<ol class="ess-meta" style="padding-left:1.1rem;line-height:1.5">
+					<li>Open Attendance tab</li>
+					<li>Allow browser location</li>
+					<li>Stand inside your office geofence</li>
+					<li>Tap Check in / Check out</li>
+				</ol>
+				<p class="ess-meta">Login is not attendance. Access history is under the Access tab.</p>
+			</section>
+			<section class="ess-card">
+				<h2>Quick links</h2>
+				<ul class="ess-list" id="help-links"><li>Loading…</li></ul>
+			</section>
+		`;
+		document.querySelector("#btn-help-consent")?.addEventListener("click", async () => {
+			try {
+				const r = await call("automystics_hrms.api.ess.grant_location_consent", {
+					valid_days: 365,
+				});
+				toast(r.already ? "Consent already active" : `Consent granted until ${r.valid_upto}`);
+				await boot();
+				document.querySelector('.ess-tabs button[data-tab="help"]')?.click();
+			} catch (err) {
+				toast(err.message);
+			}
+		});
+		call("automystics_hrms.api.ess.get_help_links")
+			.then((data) => {
+				document.querySelector("#help-links").innerHTML =
+					(data.links || [])
+						.map(
+							(l) =>
+								`<li><a href="${l.href}">${l.label}</a><strong>→</strong></li>`
+						)
+						.join("") || "<li>No links</li>";
+			})
+			.catch((err) => toast(err.message));
+	}
+
 	async function doCheck(log_type) {
 		try {
 			toast("Requesting location permission…");
@@ -292,6 +365,7 @@
 				if (tab === "leave") renderLeave();
 				if (tab === "payslips") renderPayslips();
 				if (tab === "access") renderAccess();
+				if (tab === "help") renderHelp();
 				history.replaceState({}, "", `#${tab}`);
 			});
 		});

@@ -1,0 +1,73 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("HR Onboarding Help") }}{% endblock %}
+
+{% block head_include %}
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="/assets/automystics_hrms/ess/ess.css" />
+<style>
+	.help-wrap { max-width: 44rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+	.help-wrap h1 { font-size: 1.5rem; margin: 0 0 0.5rem; }
+	.help-wrap h2 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+	.help-wrap ol, .help-wrap ul { padding-left: 1.2rem; line-height: 1.55; }
+	.help-wrap a { color: #0f766e; }
+	.help-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem 1.1rem; margin: 0.75rem 0; }
+	.help-meta { color: #64748b; font-size: 0.9rem; }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="help-wrap">
+	<p class="help-meta"><a href="/ess">{{ _("ESS") }}</a> · <a href="/hr-home">{{ _("HR Home") }}</a> · <a href="/app/automystics-hr">{{ _("Automystics HR Desk") }}</a></p>
+	<h1>{{ _("How to onboard, check in, and capture location") }}</h1>
+	<p class="help-meta">{{ _("Use Desk workspace") }} <strong>Automystics HR</strong> {{ _("or the links below. Site:") }} <code>hrms.localhost:8001</code></p>
+
+	<div class="help-card">
+		<h2>1. {{ _("Set up a new employee (HR)") }}</h2>
+		<ol>
+			<li>{{ _("Open") }} <a href="/app/user">{{ _("User") }}</a> → {{ _("New → set email + Role Profile") }} <code>Automystics Employee</code></li>
+			<li>{{ _("Open") }} <a href="/app/employee">{{ _("Employee") }}</a> → {{ _("New → fill joining details → set") }} <strong>User ID</strong> {{ _("to that User → Status Active") }}</li>
+			<li>{{ _("Open") }} <a href="/app/shift-assignment">{{ _("Shift Assignment") }}</a> → {{ _("New → Submit (needed for auto attendance)") }}</li>
+			<li>{{ _("Optional:") }} <a href="/app/salary-structure-assignment">{{ _("Salary Structure Assignment") }}</a>, <a href="/app/leave-allocation">{{ _("Leave Allocation") }}</a></li>
+		</ol>
+	</div>
+
+	<div class="help-card">
+		<h2>2. {{ _("Give access") }}</h2>
+		<ul>
+			<li>{{ _("Login = User email + password") }}</li>
+			<li>{{ _("ESS portal") }}: <a href="/ess">/ess</a></li>
+			<li>{{ _("If ESS says no employee linked: Employee.User ID is missing") }}</li>
+		</ul>
+	</div>
+
+	<div class="help-card">
+		<h2>3. {{ _("Location capture (HR once + employee consent)") }}</h2>
+		<ol>
+			<li>{{ _("Create") }} <a href="/app/authorised-work-location">{{ _("Authorised Work Location") }}</a> {{ _("with lat/long + radius") }}</li>
+			<li>{{ _("Create & Submit") }} <a href="/app/employee-location-consent">{{ _("Employee Location Consent") }}</a> {{ _("for the employee — or employee grants it in ESS Help tab") }}</li>
+			<li>{{ _("GPS check-in only works inside the geofence after consent") }}</li>
+		</ol>
+	</div>
+
+	<div class="help-card">
+		<h2>4. {{ _("Check-in / Check-out") }}</h2>
+		<ol>
+			<li>{{ _("Employee opens") }} <a href="/ess">/ess</a> → {{ _("Attendance") }}</li>
+			<li>{{ _("Allow browser location → Check in / Check out") }}</li>
+			<li>{{ _("Login is NOT attendance. Access history is under ESS → Access") }}</li>
+			<li>{{ _("Wrong/missing punch → Attendance Correction on ESS or") }} <a href="/app/attendance-correction-request">{{ _("Desk") }}</a></li>
+		</ol>
+	</div>
+
+	<div class="help-card">
+		<h2>5. {{ _("Where to find each screen") }}</h2>
+		<ul>
+			<li><a href="/app/automystics-hr">{{ _("Desk → Automystics HR") }}</a> {{ _("(shortcuts + cards)") }}</li>
+			<li><a href="/app/employee-login-history">{{ _("Employee Login History") }}</a></li>
+			<li><a href="/app/query-report/Attendance%20Exceptions">{{ _("Attendance Exceptions report") }}</a></li>
+			<li><a href="/app/company-policy">{{ _("Company Policy") }}</a></li>
+		</ul>
+	</div>
+</div>
+{% endblock %}

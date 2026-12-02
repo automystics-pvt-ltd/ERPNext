@@ -5,7 +5,7 @@ app_description = "Automystics extensions for Frappe HR: roles, audit, location 
 app_email = "developers@automystics.com"
 app_license = "gpl-3.0"
 app_logo_url = "/assets/automystics_hrms/images/automystics-logo.svg"
-app_home = "/desk/hr-setup"
+app_home = "/desk/automystics-hr"
 
 add_to_apps_screen = [
 	{
@@ -30,6 +30,7 @@ app_include_js = ["/assets/automystics_hrms/js/automystics_desk.js"]
 website_route_rules = [
 	{"from_route": "/hr-home", "to_route": "hr_home"},
 	{"from_route": "/ess", "to_route": "ess"},
+	{"from_route": "/hr-help", "to_route": "hr_help"},
 ]
 
 # Prefer persona home for Employee desk users when configured via boot.
