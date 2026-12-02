@@ -60,6 +60,8 @@ scheduler_events = {
 		"automystics_hrms.tasks.daily.send_leave_balance_reminders",
 		"automystics_hrms.tasks.daily.send_missing_checkout_reminders",
 		"automystics_hrms.tasks.daily.send_employee_document_expiry_alerts",
+		"automystics_hrms.tasks.daily.send_ops_digest",
+		"automystics_hrms.tasks.daily.apply_data_retention_flags",
 	],
 }
 

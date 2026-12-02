@@ -350,3 +350,51 @@ def submit_attendance_correction(
 	doc = frappe.get_doc(payload)
 	doc.insert()
 	return {"name": doc.name, "docstatus": doc.docstatus}
+
+
+@frappe.whitelist()
+def list_policies() -> list[dict]:
+	"""Active company policies for the logged-in employee."""
+	employee = _require_employee()
+	if not employee or not frappe.db.exists("DocType", "Company Policy"):
+		return []
+	company = frappe.db.get_value("Employee", employee, "company")
+	policies = frappe.get_all(
+		"Company Policy",
+		filters={"company": company, "is_active": 1},
+		fields=["name", "policy_title", "policy_type", "version", "effective_from", "requires_acknowledgement"],
+		order_by="effective_from desc",
+		limit=50,
+	)
+	acked = set()
+	if frappe.db.exists("DocType", "Policy Acknowledgement"):
+		acked = set(
+			frappe.get_all(
+				"Policy Acknowledgement",
+				filters={"employee": employee},
+				pluck="policy",
+			)
+		)
+	for p in policies:
+		p["acknowledged"] = p["name"] in acked
+	return policies
+
+
+@frappe.whitelist()
+def acknowledge_policy(policy: str) -> dict:
+	employee = _require_employee()
+	if not employee:
+		frappe.throw(_("Employee required"))
+	if not frappe.db.exists("Company Policy", policy):
+		frappe.throw(_("Policy not found"))
+	doc = frappe.get_doc(
+		{
+			"doctype": "Policy Acknowledgement",
+			"employee": employee,
+			"policy": policy,
+			"acknowledged_on": now_datetime(),
+			"acknowledgement_channel": "ESS",
+		}
+	)
+	doc.insert()
+	return {"name": doc.name, "policy": policy}

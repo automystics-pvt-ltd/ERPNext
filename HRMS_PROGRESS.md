@@ -9,39 +9,40 @@
 
 ## Phase 6+ — Desktop + Mobile ESS & Personas (2026-12-02 IST)
 
-- [x] Mobile-first ESS portal `/ess` (tabs: Home, Attendance, Leave, Payslips, Access)
-- [x] PWA manifest + service worker under `public/ess/`
-- [x] Persona dashboard `/hr-home` via `api.persona.get_dashboard`
-- [x] Role Profiles for all 9 Automystics personas
-- [x] ESS APIs: get_context, check_in_out, apply_leave, list_attendance, login history, login GPS, corrections
-- [x] Employee Checkin Custom Fields: attendance_source, device_type, browser, location_address
-- [x] Login History fields: device_type, browser, session_duration_minutes
-- [x] Schedulers: leave expiry, missing checkout (>12h), employee document expiry dates
-- [x] Verified as `asha.verma@automystics.com` (Employee): ESS/HR-Home HTTP 200; IN/OUT check-ins with geofence; persona KPIs; Admin Super Admin dashboard
+- [x] Mobile-first ESS portal `/ess` + PWA
+- [x] Persona dashboard `/hr-home`
+- [x] Role Profiles ×9
+- [x] ESS APIs + schedulers
+- [x] Gap analysis pass (workflows, shifts, ESS checkout)
 
-### Evidence
+## Enterprise master gap pass (2026-12-02 IST)
 
-- ESS assets HTTP 200; mobile 390px + desktop 1280 layout shots
-- Check-ins `EMP-CKIN-12-2026-000005/000006`
-- Payslip KPI ₹38,400 on Employee persona dashboard
+- [x] Cross-check REQ-01…18 + ENT-01…18 against live site
+- [x] Deliverables: MASTER_GAP, TRACEABILITY, SCREEN inventory, WORKFLOW, PAYROLL, SECURITY, INTEGRATION, TEST_RESULTS, PROGRESS, KNOWN_ISSUES
+- [x] Payroll Entry Approval workflow (maker-checker)
+- [x] User Permission seed (Employee + Company)
+- [x] Branch seed (HQ - Bengaluru)
+- [x] Company Policy + Policy Acknowledgement + ESS APIs
+- [x] Approval Delegation DocType
+- [x] HR Integration Registry
+- [x] Data Retention Policy + conservative purge job
+- [x] Attendance Exceptions Script Report
+- [x] Ops monitoring API + daily digest
+- [x] Employee letter Email Templates (AM *)
+- [x] Payroll Settings India statute toggles
+- [x] Automated enterprise + gap tests
+- [ ] MG-001 India registration numbers (ops)
+- [ ] MG-002 SMTP Email Account (credentials)
+- [ ] MG-003 Biometric/bank vendors (licence)
+- [ ] MG-004 Second company currency demo
+- [ ] MG-005 ESS camera upload
+- [ ] MG-006 Physical device farm
+- [ ] MG-007 Leave Policy Assignment for all staff
 
-## Gap analysis pass (2026-12-02 IST)
+## Evidence artifacts
 
-- [x] Application inventory + gap register (`HRMS_GAP_ANALYSIS.md`)
-- [x] Screen / functional / workflow / permission / responsive docs
-- [x] Fixed G-001 Shift Assignments + Attendance Present
-- [x] Fixed G-002 Leave / Correction / Expense workflows (`setup/workflows.py`)
-- [x] Fixed G-003 ESS OUT same-second timestamp nudge
-- [x] Automated gap test module `tests/test_gap_validation.py`
-- [ ] G-008 india_payroll statutory UI configuration
-- [ ] G-009 full User Permission packs + salary field permlevels
-- [ ] G-010 Payroll Entry approval workflow
-- [ ] G-011 ESS camera/profile upload
-- [ ] G-014 physical iOS/Android device farm
-
-## Remaining
-
-- User Permission packs for dept isolation + field permlevels
-- india_payroll statutory masters UI configuration
-- Payroll Entry approval workflow
-- Broader multi-device GUI video (iOS/Android real devices)
+- `/opt/cursor/artifacts/enterprise_audit.json`
+- `/opt/cursor/artifacts/enterprise_seed_result.json`
+- `/opt/cursor/artifacts/enterprise_tests.log`
+- `/opt/cursor/artifacts/ess_mobile_390.png` (prior)
+- `/opt/cursor/artifacts/ess_desktop_1280.png` (prior)

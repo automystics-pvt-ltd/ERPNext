@@ -23,6 +23,7 @@ def after_install() -> None:
 	ensure_role_profiles()
 	ensure_checkin_custom_fields()
 	_ensure_workflows()
+	_ensure_enterprise()
 	_ensure_branding_and_assets()
 	frappe.clear_cache()
 
@@ -33,7 +34,14 @@ def after_migrate() -> None:
 	ensure_role_profiles()
 	ensure_checkin_custom_fields()
 	_ensure_workflows()
+	_ensure_enterprise()
 	_ensure_branding_and_assets()
+
+
+def _ensure_enterprise() -> None:
+	from automystics_hrms.setup.enterprise import ensure_enterprise_foundations
+
+	ensure_enterprise_foundations()
 
 
 def _ensure_workflows() -> None:
@@ -162,6 +170,11 @@ def ensure_role_permissions() -> None:
 			"Authorised Work Location": full,
 			"Attendance Correction Request": full,
 			"Exit Clearance Checklist": full,
+			"Company Policy": full,
+			"Policy Acknowledgement": full,
+			"Approval Delegation": full,
+			"HR Integration Registry": full,
+			"Data Retention Policy": full,
 		},
 		"HR Executive": {
 			"Employee": manage,
@@ -174,6 +187,8 @@ def ensure_role_permissions() -> None:
 			"Job Applicant": manage,
 			"Attendance Correction Request": manage,
 			"Employee Login History": {"read": 1, "report": 1, "print": 1},
+			"Company Policy": {"read": 1, "report": 1, "print": 1},
+			"Policy Acknowledgement": manage,
 		},
 		"Payroll Admin": {
 			"Salary Structure": full,
@@ -184,6 +199,7 @@ def ensure_role_permissions() -> None:
 			"Employee Advance": manage,
 			"Full and Final Statement": full,
 			"Gratuity": full,
+			"HR Integration Registry": {"read": 1, "report": 1, "export": 1},
 		},
 		"Finance Manager": {
 			"Salary Slip": approve,
@@ -199,12 +215,14 @@ def ensure_role_permissions() -> None:
 			"Expense Claim": approve,
 			"Attendance Correction Request": approve,
 			"Appraisal": manage,
+			"Approval Delegation": employee,
 		},
 		"Reporting Manager": {
 			"Attendance": approve,
 			"Leave Application": approve,
 			"Expense Claim": approve,
 			"Attendance Correction Request": approve,
+			"Approval Delegation": employee,
 		},
 		"Employee": {
 			"Employee": {"read": 1, "write": 1, "print": 1},
@@ -219,12 +237,17 @@ def ensure_role_permissions() -> None:
 			"Attendance Correction Request": employee,
 			"Exit Clearance Checklist": {"read": 1, "print": 1},
 			"Authorised Work Location": {"read": 1},
+			"Company Policy": {"read": 1, "print": 1},
+			"Policy Acknowledgement": employee,
+			"Approval Delegation": employee,
 		},
 		"Super Admin": {
 			"Employee": full,
 			"Payroll Entry": full,
 			"Salary Slip": full,
 			"Employee Login History": full,
+			"HR Integration Registry": full,
+			"Data Retention Policy": full,
 		},
 	}
 
