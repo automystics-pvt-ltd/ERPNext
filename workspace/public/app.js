@@ -321,6 +321,29 @@ async function mountIsland() {
       user: "Administrator",
       base_url: "",
       navigate: (route) => toast(`Would open ${route}`),
+      format: (value, df = {}, doc = {}) => {
+        if (df.fieldtype === "Currency") {
+          const currency = doc.currency || "USD";
+          return new Intl.NumberFormat(state.settings.locale, {
+            style: "currency",
+            currency,
+            maximumFractionDigits: Number(df.precision ?? 0),
+          }).format(Number(value) || 0);
+        }
+        if (df.fieldtype === "Date") {
+          return window.moment(value).format("D MMM YYYY");
+        }
+        return String(value ?? "");
+      },
+      format_axis_number: (value, df = {}, doc = {}) => {
+        const currency = doc.currency || "USD";
+        return new Intl.NumberFormat(state.settings.locale, {
+          style: "currency",
+          currency,
+          notation: "compact",
+          maximumFractionDigits: 1,
+        }).format(Number(value) || 0);
+      },
     },
   });
 }

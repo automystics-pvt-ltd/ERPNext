@@ -1,5 +1,6 @@
 {
   "project": "PROJ-0001",
+  "currency": "USD",
   "errors": {},
   "summary": {
     "status": "Open",
