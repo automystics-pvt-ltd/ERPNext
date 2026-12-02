@@ -372,6 +372,10 @@
 			await boot();
 		} catch (err) {
 			toast(err.message);
+			// Refresh status after "Already checked in" / geofence errors so header is not stale
+			try {
+				await boot();
+			} catch (_) {}
 		}
 	}
 
