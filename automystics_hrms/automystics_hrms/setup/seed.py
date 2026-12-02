@@ -8,6 +8,8 @@ from __future__ import annotations
 import frappe
 from frappe.utils import add_days, getdate, nowdate
 
+from automystics_hrms.setup.payroll_accounts import ensure_payroll_accounts
+
 
 def run() -> dict:
 	_ensure_warehouse_types()
@@ -21,6 +23,7 @@ def run() -> dict:
 	_ensure_work_location(company)
 	_ensure_holiday_assignments(company, holiday, employees)
 	_ensure_fiscal_year(company)
+	accounts = ensure_payroll_accounts(company)
 	structure = _ensure_salary_structure(company)
 	assignments = _ensure_salary_assignments(company, structure, employees)
 	return {
@@ -32,6 +35,7 @@ def run() -> dict:
 		"employees": employees,
 		"salary_structure": structure,
 		"salary_assignments": assignments,
+		"payroll_accounts": accounts,
 	}
 
 

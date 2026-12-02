@@ -39,7 +39,7 @@ Results: `PASS` / `FAIL` / `BLOCKED` / `NOT RUN`
 
 | ID | Case | Result |
 |---|---|---|
-| TC-Pay01 | Assign salary structure; create Payroll Entry for period | PASS (structure+assignment; Payroll Entry pending) |
+| TC-Pay01 | Assign salary structure; create Payroll Entry for period | PASS |
 | TC-Pay02 | Mid-month joiner gets pro-rated earnings | NOT RUN |
 | TC-Pay03 | Mid-month exit gets pro-rated + FnF components | NOT RUN |
 | TC-Pay04 | PF employee + employer within wage ceiling | NOT RUN |
@@ -51,6 +51,7 @@ Results: `PASS` / `FAIL` / `BLOCKED` / `NOT RUN`
 | TC-Pay10 | Loan installment appears as deduction | NOT RUN |
 | TC-Pay11 | Payslip PDF generates; email queue receives message | NOT RUN |
 | TC-Pay12 | Salary Slip calculates Basic+HRA-PF and submits | PASS (gross 42000 / net 38400) |
+| TC-Pay13 | Payroll accrual creates submitted Journal Entry | PASS (ACC-JV-2026-00001 debit 42000) |
 
 ## Permissions
 
