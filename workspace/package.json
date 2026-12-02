@@ -1,0 +1,10 @@
+{
+  "name": "erpnext-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Friendly multi-module workspace shell for Automystics ERPNext",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}

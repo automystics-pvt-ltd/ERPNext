@@ -1,0 +1,76 @@
+{
+  "project": "PROJ-0001",
+  "company": "Automystics Workspace",
+  "fiscal_year": "2026",
+  "currency": "USD",
+  "access": {
+    "ledger": true,
+    "budgets": true,
+    "manage_budgets": true
+  },
+  "rows": [
+    {
+      "account": "Direct Expenses - AW",
+      "root_type": "Expense",
+      "actual": 76400,
+      "committed": 8200,
+      "entries": 14,
+      "status": "ok",
+      "budget": {
+        "amount": 90000,
+        "spent": 76400,
+        "available": 5400,
+        "rule": "Warn if over budget"
+      }
+    },
+    {
+      "account": "Cost of Goods Sold - AW",
+      "root_type": "Expense",
+      "actual": 39100,
+      "committed": 3100,
+      "entries": 8,
+      "status": "ok",
+      "budget": {
+        "amount": 45000,
+        "spent": 39100,
+        "available": 2800,
+        "rule": "Warn if over budget"
+      }
+    },
+    {
+      "account": "Indirect Expenses - AW",
+      "root_type": "Expense",
+      "actual": 9400,
+      "committed": 0,
+      "entries": 5,
+      "status": "over",
+      "budget": {
+        "amount": 8000,
+        "spent": 9400,
+        "available": -1400,
+        "rule": "Stop spending when over"
+      }
+    },
+    {
+      "account": "Sales - AW",
+      "root_type": "Income",
+      "actual": 186000,
+      "committed": 0,
+      "entries": 3,
+      "status": "ok",
+      "budget": null
+    }
+  ],
+  "monthly": [
+    { "month": "2026-08", "actual": 14000, "budget": 18000 },
+    { "month": "2026-09", "actual": 23600, "budget": 25000 },
+    { "month": "2026-10", "actual": 31500, "budget": 30000 },
+    { "month": "2026-11", "actual": 36500, "budget": 35000 },
+    { "month": "2026-12", "actual": 18900, "budget": 22000 }
+  ],
+  "reports": [
+    "Budget Variance Report",
+    "General Ledger",
+    "Profit and Loss Statement"
+  ]
+}

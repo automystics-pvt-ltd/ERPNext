@@ -1,0 +1,122 @@
+{
+  "selling": {
+    "title": "Selling",
+    "blurb": "Quotes, orders, and invoices that keep cash coming in.",
+    "kpis": [
+      { "label": "Open Quotations", "value": "7", "hint": "Waiting on customer reply" },
+      { "label": "Sales Orders", "value": "12", "hint": "Confirmed this month" },
+      { "label": "To Bill", "value": "$34k", "hint": "Delivered, not yet invoiced" },
+      { "label": "Collection", "value": "92%", "hint": "Of invoices paid on time" }
+    ],
+    "rows": [
+      { "name": "QTN-0041", "party": "Northwind Traders", "status": "Open", "amount": "$18,400", "due": "5 Dec" },
+      { "name": "SO-0098", "party": "Brightline Retail", "status": "To Deliver", "amount": "$42,000", "due": "12 Dec" },
+      { "name": "SINV-00012", "party": "Northwind Traders", "status": "Paid", "amount": "$52,000", "due": "28 Nov" }
+    ],
+    "columns": ["Document", "Customer", "Status", "Amount", "Date"],
+    "actions": ["New Quotation", "New Sales Order", "New Invoice"]
+  },
+  "buying": {
+    "title": "Buying",
+    "blurb": "Purchase requests and supplier invoices without surprise spend.",
+    "kpis": [
+      { "label": "Material Requests", "value": "4", "hint": "Awaiting purchase" },
+      { "label": "Open POs", "value": "6", "hint": "With suppliers" },
+      { "label": "To Receive", "value": "3", "hint": "Shipments in transit" },
+      { "label": "Unbilled", "value": "$9.2k", "hint": "Received, no invoice yet" }
+    ],
+    "rows": [
+      { "name": "PO-0221", "party": "SteelWorks Ltd", "status": "To Receive", "amount": "$22,100", "due": "4 Dec" },
+      { "name": "MR-0110", "party": "Warehouse fit-out", "status": "Pending", "amount": "$6,400", "due": "Today" },
+      { "name": "PINV-0044", "party": "BuildMart", "status": "Unpaid", "amount": "$6,400", "due": "1 Dec" }
+    ],
+    "columns": ["Document", "Supplier / Project", "Status", "Amount", "Date"],
+    "actions": ["New Material Request", "New Purchase Order", "New Purchase Invoice"]
+  },
+  "stock": {
+    "title": "Stock",
+    "blurb": "Know what is on hand before the site asks for it.",
+    "kpis": [
+      { "label": "Warehouses", "value": "3", "hint": "Main, Site, Transit" },
+      { "label": "Low stock", "value": "5", "hint": "Below reorder level" },
+      { "label": "Pending transfers", "value": "2", "hint": "Between warehouses" },
+      { "label": "Inventory value", "value": "$218k", "hint": "At valuation rate" }
+    ],
+    "rows": [
+      { "name": "Structural beam", "party": "Main Store", "status": "Low", "amount": "12 pcs", "due": "Reorder" },
+      { "name": "Concrete mix", "party": "Site Store", "status": "OK", "amount": "48 bags", "due": "—" },
+      { "name": "STE-0188", "party": "Main → Site", "status": "Draft", "amount": "Transfer", "due": "Today" }
+    ],
+    "columns": ["Item / Entry", "Location", "Status", "Qty / Type", "Action"],
+    "actions": ["Stock Entry", "Material Request", "Stock Balance"]
+  },
+  "manufacturing": {
+    "title": "Manufacturing",
+    "blurb": "Bills of materials and work orders that stay on schedule.",
+    "kpis": [
+      { "label": "Active BOMs", "value": "9", "hint": "Default for items" },
+      { "label": "Work Orders", "value": "4", "hint": "In progress" },
+      { "label": "Job Cards", "value": "11", "hint": "Open on shop floor" },
+      { "label": "On-time", "value": "88%", "hint": "Completed this month" }
+    ],
+    "rows": [
+      { "name": "WO-0077", "party": "Panel assembly", "status": "In Process", "amount": "60%", "due": "9 Dec" },
+      { "name": "BOM-Panel-A", "party": "Default", "status": "Active", "amount": "18 ops", "due": "—" },
+      { "name": "JC-0192", "party": "Welding bay", "status": "Open", "amount": "4 h left", "due": "Today" }
+    ],
+    "columns": ["Document", "Operation / Item", "Status", "Progress", "Due"],
+    "actions": ["New Work Order", "New BOM", "Production Plan"]
+  },
+  "hr": {
+    "title": "HR & Payroll",
+    "blurb": "People, attendance, and leave that project teams can trust.",
+    "kpis": [
+      { "label": "Employees", "value": "28", "hint": "Active on payroll" },
+      { "label": "On leave", "value": "3", "hint": "Today" },
+      { "label": "Open claims", "value": "5", "hint": "Expense claims to approve" },
+      { "label": "Timesheets", "value": "14", "hint": "Draft this week" }
+    ],
+    "rows": [
+      { "name": "Alex Rivera", "party": "Projects", "status": "Present", "amount": "48 h", "due": "This week" },
+      { "name": "Sam Okonkwo", "party": "Projects", "status": "Leave", "amount": "Annual", "due": "Until 5 Dec" },
+      { "name": "EXP-0033", "party": "Priya Shah", "status": "Pending", "amount": "$240", "due": "Approve" }
+    ],
+    "columns": ["Person / Claim", "Team", "Status", "Detail", "Next step"],
+    "actions": ["Attendance", "Leave Application", "Expense Claim"]
+  },
+  "accounting": {
+    "title": "Accounting",
+    "blurb": "Books, receivables, and payables in one calm place.",
+    "kpis": [
+      { "label": "Receivables", "value": "$61k", "hint": "Outstanding invoices" },
+      { "label": "Payables", "value": "$27k", "hint": "Due to suppliers" },
+      { "label": "Bank balance", "value": "$184k", "hint": "Primary account" },
+      { "label": "Unreconciled", "value": "9", "hint": "Bank entries to match" }
+    ],
+    "rows": [
+      { "name": "JV-0104", "party": "Month-end accruals", "status": "Submitted", "amount": "$8,200", "due": "30 Nov" },
+      { "name": "PE-0061", "party": "SteelWorks Ltd", "status": "Draft", "amount": "$22,100", "due": "Pay" },
+      { "name": "Bank Rec", "party": "Operating Account", "status": "Partial", "amount": "9 left", "due": "Today" }
+    ],
+    "columns": ["Document", "Party / Account", "Status", "Amount", "Action"],
+    "actions": ["Journal Entry", "Payment Entry", "Bank Reconciliation"]
+  },
+  "tasks": {
+    "title": "Tasks",
+    "blurb": "Every open loop on Harbour warehouse fit-out.",
+    "kpis": [
+      { "label": "Open", "value": "5", "hint": "Across the project" },
+      { "label": "Overdue", "value": "1", "hint": "Needs a new date" },
+      { "label": "Due soon", "value": "2", "hint": "Next 7 days" },
+      { "label": "Unassigned", "value": "1", "hint": "No owner yet" }
+    ],
+    "rows": [
+      { "name": "TASK-0001", "party": "Pour the foundation slab", "status": "Overdue", "amount": "Alex", "due": "20 Nov" },
+      { "name": "TASK-0002", "party": "Order structural steel", "status": "Unassigned", "amount": "—", "due": "8 Dec" },
+      { "name": "TASK-0003", "party": "Electrical rough-in", "status": "Open", "amount": "Alex", "due": "10 Dec" },
+      { "name": "TASK-0004", "party": "HVAC duct install", "status": "Working", "amount": "Sam", "due": "14 Dec" }
+    ],
+    "columns": ["Task", "Subject", "Status", "Owner", "Due"],
+    "actions": ["New Task", "My Tasks", "Gantt"]
+  }
+}

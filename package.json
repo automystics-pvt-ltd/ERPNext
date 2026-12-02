@@ -12,9 +12,11 @@
     "url": "https://github.com/frappe/erpnext/issues"
   },
   "scripts": {
-    "postinstall": "cd banking && yarn install && cd ../islands && yarn install",
-    "dev": "cd banking && yarn dev",
-    "build": "cd banking && yarn build && cd ../islands && yarn build",
+    "postinstall": "cd islands && yarn install",
+    "dev": "node workspace/server.mjs",
+    "workspace": "node workspace/server.mjs",
+    "build": "cd islands && yarn build",
+    "build:islands": "cd islands && yarn build",
     "test:js": "node --test \"erpnext/tests/js/**/*.test.mjs\""
   },
   "devDependencies": {},
