@@ -1,0 +1,12 @@
+# Stage-1 Docker MariaDB tuning for ~15GB Hostinger KVM4 (erp360).
+# Mount into the db service or pass equivalent --command flags in compose.
+[mysqld]
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+innodb_buffer_pool_size = 4G
+innodb_log_file_size = 512M
+max_connections = 200
+slow_query_log = 1
+slow_query_log_file = /var/lib/mysql/slow.log
+long_query_time = 1
+log_queries_not_using_indexes = 0

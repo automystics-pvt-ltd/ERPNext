@@ -266,11 +266,47 @@ def ensure_role_permissions() -> None:
 			_ensure_custom_perm(doctype, role, perms)
 
 
-def _ensure_custom_perm(doctype: str, role: str, perms: dict) -> None:
+def _ensure_custom_perm(doctype: str, role: str, perms: dict, *, force_update: bool = False) -> None:
+	"""Insert or optionally update Custom DocPerm for Automystics roles.
+
+	Default remains insert-only when a DocPerm/Custom DocPerm already exists, so
+	operator customizations are preserved. Pass force_update=True (or set site
+	config automystics_force_perm_sync=1) to re-apply the matrix values.
+	"""
+	force_update = force_update or bool(frappe.conf.get("automystics_force_perm_sync"))
 	if frappe.db.exists("DocPerm", {"parent": doctype, "role": role, "permlevel": 0}):
 		return
-	if frappe.db.exists("Custom DocPerm", {"parent": doctype, "role": role, "permlevel": 0}):
+
+	fields = {
+		"read": perms.get("read", 0),
+		"write": perms.get("write", 0),
+		"create": perms.get("create", 0),
+		"delete": perms.get("delete", 0),
+		"submit": perms.get("submit", 0),
+		"cancel": perms.get("cancel", 0),
+		"amend": perms.get("amend", 0),
+		"report": perms.get("report", 0),
+		"export": perms.get("export", 0),
+		"import": perms.get("import", 0),
+		"share": perms.get("share", 0),
+		"print": perms.get("print", 0),
+		"email": perms.get("email", 0),
+	}
+
+	existing = frappe.db.exists("Custom DocPerm", {"parent": doctype, "role": role, "permlevel": 0})
+	if existing:
+		if not force_update:
+			return
+		doc = frappe.get_doc("Custom DocPerm", existing)
+		changed = False
+		for key, value in fields.items():
+			if doc.get(key) != value:
+				doc.set(key, value)
+				changed = True
+		if changed:
+			doc.save(ignore_permissions=True)
 		return
+
 	doc = frappe.get_doc(
 		{
 			"doctype": "Custom DocPerm",
@@ -279,19 +315,7 @@ def _ensure_custom_perm(doctype: str, role: str, perms: dict) -> None:
 			"parentfield": "permissions",
 			"role": role,
 			"permlevel": 0,
-			"read": perms.get("read", 0),
-			"write": perms.get("write", 0),
-			"create": perms.get("create", 0),
-			"delete": perms.get("delete", 0),
-			"submit": perms.get("submit", 0),
-			"cancel": perms.get("cancel", 0),
-			"amend": perms.get("amend", 0),
-			"report": perms.get("report", 0),
-			"export": perms.get("export", 0),
-			"import": perms.get("import", 0),
-			"share": perms.get("share", 0),
-			"print": perms.get("print", 0),
-			"email": perms.get("email", 0),
+			**fields,
 		}
 	)
 	doc.insert(ignore_permissions=True)

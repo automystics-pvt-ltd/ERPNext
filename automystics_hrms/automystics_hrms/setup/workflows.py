@@ -12,6 +12,8 @@ def ensure_workflows() -> list[str]:
 	_ensure_states()
 	_ensure_actions()
 	created = []
+	# Payroll Entry workflow is opt-in: native HRMS submit UX often conflicts.
+	# Enable with site_config automystics_enable_payroll_workflow=1.
 	specs = [
 		(
 			"Leave Application Approval",
@@ -59,24 +61,27 @@ def ensure_workflows() -> list[str]:
 				("Pending", "Reject", "Rejected", "Finance Manager"),
 			],
 		),
-		(
-			"Payroll Entry Approval",
-			"Payroll Entry",
-			[
-				("Draft Review", 0, "Payroll Admin"),
-				("Pending Finance", 0, "Payroll Admin"),
-				("Approved", 1, "Finance Manager"),
-				("Rejected", 0, "Finance Manager"),
-			],
-			[
-				("Draft Review", "Submit", "Pending Finance", "Payroll Admin"),
-				("Draft Review", "Submit", "Pending Finance", "HR Admin"),
-				("Pending Finance", "Approve", "Approved", "Finance Manager"),
-				("Pending Finance", "Approve", "Approved", "Accounts Manager"),
-				("Pending Finance", "Reject", "Rejected", "Finance Manager"),
-			],
-		),
 	]
+	if frappe.conf.get("automystics_enable_payroll_workflow"):
+		specs.append(
+			(
+				"Payroll Entry Approval",
+				"Payroll Entry",
+				[
+					("Draft Review", 0, "Payroll Admin"),
+					("Pending Finance", 0, "Payroll Admin"),
+					("Approved", 1, "Finance Manager"),
+					("Rejected", 0, "Finance Manager"),
+				],
+				[
+					("Draft Review", "Submit", "Pending Finance", "Payroll Admin"),
+					("Draft Review", "Submit", "Pending Finance", "HR Admin"),
+					("Pending Finance", "Approve", "Approved", "Finance Manager"),
+					("Pending Finance", "Approve", "Approved", "Accounts Manager"),
+					("Pending Finance", "Reject", "Rejected", "Finance Manager"),
+				],
+			)
+		)
 	for name, doctype, states, transitions in specs:
 		if _ensure_workflow(name, doctype, states, transitions):
 			created.append(name)
