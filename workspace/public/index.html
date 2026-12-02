@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Automystics ERPNext Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;550;650&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div id="app" class="app" aria-live="polite"></div>
+    <div id="toast" class="toast" role="status"></div>
+    <script>
+      window.__ = (text, values) => {
+        if (!values || !values.length) return text;
+        return String(text).replace(/\{(\d+)\}/g, (_, i) => values[i] ?? "");
+      };
+      window.moment = (input) => {
+        const date = input ? new Date(input) : new Date();
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        return {
+          year: () => date.getFullYear(),
+          format: (fmt) => {
+            const day = date.getDate();
+            const mon = months[date.getMonth()];
+            const year = date.getFullYear();
+            if (String(fmt).includes("YYYY")) return `${day} ${mon} ${year}`;
+            if (String(fmt).includes("YY")) return `${day} ${mon} ${String(year).slice(2)}`;
+            return `${day} ${mon}`;
+          },
+          diff: () => 1,
+        };
+      };
+    </script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

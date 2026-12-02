@@ -1,0 +1,72 @@
+{
+  "project": "PROJ-0001",
+  "errors": {},
+  "summary": {
+    "has_tasks": true,
+    "all_cancelled": false,
+    "task_count": 12
+  },
+  "stats": {
+    "open_tasks": { "count": 5, "due_soon": 2, "due_soon_days": 7 },
+    "overdue": { "count": 1, "oldest_days_late": 12, "tasks": ["TASK-0001"] },
+    "hours": { "logged": 86, "expected": 120 }
+  },
+  "planned_vs_completed": {
+    "has_plan": true,
+    "method": "Task Completion",
+    "today_index": 4,
+    "undated": 1,
+    "total": 12,
+    "completed_without_date": 0,
+    "points": [
+      { "date": "2026-11-03", "planned": 8, "completed": 6 },
+      { "date": "2026-11-10", "planned": 24, "completed": 18 },
+      { "date": "2026-11-17", "planned": 42, "completed": 35 },
+      { "date": "2026-11-24", "planned": 63, "completed": 51 },
+      { "date": "2026-12-01", "planned": 80, "completed": 64 }
+    ]
+  },
+  "tasks_by_status": {
+    "statuses": [
+      { "status": "Open", "count": 3, "tasks": ["TASK-0003"] },
+      { "status": "Working", "count": 2, "tasks": ["TASK-0004"] },
+      { "status": "Completed", "count": 6, "tasks": ["TASK-0005"] },
+      { "status": "Overdue", "count": 1, "tasks": ["TASK-0001"] }
+    ]
+  },
+  "needs_attention": {
+    "total": 2,
+    "due_soon_days": 7,
+    "tasks": [
+      {
+        "task": "TASK-0001",
+        "subject": "Pour the foundation slab",
+        "reason": "Overdue",
+        "assigned_to": ["alex@example.com"],
+        "due_date": "2026-11-20",
+        "days_late": 12
+      },
+      {
+        "task": "TASK-0002",
+        "subject": "Order structural steel",
+        "reason": "Unassigned",
+        "assigned_to": [],
+        "due_date": "2026-12-08",
+        "days_late": 0
+      }
+    ]
+  },
+  "workload": {
+    "rows": [
+      { "user": "alex@example.com", "open": 3, "overdue": 1, "tasks": ["TASK-0001", "TASK-0003"] },
+      { "user": "sam@example.com", "open": 2, "overdue": 0, "tasks": ["TASK-0004"] }
+    ]
+  },
+  "profitability": {
+    "billed": 186000,
+    "cost": 124500,
+    "margin": 61500,
+    "margin_percent": 33.1,
+    "currency": "USD"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "project": "PROJ-0001",
+  "errors": {},
+  "summary": {
+    "status": "Open",
+    "percent_complete": 64,
+    "sources": {
+      "labour": 48200,
+      "purchases": 39100,
+      "materials": 27800,
+      "expenses": 9400
+    },
+    "cost": 124500,
+    "estimate": 150000,
+    "used_percent": 83,
+    "forecast": 194531.25,
+    "variance": 44531.25,
+    "health": "risk",
+    "contract": 220000,
+    "billed": 186000,
+    "billed_percent": 84.54545454545455,
+    "margin": 61500,
+    "margin_percent": 33.064516129032256,
+    "planned_margin": 70000,
+    "internal": false,
+    "hours": 86
+  },
+  "access": {
+    "create": { "Timesheet": true },
+    "ledger": true,
+    "timesheets": true,
+    "labour": true,
+    "invoices": true,
+    "sales_orders": true,
+    "purchases": true,
+    "materials": true,
+    "expenses": true
+  },
+  "consumption_voucher_types": ["Stock Entry", "Delivery Note"],
+  "monthly": [
+    { "month": "2026-08", "labour": 6200, "purchases": 4100, "materials": 2800, "expenses": 900, "billed": 18000 },
+    { "month": "2026-09", "labour": 9100, "purchases": 7600, "materials": 5400, "expenses": 1500, "billed": 32000 },
+    { "month": "2026-10", "labour": 12400, "purchases": 9800, "materials": 7100, "expenses": 2200, "billed": 41000 },
+    { "month": "2026-11", "labour": 14300, "purchases": 11200, "materials": 8200, "expenses": 2800, "billed": 52000 },
+    { "month": "2026-12", "labour": 6200, "purchases": 6400, "materials": 4300, "expenses": 2000, "billed": 43000 }
+  ],
+  "billing": {
+    "invoices": [
+      { "name": "SINV-00012", "customer": "Northwind Traders", "amount": 52000, "posting_date": "2026-11-28" },
+      { "name": "SINV-00008", "customer": "Northwind Traders", "amount": 41000, "posting_date": "2026-10-30" },
+      { "name": "SINV-00003", "customer": "Northwind Traders", "amount": 93000, "posting_date": "2026-09-15" }
+    ],
+    "invoice_count": 3,
+    "sales_order_count": 1,
+    "invoice_filter": { "project": "PROJ-0001" }
+  },
+  "drivers": {
+    "activities": [
+      { "name": "Site work", "hours": 42, "amount": 25200, "unpriced_hours": 0 },
+      { "name": "Procurement", "hours": 18, "amount": 10800, "unpriced_hours": 0 },
+      { "name": "Design review", "hours": 12, "amount": 7200, "unpriced_hours": 2 }
+    ],
+    "employees": [
+      { "name": "Alex Rivera", "hours": 48, "amount": 28800 },
+      { "name": "Sam Okonkwo", "hours": 28, "amount": 14000 },
+      { "name": "Priya Shah", "hours": 10, "amount": 5400 }
+    ],
+    "suppliers": [
+      { "name": "SteelWorks Ltd", "amount": 22100 },
+      { "name": "BuildMart", "amount": 17000 }
+    ],
+    "items": [
+      { "name": "Structural beam", "amount": 14200 },
+      { "name": "Concrete mix", "amount": 8600 }
+    ]
+  },
+  "rate_gaps": {
+    "hours": 2,
+    "share": 2.3,
+    "estimate": 1200,
+    "understated": true
+  },
+  "reports": [
+    { "name": "Project Billing Summary", "filters": { "project": "PROJ-0001" } },
+    { "name": "Gross Profit", "filters": { "project": "PROJ-0001" } }
+  ]
+}
