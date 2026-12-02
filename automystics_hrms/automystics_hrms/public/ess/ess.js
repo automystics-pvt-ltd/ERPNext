@@ -98,6 +98,12 @@
 				<div class="ess-actions" style="margin-top:0.75rem">
 					<a class="ess-btn secondary" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="/app/employee/${e.name || ""}">Open profile</a>
 					<button type="button" class="ess-btn ghost" id="btn-share-login-gps">Share login location</button>
+					${
+						state.status?.location_consent
+							? ""
+							: `<button type="button" class="ess-btn primary" id="btn-grant-consent">Grant location consent</button>`
+					}
+					<a class="ess-btn ghost" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="/hr-help">Onboarding help</a>
 				</div>
 			</section>
 			<section class="ess-card">
@@ -114,6 +120,17 @@
 				}
 				await call("automystics_hrms.api.ess.record_login_location", pos);
 				toast("Login location saved (permission-based)");
+			} catch (err) {
+				toast(err.message);
+			}
+		});
+		document.querySelector("#btn-grant-consent")?.addEventListener("click", async () => {
+			try {
+				const r = await call("automystics_hrms.api.ess.grant_location_consent", {
+					valid_days: 365,
+				});
+				toast(r.already ? "Consent already active" : `Consent granted until ${r.valid_upto}`);
+				await boot();
 			} catch (err) {
 				toast(err.message);
 			}
@@ -259,6 +276,85 @@
 			.catch((err) => toast(err.message));
 	}
 
+	function renderHelp() {
+		const hasEmployee = Boolean(state?.employee);
+		const consent = state?.status?.location_consent;
+		document.querySelector("#tab-help").innerHTML = `
+			${!hasEmployee
+				? `<section class="ess-card">
+				<h2>Admin / HR note</h2>
+				<p class="ess-meta">This login has no Employee link, so check-in tabs stay empty. Use Desk workspace Automystics HR to onboard staff, or open the guide below. Employees with a linked User see full ESS tabs.</p>
+				<p class="ess-meta"><a href="/app/automystics-hr">Open Automystics HR</a> · <a href="/hr-help">Onboarding help</a></p>
+			</section>`
+				: ""}
+			<section class="ess-card">
+				<h2>Location consent</h2>
+				<p class="ess-meta">${
+					!hasEmployee
+						? "Consent is granted per employee (ESS Help after login as that user, or Desk → Employee Location Consent)."
+						: consent
+							? "GPS check-in is allowed (consent granted)."
+							: "Grant consent before geofenced check-in works."
+				}</p>
+				${
+					hasEmployee && !consent
+						? `<button type="button" class="ess-btn primary" id="btn-help-consent">Grant location consent</button>`
+						: ""
+				}
+			</section>
+			<section class="ess-card">
+				<h2>How to check in</h2>
+				<ol class="ess-meta" style="padding-left:1.1rem;line-height:1.5">
+					<li>Open Attendance tab (employee login)</li>
+					<li>Allow browser location</li>
+					<li>Stand inside your office geofence</li>
+					<li>Tap Check in / Check out</li>
+				</ol>
+				<p class="ess-meta">Login is not attendance. Access history is under the Access tab.</p>
+			</section>
+			<section class="ess-card">
+				<h2>Quick links</h2>
+				<ul class="ess-list" id="help-links"><li>Loading…</li></ul>
+			</section>
+		`;
+		document.querySelector("#btn-help-consent")?.addEventListener("click", async () => {
+			try {
+				const r = await call("automystics_hrms.api.ess.grant_location_consent", {
+					valid_days: 365,
+				});
+				toast(r.already ? "Consent already active" : `Consent granted until ${r.valid_upto}`);
+				await boot();
+				document.querySelector('.ess-tabs button[data-tab="help"]')?.click();
+			} catch (err) {
+				toast(err.message);
+			}
+		});
+		call("automystics_hrms.api.ess.get_help_links")
+			.then((data) => {
+				document.querySelector("#help-links").innerHTML =
+					(data.links || [])
+						.map(
+							(l) =>
+								`<li><a href="${l.href}">${l.label}</a><strong>→</strong></li>`
+						)
+						.join("") || "<li>No links</li>";
+			})
+			.catch((err) => toast(err.message));
+	}
+
+	function renderGuestHome() {
+		document.querySelector("#tab-home").innerHTML = `
+			<section class="ess-card">
+				<h2>No employee linked</h2>
+				<p class="ess-meta">${state.message || "Link a User to an Employee for check-in, leave, and payslips."}</p>
+				<div class="ess-actions" style="margin-top:0.75rem">
+					<a class="ess-btn primary" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="/app/automystics-hr">Automystics HR (Desk)</a>
+					<a class="ess-btn secondary" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="/hr-help">Onboarding help</a>
+				</div>
+			</section>
+		`;
+	}
+
 	async function doCheck(log_type) {
 		try {
 			toast("Requesting location permission…");
@@ -276,28 +372,61 @@
 			await boot();
 		} catch (err) {
 			toast(err.message);
+			// Refresh status after "Already checked in" / geofence errors so header is not stale
+			try {
+				await boot();
+			} catch (_) {}
 		}
 	}
 
 	function bindTabs() {
 		document.querySelectorAll(".ess-tabs button").forEach((btn) => {
-			btn.addEventListener("click", () => {
+			btn.onclick = () => {
 				document.querySelectorAll(".ess-tabs button").forEach((b) => b.classList.remove("active"));
 				btn.classList.add("active");
 				const tab = btn.dataset.tab;
 				document.querySelectorAll(".ess-panel").forEach((p) => {
 					p.hidden = p.id !== `tab-${tab}`;
+					if (p.id === `tab-${tab}`) p.classList.add("active");
+					else p.classList.remove("active");
 				});
-				if (tab === "attendance") renderAttendance();
-				if (tab === "leave") renderLeave();
-				if (tab === "payslips") renderPayslips();
-				if (tab === "access") renderAccess();
+				if (tab === "home") {
+					if (state?.employee) renderHome();
+					else renderGuestHome();
+				}
+				if (tab === "attendance") {
+					if (!state?.employee) {
+						document.querySelector("#tab-attendance").innerHTML =
+							`<section class="ess-card"><p class="ess-meta">Link an Employee to this User to check in.</p></section>`;
+					} else renderAttendance();
+				}
+				if (tab === "leave") {
+					if (!state?.employee) {
+						document.querySelector("#tab-leave").innerHTML =
+							`<section class="ess-card"><p class="ess-meta">Link an Employee to apply leave.</p></section>`;
+					} else renderLeave();
+				}
+				if (tab === "payslips") {
+					if (!state?.employee) {
+						document.querySelector("#tab-payslips").innerHTML =
+							`<section class="ess-card"><p class="ess-meta">Link an Employee to view payslips.</p></section>`;
+					} else renderPayslips();
+				}
+				if (tab === "access") {
+					if (!state?.employee) {
+						document.querySelector("#tab-access").innerHTML =
+							`<section class="ess-card"><p class="ess-meta">Access history is available for employee users. Admins: open Employee Login History in Desk.</p><p class="ess-meta"><a href="/app/employee-login-history">Open Login History</a></p></section>`;
+					} else renderAccess();
+				}
+				if (tab === "help") renderHelp();
 				history.replaceState({}, "", `#${tab}`);
-			});
+			};
 		});
 		const hash = (location.hash || "#home").slice(1);
-		const target = document.querySelector(`.ess-tabs button[data-tab="${hash}"]`);
-		if (target) target.click();
+		const target =
+			document.querySelector(`.ess-tabs button[data-tab="${hash}"]`) ||
+			document.querySelector(`.ess-tabs button[data-tab="home"]`);
+		if (target) target.onclick();
 	}
 
 	async function boot() {
@@ -305,7 +434,9 @@
 		if (!state.employee) {
 			document.querySelector("#ess-name").textContent = "No employee linked";
 			document.querySelector("#ess-status").innerHTML =
-				`<p class="ess-meta">${state.message || "Link a User to an Employee for ESS."}</p>`;
+				`<p class="ess-meta">${state.message || "Link a User to an Employee for ESS."} Open the <strong>Help</strong> tab for setup links.</p>`;
+			renderGuestHome();
+			bindTabs();
 			return;
 		}
 		renderStatus();

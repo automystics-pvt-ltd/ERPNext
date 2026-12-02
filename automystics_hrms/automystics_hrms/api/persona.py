@@ -100,6 +100,7 @@ def _employee_dashboard() -> dict:
 		"pending": pending,
 		"nav": [
 			{"label": "ESS Portal", "route": "/ess"},
+			{"label": "Help / Onboarding", "route": "/hr-help"},
 			{"label": "Leave", "route": "/app/leave-application"},
 			{"label": "Attendance", "route": "/app/attendance"},
 			{"label": "Payslips", "route": "/app/salary-slip"},
@@ -107,6 +108,7 @@ def _employee_dashboard() -> dict:
 		"quick_actions": [
 			{"label": "Check in / out", "route": "/ess#attendance"},
 			{"label": "Apply leave", "route": "/ess#leave"},
+			{"label": "Grant location consent", "route": "/ess#help"},
 		],
 	}
 
@@ -139,6 +141,10 @@ def _hr_dashboard() -> dict:
 			]
 		),
 		"nav": [
+			{"label": "Automystics HR", "route": "/app/automystics-hr"},
+			{"label": "Onboarding Help", "route": "/hr-help"},
+			{"label": "Work Locations", "route": "/app/authorised-work-location"},
+			{"label": "Location Consent", "route": "/app/employee-location-consent"},
 			{"label": "Employees", "route": "/app/employee"},
 			{"label": "Attendance", "route": "/app/attendance"},
 			{"label": "Leave", "route": "/app/leave-application"},

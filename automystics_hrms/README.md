@@ -44,6 +44,20 @@ pilot -b <bench> frappe --site <site> execute automystics_hrms.setup.seed.run
 - **Attendance Correction Request** — missing/wrong punch approvals → Employee Checkin
 - **Exit Clearance Checklist** — departmental clearance before FnF
 
+## Where to find features (Desk)
+
+Open **Automystics HR** workspace (after migrate):
+
+- Desk: `/app/automystics-hr`
+- ESS: `/ess` (Help tab for consent + links)
+- Onboarding guide: `/hr-help`
+
+Shortcuts include Employee, User, Shift Assignment, Authorised Work Location (geofence), Location Consent, Checkin, Login History, Company Policy.
+
+Awesomebar search also finds DocTypes by name (e.g. type `Authorised Work Location`).
+
+Use site `hrms.localhost:8001` — not the fixture portal on `:8000`.
+
 ## Documentation
 
-See repository root: `HRMS_ARCHITECTURE.md`, `HRMS_REQUIREMENTS.md`, `HRMS_PROGRESS.md`, `HRMS_TEST_CASES.md`, `HRMS_KNOWN_ISSUES.md`.
+See repository root: `HRMS_*.md` deliverables and `HRMS_ARCHITECTURE.md`.

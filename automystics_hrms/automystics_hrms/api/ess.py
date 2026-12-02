@@ -398,3 +398,67 @@ def acknowledge_policy(policy: str) -> dict:
 	)
 	doc.insert()
 	return {"name": doc.name, "policy": policy}
+
+
+@frappe.whitelist()
+def grant_location_consent(valid_days: int = 365) -> dict:
+	"""Employee grants GPS location consent from ESS (creates + submits consent doc)."""
+	from frappe.utils import add_days
+
+	employee = _require_employee()
+	if not employee:
+		frappe.throw(_("Employee required"))
+	if not frappe.db.exists("DocType", "Employee Location Consent"):
+		frappe.throw(_("Location consent is not available on this site"))
+
+	existing = frappe.db.get_value(
+		"Employee Location Consent",
+		{"employee": employee, "docstatus": 1, "consent_given": 1},
+		["name", "valid_upto"],
+		as_dict=True,
+	)
+	if existing:
+		vu = existing.valid_upto
+		if not vu or getdate(vu) >= getdate(today()):
+			return {"name": existing.name, "already": 1}
+
+	days = max(1, min(int(valid_days or 365), 1095))
+	doc = frappe.get_doc(
+		{
+			"doctype": "Employee Location Consent",
+			"employee": employee,
+			"consent_given": 1,
+			"consent_on": now_datetime(),
+			"valid_upto": add_days(today(), days),
+			"purpose": "ESS geofenced attendance check-in/out",
+		}
+	)
+	doc.insert()
+	doc.submit()
+	return {"name": doc.name, "valid_upto": str(doc.valid_upto), "already": 0}
+
+
+@frappe.whitelist()
+def get_help_links() -> dict:
+	"""Links for ESS Help tab — works for employees and admin users without Employee link."""
+	user = frappe.session.user
+	if user in ("Guest",):
+		frappe.throw(_("Login required"), frappe.AuthenticationError)
+	employee = frappe.db.get_value("Employee", {"user_id": user, "status": "Active"}, "name") or ""
+	links = [
+		{"label": "Onboarding guide", "href": "/hr-help"},
+		{"label": "Automystics HR (Desk)", "href": "/app/automystics-hr"},
+		{"label": "HR Home", "href": "/hr-home"},
+		{"label": "Authorised Work Locations", "href": "/app/authorised-work-location"},
+		{"label": "Location Consent", "href": "/app/employee-location-consent"},
+		{"label": "Login History", "href": "/app/employee-login-history"},
+		{"label": "Employee list", "href": "/app/employee"},
+		{"label": "User list", "href": "/app/user"},
+	]
+	if employee:
+		links[1:1] = [
+			{"label": "ESS check-in", "href": "/ess#attendance"},
+			{"label": "Access / login history", "href": "/ess#access"},
+			{"label": "My Employee profile", "href": f"/app/employee/{employee}"},
+		]
+	return {"employee": employee, "links": links}
