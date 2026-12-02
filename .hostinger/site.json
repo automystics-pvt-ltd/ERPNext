@@ -21,11 +21,18 @@
     "apps": [
       "frappe",
       "erpnext",
-      "hrms"
+      "hrms",
+      "india_payroll",
+      "automystics_hrms"
     ],
     "frontend_bind": "127.0.0.1:8090",
     "verified_host_header_http": 200,
-    "verified_public_https": 200
+    "verified_public_https": 200,
+    "mariadb_buffer_pool": "4G",
+    "sites": [
+      "erp360.automystics.tech",
+      "staging.erp360.local"
+    ]
   },
   "dns": {
     "zone": "automystics.tech",
@@ -52,6 +59,12 @@
       "fix": "Host Postfix + Email Account ERP360 Outgoing (noreply@automystics.tech via 172.18.0.1:25); System Manager user automystics.com@gmail.com; SPF TXT added",
       "note": "Forgot Password for Administrator never emails by design; use automystics.com@gmail.com",
       "verified_postfix_delivery": true
+    },
+    "backend_gaps": {
+      "habari": "completed Automystics Pvt Ltd",
+      "host_db_bind": "127.0.0.1",
+      "backup_cron": "/opt/erp360/scripts/backup-site.sh",
+      "custom_apps": "india_payroll + automystics_hrms installed"
     }
   }
 }
