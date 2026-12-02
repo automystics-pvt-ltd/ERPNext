@@ -440,19 +440,25 @@ def grant_location_consent(valid_days: int = 365) -> dict:
 
 @frappe.whitelist()
 def get_help_links() -> dict:
-	"""Links for ESS Help tab — Desk routes employees/HR can open."""
-	employee = _require_employee()
-	return {
-		"employee": employee,
-		"links": [
-			{"label": "Onboarding guide", "href": "/hr-help"},
+	"""Links for ESS Help tab — works for employees and admin users without Employee link."""
+	user = frappe.session.user
+	if user in ("Guest",):
+		frappe.throw(_("Login required"), frappe.AuthenticationError)
+	employee = frappe.db.get_value("Employee", {"user_id": user, "status": "Active"}, "name") or ""
+	links = [
+		{"label": "Onboarding guide", "href": "/hr-help"},
+		{"label": "Automystics HR (Desk)", "href": "/app/automystics-hr"},
+		{"label": "HR Home", "href": "/hr-home"},
+		{"label": "Authorised Work Locations", "href": "/app/authorised-work-location"},
+		{"label": "Location Consent", "href": "/app/employee-location-consent"},
+		{"label": "Login History", "href": "/app/employee-login-history"},
+		{"label": "Employee list", "href": "/app/employee"},
+		{"label": "User list", "href": "/app/user"},
+	]
+	if employee:
+		links[1:1] = [
 			{"label": "ESS check-in", "href": "/ess#attendance"},
 			{"label": "Access / login history", "href": "/ess#access"},
-			{"label": "HR Home", "href": "/hr-home"},
-			{"label": "Automystics HR (Desk)", "href": "/app/automystics-hr"},
-			{"label": "My Employee profile", "href": f"/app/employee/{employee}" if employee else "/app/employee"},
-			{"label": "Authorised Work Locations", "href": "/app/authorised-work-location"},
-			{"label": "Location Consent", "href": "/app/employee-location-consent"},
-			{"label": "Login History", "href": "/app/employee-login-history"},
-		],
-	}
+			{"label": "My Employee profile", "href": f"/app/employee/{employee}"},
+		]
+	return {"employee": employee, "links": links}
