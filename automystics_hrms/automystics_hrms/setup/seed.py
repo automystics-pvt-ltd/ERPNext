@@ -20,12 +20,16 @@ def run() -> dict:
 	holiday = _ensure_holiday_list(company)
 	shift = _ensure_shift(company, holiday)
 	employees = _ensure_employees(company, dept, desig, holiday, shift)
+	shift_assignments = _ensure_shift_assignments(company, shift, employees)
 	_ensure_work_location(company)
 	_ensure_holiday_assignments(company, holiday, employees)
 	_ensure_fiscal_year(company)
 	accounts = ensure_payroll_accounts(company)
 	structure = _ensure_salary_structure(company)
 	assignments = _ensure_salary_assignments(company, structure, employees)
+	from automystics_hrms.setup.workflows import ensure_workflows
+
+	workflows = ensure_workflows()
 	return {
 		"company": company,
 		"department": dept,
@@ -33,9 +37,11 @@ def run() -> dict:
 		"holiday_list": holiday,
 		"shift": shift,
 		"employees": employees,
+		"shift_assignments": shift_assignments,
 		"salary_structure": structure,
 		"salary_assignments": assignments,
 		"payroll_accounts": accounts,
+		"workflows": workflows,
 	}
 
 
@@ -168,6 +174,34 @@ def _ensure_employees(company, department, designation, holiday_list, shift) -> 
 			}
 		)
 		doc.insert(ignore_permissions=True)
+		created.append(doc.name)
+	return created
+
+
+def _ensure_shift_assignments(company: str, shift: str, employees: list[str]) -> list[str]:
+	"""Active shift assignments are required for auto-attendance from check-ins."""
+	created = []
+	for emp in employees:
+		existing = frappe.db.get_value(
+			"Shift Assignment",
+			{"employee": emp, "shift_type": shift, "docstatus": 1},
+			"name",
+		)
+		if existing:
+			created.append(existing)
+			continue
+		doc = frappe.get_doc(
+			{
+				"doctype": "Shift Assignment",
+				"employee": emp,
+				"company": company,
+				"shift_type": shift,
+				"start_date": add_days(nowdate(), -30),
+				"status": "Active",
+			}
+		)
+		doc.insert(ignore_permissions=True)
+		doc.submit()
 		created.append(doc.name)
 	return created
 
