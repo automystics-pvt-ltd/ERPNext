@@ -17,6 +17,9 @@ services:
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
+      - ./persistent/shared-assets/page-island:/home/frappe/frappe-bench/apps/frappe/frappe/public/dist/page-island
+      - ./persistent/shared-assets/assets.json.full:/home/frappe/frappe-bench/sites/_erp360/assets.json:ro
+      - ./persistent/shared-assets/rebuild_assets_json.py:/usr/local/bin/rebuild_assets_json.py:ro
       - logs:/home/frappe/frappe-bench/logs
     environment:
       DB_HOST: db
@@ -58,6 +61,9 @@ services:
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
+      - ./persistent/shared-assets/page-island:/home/frappe/frappe-bench/apps/frappe/frappe/public/dist/page-island
+      - ./persistent/shared-assets/assets.json.full:/home/frappe/frappe-bench/sites/_erp360/assets.json:ro
+      - ./persistent/shared-assets/rebuild_assets_json.py:/usr/local/bin/rebuild_assets_json.py:ro
       - logs:/home/frappe/frappe-bench/logs
 
   create-site:
@@ -73,6 +79,9 @@ services:
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
+      - ./persistent/shared-assets/page-island:/home/frappe/frappe-bench/apps/frappe/frappe/public/dist/page-island
+      - ./persistent/shared-assets/assets.json.full:/home/frappe/frappe-bench/sites/_erp360/assets.json:ro
+      - ./persistent/shared-assets/rebuild_assets_json.py:/usr/local/bin/rebuild_assets_json.py:ro
       - logs:/home/frappe/frappe-bench/logs
     entrypoint:
       - bash
@@ -162,6 +171,9 @@ services:
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
+      - ./persistent/shared-assets/page-island:/home/frappe/frappe-bench/apps/frappe/frappe/public/dist/page-island
+      - ./persistent/shared-assets/assets.json.full:/home/frappe/frappe-bench/sites/_erp360/assets.json:ro
+      - ./persistent/shared-assets/rebuild_assets_json.py:/usr/local/bin/rebuild_assets_json.py:ro
       - logs:/home/frappe/frappe-bench/logs
     ports:
       - "127.0.0.1:8090:8080"
@@ -186,6 +198,9 @@ services:
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
+      - ./persistent/shared-assets/page-island:/home/frappe/frappe-bench/apps/frappe/frappe/public/dist/page-island
+      - ./persistent/shared-assets/assets.json.full:/home/frappe/frappe-bench/sites/_erp360/assets.json:ro
+      - ./persistent/shared-assets/rebuild_assets_json.py:/usr/local/bin/rebuild_assets_json.py:ro
       - logs:/home/frappe/frappe-bench/logs
     environment:
       FRAPPE_REDIS_CACHE: redis://redis-cache:6379
@@ -214,6 +229,9 @@ services:
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
+      - ./persistent/shared-assets/page-island:/home/frappe/frappe-bench/apps/frappe/frappe/public/dist/page-island
+      - ./persistent/shared-assets/assets.json.full:/home/frappe/frappe-bench/sites/_erp360/assets.json:ro
+      - ./persistent/shared-assets/rebuild_assets_json.py:/usr/local/bin/rebuild_assets_json.py:ro
       - logs:/home/frappe/frappe-bench/logs
     environment:
       FRAPPE_REDIS_CACHE: redis://redis-cache:6379
@@ -258,6 +276,9 @@ services:
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
+      - ./persistent/shared-assets/page-island:/home/frappe/frappe-bench/apps/frappe/frappe/public/dist/page-island
+      - ./persistent/shared-assets/assets.json.full:/home/frappe/frappe-bench/sites/_erp360/assets.json:ro
+      - ./persistent/shared-assets/rebuild_assets_json.py:/usr/local/bin/rebuild_assets_json.py:ro
       - logs:/home/frappe/frappe-bench/logs
     depends_on:
       configurator:
@@ -282,6 +303,9 @@ services:
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
+      - ./persistent/shared-assets/page-island:/home/frappe/frappe-bench/apps/frappe/frappe/public/dist/page-island
+      - ./persistent/shared-assets/assets.json.full:/home/frappe/frappe-bench/sites/_erp360/assets.json:ro
+      - ./persistent/shared-assets/rebuild_assets_json.py:/usr/local/bin/rebuild_assets_json.py:ro
       - logs:/home/frappe/frappe-bench/logs
     depends_on:
       configurator:

@@ -238,6 +238,7 @@ def _ensure_holiday_assignments(company: str, holiday_list: str, employees: list
 		doc = frappe.get_doc(
 			{
 				"doctype": "Holiday List Assignment",
+				"naming_series": "HR-HLA-.YYYY.-",
 				"applicable_for": applicable_for,
 				"assigned_to": assigned_to,
 				"holiday_list": holiday_list,
@@ -372,17 +373,23 @@ def _ensure_salary_assignments(company: str, structure: str, employees: list[str
 		# Never assign before joining
 		if from_date > getdate(nowdate()):
 			from_date = getdate(nowdate())
-		doc = frappe.get_doc(
-			{
-				"doctype": "Salary Structure Assignment",
-				"employee": employee,
-				"salary_structure": structure,
-				"from_date": from_date,
-				"company": company,
-				"currency": "INR",
-				"base": 30000,
-			}
-		)
+		payload = {
+			"doctype": "Salary Structure Assignment",
+			"employee": employee,
+			"salary_structure": structure,
+			"from_date": from_date,
+			"company": company,
+			"currency": "INR",
+			"base": 30000,
+		}
+		# india_payroll requires Employment State when Professional Tax is enabled
+		ssa_meta = frappe.get_meta("Salary Structure Assignment")
+		if ssa_meta.has_field("employment_state"):
+			emp_state = None
+			if frappe.get_meta("Employee").has_field("employment_state"):
+				emp_state = frappe.db.get_value("Employee", employee, "employment_state")
+			payload["employment_state"] = emp_state or "Karnataka"
+		doc = frappe.get_doc(payload)
 		doc.insert(ignore_permissions=True)
 		doc.submit()
 		created.append(doc.name)

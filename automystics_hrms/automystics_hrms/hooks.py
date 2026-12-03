@@ -27,6 +27,10 @@ website_context = {
 app_include_css = ["/assets/automystics_hrms/css/automystics_desk.css"]
 app_include_js = ["/assets/automystics_hrms/js/automystics_desk.js"]
 
+doctype_js = {
+	"Salary Slip": "public/js/salary_slip.js",
+}
+
 website_route_rules = [
 	{"from_route": "/hr-home", "to_route": "hr_home"},
 	{"from_route": "/ess", "to_route": "ess"},
