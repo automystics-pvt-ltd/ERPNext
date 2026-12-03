@@ -7,9 +7,7 @@ from __future__ import annotations
 
 import frappe
 
-from automystics_crm.constants import DEFAULT_SALES_STAGES
-
-DEFAULT_OPPORTUNITY_TYPES = ["Sales", "Maintenance", "Services"]
+from automystics_crm.constants import DEFAULT_OPPORTUNITY_TYPES, DEFAULT_SALES_STAGES
 
 # Re-export for callers/tests.
 __all__ = [

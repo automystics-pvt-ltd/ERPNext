@@ -28,6 +28,13 @@ DEFAULT_SALES_STAGES = [
 	"Closed Lost",
 ]
 
+# Opportunity Type masters (Opportunity.opportunity_type link).
+DEFAULT_OPPORTUNITY_TYPES = [
+	"Sales",
+	"Maintenance",
+	"Services",
+]
+
 CUSTOM_ROLES = [
 	"CRM Admin",
 	"Marketing Manager",
