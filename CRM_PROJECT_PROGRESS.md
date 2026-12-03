@@ -6,8 +6,8 @@
 | Phase | Name | Status | Notes |
 |---|---|---|---|
 | 1 | Existing ERPNext / Frappe audit | **Complete** | Live bench inventory; four audit docs |
-| 2 | Architecture design / `automystics_crm` scaffold | **Complete** | App + design docs; installed on `staging.erp360.local` |
-| 3 | Lead generation and CRM | Not started | |
+| 2 | Architecture design / `automystics_crm` scaffold | **Complete** | App + design docs; staging install |
+| 3 | Lead generation and CRM | **Complete** | CF, duplicates, web form, API, assignment, notifications, aging |
 | 4 | Sales pipeline, quotations, contracts | Not started | |
 | 5 | Project planning and tasks | Not started | |
 | 6 | Resource allocation and timesheets | Not started | |
@@ -19,31 +19,23 @@
 | 12 | Hostinger deployment prep | Not started | |
 | 13 | E2E testing and production readiness | Not started | |
 
-## Phase 1 completion record
-
-**Completed:** Read-only production audit; binding reuse decisions.
-
-**Files:** `CRM_PROJECT_ARCHITECTURE_AUDIT.md`, `EXISTING_MODULE_INVENTORY.md`, `CRM_PROJECT_GAP_ANALYSIS.md`, `CRM_PROJECT_IMPLEMENTATION_PLAN.md`
-
-## Phase 2 completion record
+## Phase 3 completion record
 
 **Completed functionality:**
 
-- New custom app `automystics_crm` (hooks, install roles/profiles, Automystics CRM workspace builder, ops API, scaffold unit tests)
-- Design docs: architecture, requirements, feature traceability, database design, workflow matrix, approval matrix, role matrix, API stub, known issues
+- Lead Custom Fields (score, priority, follow-up, value, age, requirement, allow duplicate)
+- Duplicate email/mobile validation on Lead
+- Website Web Form `website-enquiry` → `/lead-enquiry`
+- Guest API `automystics_crm.api.lead.create_website_lead` (honeypot + rate limit)
+- Assignment Rule round-robin; Notifications (new / owner / follow-up)
+- Daily aging/score job + follow-up ToDos
+- UTM section unhide + Website Enquiry UTM Source
+- Customer 360 links on Automystics CRM workspace
 
-**Created files (app):** under `automystics_crm/`
+**DocTypes created:** none (Custom Fields / Web Form / Notification / Assignment Rule only)
 
-**DocTypes created/updated:** None (reuse native only in this phase)
+**API:** `create_website_lead` (guest)
 
-**API changes:** `automystics_crm.api.ops.get_ops_status` (not live until app installed)
+**Tests:** local unittest scaffold + lead_utils; staging migrate + create lead + duplicate block
 
-**Database changes:** None until `bench install-app` / migrate on a site
-
-**Tests executed:**
-
-- `PYTHONPATH=automystics_crm python3 -m unittest automystics_crm.tests.test_scaffold` (OK)
-- Staging smoke: `bench --site staging.erp360.local install-app automystics_crm` → listed in `list-apps`
-- `bench --site staging.erp360.local execute automystics_crm.api.ops.get_ops_status` → `workspace: true`, counts zero
-
-**Outstanding:** Persist app via Hostinger compose mount (Phase 12); production install deferred. Phase 3 Lead Web Form next.
+**Outstanding:** Persist compose mount before production; Phase 4 quotation workflow

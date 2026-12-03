@@ -36,7 +36,19 @@ required_apps = ["erpnext"]
 after_install = "automystics_crm.install.after_install"
 after_migrate = "automystics_crm.install.after_migrate"
 
-# Phase 2: no doc_events / scheduler yet — added with Lead/Project workflows in later phases.
+doc_events = {
+	"Lead": {
+		"validate": "automystics_crm.overrides.lead.validate",
+		"after_insert": "automystics_crm.overrides.lead.after_insert",
+		"on_update": "automystics_crm.overrides.lead.on_update",
+	},
+}
+
+scheduler_events = {
+	"daily": [
+		"automystics_crm.tasks.daily.refresh_lead_aging_and_scores",
+	],
+}
 
 export_python_type_annotations = True
 require_type_annotated_api_methods = True

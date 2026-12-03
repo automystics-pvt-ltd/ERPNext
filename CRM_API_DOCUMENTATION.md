@@ -25,6 +25,20 @@
 }
 ```
 
+## Phase 3 — Lead intake
+
+| Method | Auth | Purpose |
+|---|---|---|
+| `automystics_crm.api.lead.create_website_lead` | Guest (rate-limited) | Create Lead from website; honeypot; no Opportunity |
+
+### Parameters
+
+`first_name`, `email_id` (required); `last_name`, `mobile_no`, `company_name`, `requirement`, `utm_source`, `utm_medium`, `utm_campaign`, `website`, `honeypot` (must be empty).
+
+### Limits
+
+10 successful/attempted submissions per client IP per hour (Redis/cache).
+
 ## Later phases
 
-Lead intake API, portal project status, billing helpers — documented when added. Guest lead intake will use rate limits and will **not** create Opportunities/Orders directly.
+Portal project status, billing helpers — documented when added.

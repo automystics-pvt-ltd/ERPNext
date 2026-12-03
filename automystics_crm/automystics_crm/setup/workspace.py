@@ -26,6 +26,7 @@ def ensure_workspace() -> str:
 		{"label": "Lead", "link_to": "Lead", "type": "DocType", "doc_view": "List"},
 		{"label": "Opportunity", "link_to": "Opportunity", "type": "DocType", "doc_view": "List"},
 		{"label": "Customer", "link_to": "Customer", "type": "DocType", "doc_view": "List"},
+		{"label": "Contact", "link_to": "Contact", "type": "DocType", "doc_view": "List"},
 		{"label": "Quotation", "link_to": "Quotation", "type": "DocType", "doc_view": "List"},
 		{"label": "Sales Order", "link_to": "Sales Order", "type": "DocType", "doc_view": "List"},
 		{"label": "Contract", "link_to": "Contract", "type": "DocType", "doc_view": "List"},
@@ -34,6 +35,7 @@ def ensure_workspace() -> str:
 		{"label": "Task", "link_to": "Task", "type": "DocType", "doc_view": "List"},
 		{"label": "Timesheet", "link_to": "Timesheet", "type": "DocType", "doc_view": "List"},
 		{"label": "Issue", "link_to": "Issue", "type": "DocType", "doc_view": "List"},
+		{"label": "Website Enquiry Form", "url": "/lead-enquiry", "type": "URL"},
 		{"label": "Native CRM Workspace", "url": "/app/crm", "type": "URL"},
 		{"label": "Native Projects Workspace", "url": "/app/projects", "type": "URL"},
 	]
@@ -76,7 +78,11 @@ def ensure_workspace() -> str:
 	for card_label, doctypes in (
 		(
 			"CRM & Pipeline",
-			["Lead", "Opportunity", "Prospect", "Campaign", "Customer", "Contact", "Address"],
+			["Lead", "Opportunity", "Prospect", "Campaign", "Customer", "Contact", "Address", "Communication"],
+		),
+		(
+			"Customer 360",
+			["Customer", "Opportunity", "Quotation", "Sales Order", "Project", "Sales Invoice", "Issue", "Contract"],
 		),
 		(
 			"Commercial",
