@@ -22,12 +22,23 @@ Use native `qualification_status` (Unqualified / In Process / Qualified) plus Au
 
 ## Conversion path
 
-Lead → Opportunity → Customer → Quotation → Sales Order → Project (later phases add approval workflows).
+Lead → Opportunity → Customer → Quotation → Sales Order → Project.
 
-## Automation (Phase 3)
+## Pipeline (Phase 4)
+
+1. Set Opportunity `sales_stage` (Discovery → Verbal Commit; Closed Won/Lost auto-align with Converted/Lost).  
+2. Capture decision makers, next action, estimated cost (Automystics fields). Native `competitors` Table MultiSelect remains the competitor list.  
+3. Quotation Workflow `Automystics Quotation Approval`: Submit for Approval → Approve (Sales Manager if discount &lt; 10%) or Request Finance / Finance Approve if discount ≥ 10%.  
+4. Contract Workflow `Automystics Contract Approval`; set SLA / renewal fields; expiry reminders at 30 days (renewal) and 7 days (end date).  
+5. One Project per Sales Order / linked Opportunity (duplicate create blocked).
+
+## Automation (Phase 3–4)
 
 | Artifact | Name |
 |---|---|
 | Assignment Rule | Automystics Lead Round Robin (enabled when Sales Users exist) |
 | Notifications | New Lead Alert, Lead Owner Alert, Follow Up Due |
+| Notifications | Contract Expiry Reminder / 7 Days; Quotation Pending Approval |
+| Workflows | Automystics Quotation Approval; Automystics Contract Approval |
 | Daily job | Lead age + score refresh + follow-up ToDos |
+| Sales Stages | Discovery … Closed Won / Closed Lost |

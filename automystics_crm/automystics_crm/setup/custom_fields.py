@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Automystics Pvt Ltd and contributors
 # License: GPL-3.0
 
-"""Idempotent Custom Fields on native Lead (no core forks)."""
+"""Idempotent Custom Fields on native CRM DocTypes (no core forks)."""
 
 from __future__ import annotations
 
@@ -86,19 +86,172 @@ LEAD_CUSTOM_FIELDS = [
 	},
 ]
 
+# Native Opportunity already has competitors (Table MultiSelect → Competitor Detail).
+OPPORTUNITY_CUSTOM_FIELDS = [
+	{
+		"fieldname": "custom_pipeline_section",
+		"label": "Automystics Pipeline",
+		"fieldtype": "Section Break",
+		"insert_after": "sales_stage",
+	},
+	{
+		"fieldname": "custom_decision_makers",
+		"label": "Decision Makers / Stakeholders",
+		"fieldtype": "Small Text",
+		"insert_after": "custom_pipeline_section",
+		"description": "Names, titles, and influence notes. Use Contact links where possible.",
+	},
+	{
+		"fieldname": "custom_next_action",
+		"label": "Next Action",
+		"fieldtype": "Data",
+		"insert_after": "custom_decision_makers",
+	},
+	{
+		"fieldname": "custom_next_action_date",
+		"label": "Next Action Date",
+		"fieldtype": "Date",
+		"insert_after": "custom_next_action",
+	},
+	{
+		"fieldname": "custom_column_break_pipeline",
+		"fieldtype": "Column Break",
+		"insert_after": "custom_next_action_date",
+	},
+	{
+		"fieldname": "custom_estimated_cost",
+		"label": "Estimated Delivery Cost",
+		"fieldtype": "Currency",
+		"insert_after": "custom_column_break_pipeline",
+	},
+	{
+		"fieldname": "custom_win_strategy",
+		"label": "Win Strategy",
+		"fieldtype": "Small Text",
+		"insert_after": "custom_estimated_cost",
+	},
+	{
+		"fieldname": "custom_expected_project_start",
+		"label": "Expected Project Start",
+		"fieldtype": "Date",
+		"insert_after": "custom_win_strategy",
+	},
+]
+
+CONTRACT_CUSTOM_FIELDS = [
+	{
+		"fieldname": "custom_sla_section",
+		"label": "Automystics SLA & Renewal",
+		"fieldtype": "Section Break",
+		"insert_after": "end_date",
+	},
+	{
+		"fieldname": "custom_sla_terms",
+		"label": "SLA Terms",
+		"fieldtype": "Small Text",
+		"insert_after": "custom_sla_section",
+	},
+	{
+		"fieldname": "custom_renewal_date",
+		"label": "Renewal Date",
+		"fieldtype": "Date",
+		"insert_after": "custom_sla_terms",
+	},
+	{
+		"fieldname": "custom_column_break_sla",
+		"fieldtype": "Column Break",
+		"insert_after": "custom_renewal_date",
+	},
+	{
+		"fieldname": "custom_auto_renew",
+		"label": "Auto Renew",
+		"fieldtype": "Check",
+		"insert_after": "custom_column_break_sla",
+	},
+	{
+		"fieldname": "custom_notice_period_days",
+		"label": "Notice Period (Days)",
+		"fieldtype": "Int",
+		"insert_after": "custom_auto_renew",
+		"non_negative": 1,
+	},
+	{
+		"fieldname": "custom_linked_opportunity",
+		"label": "Linked Opportunity",
+		"fieldtype": "Link",
+		"options": "Opportunity",
+		"insert_after": "custom_notice_period_days",
+	},
+	{
+		"fieldname": "custom_linked_sales_order",
+		"label": "Linked Sales Order",
+		"fieldtype": "Link",
+		"options": "Sales Order",
+		"insert_after": "custom_linked_opportunity",
+	},
+]
+
+PROJECT_CUSTOM_FIELDS = [
+	{
+		"fieldname": "custom_crm_section",
+		"label": "Automystics Commercial Links",
+		"fieldtype": "Section Break",
+		"insert_after": "sales_order",
+	},
+	{
+		"fieldname": "custom_opportunity",
+		"label": "Opportunity",
+		"fieldtype": "Link",
+		"options": "Opportunity",
+		"insert_after": "custom_crm_section",
+	},
+	{
+		"fieldname": "custom_contract",
+		"label": "Contract",
+		"fieldtype": "Link",
+		"options": "Contract",
+		"insert_after": "custom_opportunity",
+	},
+]
+
 
 def ensure_lead_custom_fields() -> None:
-	if not frappe.db.exists("DocType", "Lead"):
+	_ensure_fields("Lead", LEAD_CUSTOM_FIELDS, fallback_insert_after="status")
+
+
+def ensure_opportunity_custom_fields() -> None:
+	_ensure_fields("Opportunity", OPPORTUNITY_CUSTOM_FIELDS, fallback_insert_after="sales_stage")
+
+
+def ensure_contract_custom_fields() -> None:
+	_ensure_fields("Contract", CONTRACT_CUSTOM_FIELDS, fallback_insert_after="end_date")
+
+
+def ensure_project_custom_fields() -> None:
+	_ensure_fields("Project", PROJECT_CUSTOM_FIELDS, fallback_insert_after="customer")
+
+
+def ensure_all_custom_fields() -> None:
+	ensure_lead_custom_fields()
+	ensure_opportunity_custom_fields()
+	ensure_contract_custom_fields()
+	ensure_project_custom_fields()
+
+
+def _ensure_fields(doctype: str, specs: list[dict], fallback_insert_after: str) -> None:
+	if not frappe.db.exists("DocType", doctype):
 		return
-	for spec in LEAD_CUSTOM_FIELDS:
-		name = f"Lead-{spec['fieldname']}"
+	for spec in specs:
+		name = f"{doctype}-{spec['fieldname']}"
 		if frappe.db.exists("Custom Field", name):
 			continue
-		# Skip insert_after targets that do not exist yet (ordering still works on remigrate).
-		insert_after = spec.get("insert_after")
-		if insert_after and not _field_exists("Lead", insert_after):
-			spec = {**spec, "insert_after": "status"}
-		frappe.get_doc({"doctype": "Custom Field", "dt": "Lead", **spec}).insert(ignore_permissions=True)
+		payload = {**spec}
+		insert_after = payload.get("insert_after")
+		if insert_after and not _field_exists(doctype, insert_after):
+			payload["insert_after"] = fallback_insert_after
+		frappe.get_doc({"doctype": "Custom Field", "dt": doctype, **payload}).insert(
+			ignore_permissions=True
+		)
 
 
 def _field_exists(doctype: str, fieldname: str) -> bool:

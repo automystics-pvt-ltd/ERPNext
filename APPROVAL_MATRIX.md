@@ -7,8 +7,8 @@
 |---|---|---|---|---|---|
 | Lead reassignment (cross-team) | Owner change | Sales Manager | CRM Admin | — | N/A |
 | Opportunity > threshold / discount | Value or stage | Sales Manager | Business Owner | — | Lost reason |
-| Quotation | Submit / discount % | Sales Manager | Finance Manager (if discount ≥ policy) | Business Owner | Rejected |
-| Contract | Activate | Sales Manager | Finance Manager | Business Owner | Rejected |
+| Quotation | Submit / discount % | Sales Manager (discount &lt; 10%) | Finance Manager / Accounts Manager (discount ≥ 10%) via Workflow `Automystics Quotation Approval` | Business Owner | Rejected |
+| Contract | Activate | Sales Manager via Workflow `Automystics Contract Approval` | Finance Manager / Accounts Manager | Business Owner | Rejected |
 | Project create from SO | Create/activate | Projects Manager | Project Director | — | Cancel |
 | Project budget / overspend | Breach alert | Projects Manager | Finance Manager | Business Owner | Rejected |
 | Resource Allocation > capacity | Save | Resource Manager | Project Director | — | Rejected |

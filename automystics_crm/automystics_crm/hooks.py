@@ -42,6 +42,19 @@ doc_events = {
 		"after_insert": "automystics_crm.overrides.lead.after_insert",
 		"on_update": "automystics_crm.overrides.lead.on_update",
 	},
+	"Opportunity": {
+		"validate": "automystics_crm.overrides.opportunity.validate",
+		"on_update": "automystics_crm.overrides.opportunity.on_update",
+	},
+	"Quotation": {
+		"validate": "automystics_crm.overrides.quotation.validate",
+	},
+	"Contract": {
+		"validate": "automystics_crm.overrides.contract.validate",
+	},
+	"Project": {
+		"validate": "automystics_crm.overrides.project.validate",
+	},
 }
 
 scheduler_events = {

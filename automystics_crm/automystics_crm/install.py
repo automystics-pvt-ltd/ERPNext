@@ -14,8 +14,9 @@ __all__ = ["CUSTOM_ROLES", "ROLE_PROFILES", "after_install", "after_migrate", "e
 def after_install() -> None:
 	ensure_roles()
 	ensure_role_profiles()
-	_ensure_lead_custom_fields()
+	_ensure_all_custom_fields()
 	_ensure_lead_automation()
+	_ensure_pipeline()
 	_ensure_workspace()
 	frappe.clear_cache()
 
@@ -23,8 +24,9 @@ def after_install() -> None:
 def after_migrate() -> None:
 	ensure_roles()
 	ensure_role_profiles()
-	_ensure_lead_custom_fields()
+	_ensure_all_custom_fields()
 	_ensure_lead_automation()
+	_ensure_pipeline()
 	_ensure_workspace()
 
 
@@ -34,7 +36,14 @@ def _ensure_workspace() -> None:
 	ensure_workspace()
 
 
+def _ensure_all_custom_fields() -> None:
+	from automystics_crm.setup.custom_fields import ensure_all_custom_fields
+
+	ensure_all_custom_fields()
+
+
 def _ensure_lead_custom_fields() -> None:
+	"""Back-compat alias used by older callers/tests."""
 	from automystics_crm.setup.custom_fields import ensure_lead_custom_fields
 
 	ensure_lead_custom_fields()
@@ -44,6 +53,16 @@ def _ensure_lead_automation() -> None:
 	from automystics_crm.setup.lead_automation import ensure_lead_automation
 
 	ensure_lead_automation()
+
+
+def _ensure_pipeline() -> None:
+	from automystics_crm.setup.sales_stages import ensure_sales_stages
+	from automystics_crm.setup.workflows import ensure_workflows
+	from automystics_crm.setup.pipeline_automation import ensure_pipeline_automation
+
+	ensure_sales_stages()
+	ensure_workflows()
+	ensure_pipeline_automation()
 
 
 def ensure_roles() -> None:

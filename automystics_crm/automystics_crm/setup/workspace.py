@@ -25,6 +25,7 @@ def ensure_workspace() -> str:
 	shortcuts = [
 		{"label": "Lead", "link_to": "Lead", "type": "DocType", "doc_view": "List"},
 		{"label": "Opportunity", "link_to": "Opportunity", "type": "DocType", "doc_view": "List"},
+		{"label": "Sales Stage", "link_to": "Sales Stage", "type": "DocType", "doc_view": "List"},
 		{"label": "Customer", "link_to": "Customer", "type": "DocType", "doc_view": "List"},
 		{"label": "Contact", "link_to": "Contact", "type": "DocType", "doc_view": "List"},
 		{"label": "Quotation", "link_to": "Quotation", "type": "DocType", "doc_view": "List"},

@@ -1,6 +1,6 @@
 # CRM Database Design
 
-**Date:** 2026-12-03 (Asia/Calcutta)  
+**Updated:** 2026-12-03 (Asia/Calcutta) — Phase 4 fields  
 **Rule:** Prefer native tables. Add Custom Fields or new DocTypes only for gaps in `CRM_PROJECT_GAP_ANALYSIS.md`.
 
 ---
@@ -25,18 +25,26 @@ Company field / permissions provide multi-company isolation **within** a site. S
 
 ---
 
-## 2. Planned Custom Fields (Phases 3–7; not yet migrated)
+## 2. Custom Fields
+
+### Live (Phases 3–4)
+
+| DocType | Fields | Purpose |
+|---|---|---|
+| Lead | `custom_lead_score`, `custom_priority`, `custom_next_follow_up`, `custom_estimated_value`, `custom_expected_purchase_date`, `custom_lead_age_days`, `custom_requirement`, `custom_qualification_notes`, `custom_allow_duplicate`, `custom_alternate_phone` | Scoring / follow-up / duplicates |
+| Opportunity | `custom_decision_makers`, `custom_next_action`, `custom_next_action_date`, `custom_estimated_cost`, `custom_win_strategy`, `custom_expected_project_start` | Pipeline; native `competitors` reused |
+| Contract | `custom_sla_terms`, `custom_renewal_date`, `custom_auto_renew`, `custom_notice_period_days`, `custom_linked_opportunity`, `custom_linked_sales_order` | SLA / renewal |
+| Project | `custom_opportunity`, `custom_contract` | Conversion linkage |
+
+### Planned later (Phases 5–9)
 
 | DocType | Field ideas | Purpose |
 |---|---|---|
-| Lead | `custom_lead_score`, `custom_next_follow_up`, `custom_qualification_notes` | Scoring / follow-up |
-| Opportunity | `custom_pipeline_stage` (if native sales_stage insufficient), competitor child table | Enterprise pipeline |
-| Project | `custom_opportunity`, `custom_contract`, `custom_billing_method`, `custom_delivery_manager` | Traceability |
+| Project | `custom_billing_method`, `custom_delivery_manager` | Delivery |
 | Task | `custom_acceptance_criteria`, `custom_completion_checklist` | Gates |
 | Issue | `custom_sla_response_by`, `custom_sla_resolve_by` | SLA |
-| Contract | `custom_sla_summary`, `custom_renewal_reminder_days` | Renewals |
 
-Exact fieldnames finalized per phase with Property Setter review (UTM currently hidden).
+Sales Stage masters seeded (not Custom Fields): Discovery → Closed Won/Lost.
 
 ---
 

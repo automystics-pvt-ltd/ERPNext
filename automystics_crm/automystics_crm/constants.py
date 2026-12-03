@@ -5,6 +5,21 @@
 
 from __future__ import annotations
 
+# Quotation additional_discount_percentage at/above this requires Finance/Accounts approval.
+QUOTATION_DISCOUNT_THRESHOLD_PCT = 10.0
+
+# Ordered Opportunity sales pipeline (Sales Stage masters). Closed stages last.
+DEFAULT_SALES_STAGES = [
+	"Discovery",
+	"Qualification",
+	"Solution Design",
+	"Proposal",
+	"Negotiation",
+	"Verbal Commit",
+	"Closed Won",
+	"Closed Lost",
+]
+
 CUSTOM_ROLES = [
 	"CRM Admin",
 	"Marketing Manager",
@@ -19,6 +34,7 @@ CUSTOM_ROLES = [
 	"Support Executive",
 	"Business Owner",
 	"Company Admin",
+	"Finance Manager",
 ]
 
 ROLE_PROFILES = {
@@ -64,6 +80,12 @@ ROLE_PROFILES = {
 		"Business Owner",
 		"Sales Manager",
 		"Projects Manager",
+		"Accounts Manager",
+		"Finance Manager",
+		"Employee",
+	],
+	"Automystics Finance Approver": [
+		"Finance Manager",
 		"Accounts Manager",
 		"Employee",
 	],

@@ -14,7 +14,7 @@
 | REQ-L05 | Lead scoring / aging | 3 | Done | Custom fields + daily job |
 | REQ-M01 | Campaign / UTM | 3–4 | Partial | UTM section unhidden; Website Enquiry UTM Source |
 | REQ-C01 | Customer 360 workspace links | 3 | Done | Automystics CRM workspace card |
-| REQ-P01 / REQ-Q01 | Pipeline + Quotation workflow | 4 | Planned | |
+| REQ-P01 / REQ-Q01 | Pipeline + Quotation workflow | 4 | Done | Sales Stages; Opp CF; Quotation/Contract WF; expiry notify; conversion guards |
 | REQ-J01–J02 / REQ-R02 | Project/Task + Timesheet WF | 5–6 | Planned | |
 | REQ-R01 | Resource Allocation | 6 | Planned | |
 | REQ-F01–F03 | Budget / PO / billing | 7 | Planned | |
