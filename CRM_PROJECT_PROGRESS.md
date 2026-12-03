@@ -21,7 +21,7 @@
 
 ## MVP closeout
 
-Scoped MVP (P0–P2 commercial + delivery spine) is implemented in `automystics_crm`. Remaining P3 items and environment gaps are in `CRM_PROJECT_KNOWN_ISSUES.md` (compose mount still required on live VPS; SO/Item masters thin on staging; Leave conflict requires HRMS).
+Scoped MVP (P0–P2 commercial + delivery spine) is implemented in `automystics_crm`. KI-01 persistent VPS mount applied 2026-12-03 (Asia/Calcutta). Remaining gaps in `CRM_PROJECT_KNOWN_ISSUES.md` (SO/Item masters thin on staging; Leave conflict requires HRMS; portal UX / load test).
 
 ## New DocTypes (Phases 6–9)
 

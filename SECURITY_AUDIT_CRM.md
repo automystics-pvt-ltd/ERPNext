@@ -16,7 +16,7 @@
 
 ## Residual risks
 
-1. Staging/production app mount for `automystics_crm` must match HRMS persistent bind (KI-01).  
+1. ~~Staging/production app mount for `automystics_crm`~~ — applied on erp360 VPS (KI-01 closed 2026-12-03 Asia/Calcutta).  
 2. Portal role **Customer** DocPerm on Project Deliverable is read-only; full website portal pages are thin (API-first).  
 3. Multi-company smoke needs second Company + masters (not fully exercised on staging).  
 4. Field-level permlevel for margin fields on Quotation not customized — rely on role matrix + portal API omission.
