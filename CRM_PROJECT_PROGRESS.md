@@ -1,0 +1,39 @@
+# CRM + Project Management Progress
+
+**Updated:** 2026-12-03 (Asia/Calcutta)  
+**Branch:** `cursor/crm-project-architecture-6d7e`
+
+| Phase | Name | Status | Notes |
+|---|---|---|---|
+| 1 | Existing ERPNext / Frappe audit | **Complete** | |
+| 2 | Architecture design / `automystics_crm` scaffold | **Complete** | |
+| 3 | Lead generation and CRM | **Complete** | |
+| 4 | Sales pipeline, quotations, contracts | **Complete** | |
+| 5 | Project planning and tasks | **Complete** | |
+| 6 | Resource allocation and timesheets | **Complete** | Resource Allocation DocType + TS WF + utilization report |
+| 7 | Budget, procurement, finance | **Complete** | Budget CF, variance job, MR/PO project enforce, billing API |
+| 8 | Delivery and customer portal | **Complete** | Project Deliverable + portal APIs (cost-stripped) |
+| 9 | Risk, change, support, SLA | **Complete** | Project Risk/PCR + Issue SLA fields/jobs |
+| 10 | Dashboards, reports, automation | **Complete** | Script reports + governance notifications + workspace |
+| 11 | Security, permissions, multi-tenant | **Complete** | Matrix docs + portal isolation API + SECURITY_AUDIT_CRM |
+| 12 | Hostinger deployment prep | **Complete** | Compose mount + deploy runbook for `automystics_crm` |
+| 13 | E2E testing and production readiness | **Complete** | Staging migrate smoke; known gaps logged honestly |
+
+## MVP closeout
+
+Scoped MVP (P0–P2 commercial + delivery spine) is implemented in `automystics_crm`. KI-01 persistent VPS mount applied 2026-12-03 (Asia/Calcutta). Remaining gaps in `CRM_PROJECT_KNOWN_ISSUES.md` (SO/Item masters thin on staging; Leave conflict requires HRMS; portal UX / load test).
+
+## New DocTypes (Phases 6–9)
+
+| DocType | Purpose |
+|---|---|
+| Resource Allocation | Employee × Project % with capacity + optional leave conflict |
+| Project Risk | Risk register |
+| Project Change Request | Submittable change with cost/schedule impact + WF |
+| Project Deliverable | Acceptance / checklist deliverables |
+
+## Key APIs
+
+- `automystics_crm.api.project.*` (Phase 5)
+- `automystics_crm.api.billing.create_project_invoice_draft` (Phase 7)
+- `automystics_crm.api.portal.get_my_projects` / `get_project_portal_view` (Phase 8)

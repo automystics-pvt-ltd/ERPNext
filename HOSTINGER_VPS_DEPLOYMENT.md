@@ -22,6 +22,12 @@
 - `/opt/erp360/persistent/apps/hrms` bind-mounted.
 - `/opt/erp360/persistent/ensure-hrms.sh` entrypoint links assets + pip editable install.
 
+### Automystics CRM persistence (applied 2026-12-03 Asia/Calcutta)
+- Bind `./persistent/apps/automystics_crm` → `/home/frappe/frappe-bench/apps/automystics_crm` on `backend`, `frontend`, `websocket`, `queue-*`, `scheduler`, `configurator`, `create-site` (live `/opt/erp360/docker-compose.yml`).
+- Host path: `/opt/erp360/persistent/apps/automystics_crm` (rsync from repo `automystics_crm/`).
+- `ensure-hrms.sh` runs `pip install -e apps/automystics_crm` and keeps `sites/apps.txt` in sync.
+- After mount: recreate app containers, then `bench --site <site> migrate` on staging and production.
+
 ### Critical ops rule
 Use **`docker compose -p erp360 -f /opt/erp360/docker-compose.yml`** only. Stock `frappe_docker/pwd.yml` breaks HRMS mounts and port mapping.
 
