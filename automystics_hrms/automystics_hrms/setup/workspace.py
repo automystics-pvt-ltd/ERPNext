@@ -15,10 +15,10 @@ def ensure_workspace() -> str:
 	if not frappe.db.exists("DocType", "Workspace"):
 		return ""
 
-	# Remove any prior copies (name or label match)
+	# Only wipe HR workspaces — never Automystics CRM / Project Management.
 	for name in frappe.get_all(
 		"Workspace",
-		filters=[["name", "like", "%Automystics%"]],
+		filters=[["name", "in", [WORKSPACE_NAME, "Automystics HRMS", "Automystics HR Ops"]]],
 		pluck="name",
 	):
 		frappe.delete_doc("Workspace", name, force=True, ignore_permissions=True)

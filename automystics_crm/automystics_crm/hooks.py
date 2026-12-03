@@ -7,16 +7,19 @@ app_license = "gpl-3.0"
 app_logo_url = "/assets/automystics_crm/images/automystics-logo.svg"
 app_home = "/desk/automystics-crm"
 
+# Frappe Desk only renders apps[0] per installed app — ship one tile that covers CRM + PM.
+# Project Management is a dedicated workspace (+ Dock rail entry); deep link:
+# /desk/project-management
 add_to_apps_screen = [
 	{
 		"name": "automystics_crm",
 		"logo": "/assets/automystics_crm/images/automystics-logo.svg",
-		"title": "Automystics CRM",
+		"title": "CRM & Project Management",
 		"route": app_home,
-		"setup_wizard_text": "Automystics CRM / PM extensions on native ERPNext.",
+		"setup_wizard_text": "CRM commercial spine + Project Management delivery workspace.",
 		"has_permission": "automystics_crm.utils.check_app_permission",
 		"sequence_id": 4,
-	}
+	},
 ]
 
 website_context = {
