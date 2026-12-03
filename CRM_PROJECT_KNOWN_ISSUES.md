@@ -5,7 +5,7 @@
 | ID | Severity | Issue | Mitigation |
 |---|---|---|---|
 | KI-01 | High | ~~`automystics_crm` ephemeral until compose bind mount~~ | **Resolved 2026-12-03 (Asia/Calcutta):** persistent path `/opt/erp360/persistent/apps/automystics_crm` bind-mounted on erp360 services; `ensure-hrms.sh` editable install; staging + prod migrate OK |
-| KI-02 | Medium | Staging lacks sales Items → full SO→Project/Quotation submit smoke incomplete | Seed Item + stock settings or run on production masters |
+| KI-02 | Medium | ~~Staging lacks sales Items~~ | **Partially resolved 2026-12-03 (Asia/Calcutta):** seeded `CRM-SMOKE-SVC` Item + Gender + Employee `HR-EMP-00001` on staging; full Quotation→SO submit path still optional |
 | KI-03 | Medium | Leave conflict on Resource Allocation requires Leave Application (HRMS) | Optional; skipped when DocType missing |
 | KI-04 | Low | Vue `project_overview` milestones card not rebuilt | Desk headline panel + `get_milestones_and_blockers` API |
 | KI-05 | Low | Website portal pages thin (API-first Phase 8) | Use portal APIs; full portal UX in later iteration |

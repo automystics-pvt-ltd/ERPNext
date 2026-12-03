@@ -21,7 +21,7 @@
 
 ## MVP closeout
 
-Scoped MVP (P0–P2 commercial + delivery spine) is implemented in `automystics_crm`. KI-01 persistent VPS mount applied 2026-12-03 (Asia/Calcutta). Remaining gaps in `CRM_PROJECT_KNOWN_ISSUES.md` (SO/Item masters thin on staging; Leave conflict requires HRMS; portal UX / load test).
+Scoped MVP (P0–P2 commercial + delivery spine) is implemented in `automystics_crm` and **merged to `main` via PR #10** (2026-12-03 Asia/Calcutta). KI-01 VPS mount applied; staging over-allocation smoke passed (60%+50% blocked, 60%+40% ok). Remaining gaps in `CRM_PROJECT_KNOWN_ISSUES.md` (full Quotation→SO path optional; Leave conflict requires HRMS; portal UX / load test).
 
 ## New DocTypes (Phases 6–9)
 

@@ -27,6 +27,7 @@
 - Host path: `/opt/erp360/persistent/apps/automystics_crm` (rsync from repo `automystics_crm/`).
 - `ensure-hrms.sh` runs `pip install -e apps/automystics_crm` and keeps `sites/apps.txt` in sync.
 - After mount: recreate app containers, then `bench --site <site> migrate` on staging and production.
+- Post-merge (PR #10): rsync repo `automystics_crm/` into `/opt/erp360/persistent/apps/automystics_crm`, `pip install -e`, migrate both sites. Staging smoke 2026-12-03: over-allocation blocked at 110%; Item `CRM-SMOKE-SVC` + Employee `HR-EMP-00001` seeded.
 
 ### Critical ops rule
 Use **`docker compose -p erp360 -f /opt/erp360/docker-compose.yml`** only. Stock `frappe_docker/pwd.yml` breaks HRMS mounts and port mapping.
