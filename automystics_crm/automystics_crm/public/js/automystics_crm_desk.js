@@ -75,7 +75,147 @@
 						},
 					});
 				}, __("Automystics"));
+				frm.add_custom_button(__("Create Proforma Invoice"), () => {
+					frappe.call({
+						method: "automystics_crm.api.accounts.create_proforma_from_sales_order",
+						args: { sales_order: frm.doc.name },
+						freeze: true,
+						freeze_message: __("Creating Proforma (no GL)…"),
+						callback: (r) => {
+							if (r.message?.proforma_invoice) {
+								frappe.set_route("Form", "Proforma Invoice", r.message.proforma_invoice);
+							}
+						},
+					});
+				}, __("Automystics"));
 			}
+		},
+	});
+
+	frappe.ui.form.on("Quotation", {
+		refresh(frm) {
+			if (frm.doc.docstatus === 1) {
+				frm.add_custom_button(__("Create Proforma Invoice"), () => {
+					frappe.confirm(
+						__(
+							"This creates a Sales Order (if needed) then a Proforma Invoice. Proforma does not post to Accounts Receivable."
+						),
+						() => {
+							frappe.call({
+								method: "automystics_crm.api.accounts.create_proforma_from_quotation",
+								args: { quotation: frm.doc.name },
+								freeze: true,
+								callback: (r) => {
+									if (r.message?.proforma_invoice) {
+										frappe.set_route(
+											"Form",
+											"Proforma Invoice",
+											r.message.proforma_invoice
+										);
+									}
+								},
+							});
+						}
+					);
+				}, __("Automystics"));
+			}
+		},
+	});
+
+	frappe.ui.form.on("Sales Invoice", {
+		refresh(frm) {
+			if (frm.is_new() || !frm.doc.name) {
+				return;
+			}
+			frappe.call({
+				method: "automystics_crm.api.accounts.get_sales_invoice_payment_summary",
+				args: { sales_invoice: frm.doc.name },
+				callback: (r) => {
+					const d = r.message;
+					if (!d) {
+						return;
+					}
+					const html = `
+						<div style="padding:6px 0;">
+							<strong>${__("Payment Summary")}</strong>
+							<div style="color:var(--text-muted);margin-top:4px;">
+								${__("Invoice")}: <b>${format_currency(d.invoice_amount, frm.doc.currency)}</b>
+								&nbsp;·&nbsp; ${__("Received")}: <b>${format_currency(d.amount_received, frm.doc.currency)}</b>
+								&nbsp;·&nbsp; ${__("Outstanding")}: <b>${format_currency(d.outstanding_amount, frm.doc.currency)}</b>
+								&nbsp;·&nbsp; ${__("Paid")}: <b>${(d.payment_percentage || 0).toFixed(1)}%</b>
+								&nbsp;·&nbsp; ${__("Status")}: <b>${frappe.utils.escape_html(d.status || "")}</b>
+							</div>
+						</div>`;
+					frm.dashboard.set_headline(html);
+				},
+			});
+			if (frm.doc.docstatus === 1 && flt(frm.doc.outstanding_amount) > 0) {
+				frm.add_custom_button(__("Record Payment"), () => {
+					frappe.new_doc("Payment Entry", {
+						payment_type: "Receive",
+						party_type: "Customer",
+						party: frm.doc.customer,
+						company: frm.doc.company,
+					});
+				}, __("Automystics"));
+			}
+			frm.add_custom_button(__("Customer Statement"), () => {
+				frappe.set_route("query-report", "Customer Account Statement", {
+					customer: frm.doc.customer,
+					company: frm.doc.company,
+				});
+			}, __("Automystics"));
+		},
+	});
+
+	frappe.ui.form.on("Payment Entry", {
+		refresh(frm) {
+			if (frm.doc.party_type === "Customer" && frm.doc.party) {
+				frm.add_custom_button(__("Customer Statement"), () => {
+					frappe.set_route("query-report", "Customer Account Statement", {
+						customer: frm.doc.party,
+						company: frm.doc.company,
+					});
+				}, __("Automystics"));
+			}
+		},
+	});
+
+	frappe.ui.form.on("Customer", {
+		refresh(frm) {
+			if (frm.is_new()) {
+				return;
+			}
+			frm.add_custom_button(__("Account Statement"), () => {
+				frappe.set_route("query-report", "Customer Account Statement", {
+					customer: frm.doc.name,
+				});
+			}, __("Accounts"));
+			frm.add_custom_button(__("Account Summary"), () => {
+				frappe.call({
+					method: "automystics_crm.api.accounts.get_customer_account_summary",
+					args: { customer: frm.doc.name },
+					callback: (r) => {
+						const d = r.message || {};
+						frappe.msgprint({
+							title: __("Customer Account Summary"),
+							indicator: "blue",
+							message: `
+								<p><b>${frappe.utils.escape_html(d.customer_name || d.customer || "")}</b></p>
+								<ul>
+									<li>${__("Quotations")}: ${d.total_quotations || 0}</li>
+									<li>${__("Proforma Invoices")}: ${d.total_proforma_invoices || 0}</li>
+									<li>${__("Sales Invoices")}: ${d.total_sales_invoices || 0}</li>
+									<li>${__("Invoiced")}: ${format_currency(d.total_invoiced_amount)}</li>
+									<li>${__("Received")}: ${format_currency(d.total_received_amount)}</li>
+									<li>${__("Outstanding")}: ${format_currency(d.outstanding_amount)}</li>
+									<li>${__("Overdue")}: ${format_currency(d.overdue_amount)}</li>
+									<li>${__("Unallocated advances")}: ${format_currency(d.advance_payments)}</li>
+								</ul>`,
+						});
+					},
+				});
+			}, __("Accounts"));
 		},
 	});
 })();
