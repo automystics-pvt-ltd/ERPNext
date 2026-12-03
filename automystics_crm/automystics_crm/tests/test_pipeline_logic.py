@@ -21,8 +21,15 @@ def _ensure_frappe_stub() -> MagicMock:
 	utils.flt = float  # type: ignore[attr-defined]
 	utils.getdate = lambda d: d  # type: ignore[attr-defined]
 	utils.cint = int  # type: ignore[attr-defined]
+	utils.today = lambda: "2026-12-03"  # type: ignore[attr-defined]
+	utils.nowdate = lambda: "2026-12-03"  # type: ignore[attr-defined]
+	utils.date_diff = lambda a, b: 0  # type: ignore[attr-defined]
 	sys.modules["frappe"] = frappe
 	sys.modules["frappe.utils"] = utils
+	# Force re-import of modules that may have failed partially
+	for mod in list(sys.modules):
+		if mod.startswith("automystics_crm.overrides"):
+			sys.modules.pop(mod, None)
 	return frappe
 
 

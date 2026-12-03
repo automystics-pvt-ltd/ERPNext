@@ -8,6 +8,14 @@ from __future__ import annotations
 # Quotation additional_discount_percentage at/above this requires Finance/Accounts approval.
 QUOTATION_DISCOUNT_THRESHOLD_PCT = 10.0
 
+# Industry Project Template packs (Project Type names).
+PROJECT_TEMPLATE_TYPES = [
+	"IT Services",
+	"Networking",
+	"CCTV",
+	"Solar EPC",
+]
+
 # Ordered Opportunity sales pipeline (Sales Stage masters). Closed stages last.
 DEFAULT_SALES_STAGES = [
 	"Discovery",

@@ -39,6 +39,17 @@
 
 10 successful/attempted submissions per client IP per hour (Redis/cache).
 
+## Phase 5 — Projects
+
+| Method | Auth | Purpose |
+|---|---|---|
+| `automystics_crm.api.project.create_from_sales_order` | Projects/Sales managers | Idempotent Project create/link from submitted SO |
+| `automystics_crm.api.project.get_milestones_and_blockers` | Project read | Milestones, dependency blockers, overdue open tasks |
+
+### `create_from_sales_order` parameters
+
+`sales_order` (required); `project_template` (optional Link name).
+
 ## Later phases
 
 Portal project status, billing helpers — documented when added.

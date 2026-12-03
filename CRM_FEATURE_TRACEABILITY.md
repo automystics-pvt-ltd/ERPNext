@@ -15,7 +15,8 @@
 | REQ-M01 | Campaign / UTM | 3–4 | Partial | UTM section unhidden; Website Enquiry UTM Source |
 | REQ-C01 | Customer 360 workspace links | 3 | Done | Automystics CRM workspace card |
 | REQ-P01 / REQ-Q01 | Pipeline + Quotation workflow | 4 | Done | Sales Stages; Opp CF; Quotation/Contract WF; expiry notify; conversion guards |
-| REQ-J01–J02 / REQ-R02 | Project/Task + Timesheet WF | 5–6 | Planned | |
+| REQ-J01–J02 | Project lifecycle + Task gates/deps/templates | 5 | Done | SO→Project; lifecycle WF; FS deps + cycles; industry templates; milestones API |
+| REQ-R02 | Timesheet WF | 6 | Planned | |
 | REQ-R01 | Resource Allocation | 6 | Planned | |
 | REQ-F01–F03 | Budget / PO / billing | 7 | Planned | |
 | REQ-O01 | Customer portal | 8 | Planned | |

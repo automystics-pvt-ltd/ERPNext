@@ -12,6 +12,7 @@ from automystics_crm.constants import QUOTATION_DISCOUNT_THRESHOLD_PCT
 # Workflow document names (stable)
 QUOTATION_WORKFLOW = "Automystics Quotation Approval"
 CONTRACT_WORKFLOW = "Automystics Contract Approval"
+PROJECT_WORKFLOW = "Automystics Project Lifecycle"
 
 
 def ensure_workflows() -> list[str]:
@@ -23,6 +24,8 @@ def ensure_workflows() -> list[str]:
 		created.append(QUOTATION_WORKFLOW)
 	if _ensure_contract_workflow():
 		created.append(CONTRACT_WORKFLOW)
+	if _ensure_project_workflow():
+		created.append(PROJECT_WORKFLOW)
 	return created
 
 
@@ -48,6 +51,11 @@ def _ensure_states() -> None:
 		("Approved", "Success"),
 		("Rejected", "Danger"),
 		("Active", "Success"),
+		("Planning", "Primary"),
+		("On Hold", "Warning"),
+		("Completed", "Success"),
+		("Closed", "Success"),
+		("Cancelled", "Danger"),
 	]:
 		if frappe.db.exists("Workflow State", state):
 			continue
@@ -57,7 +65,19 @@ def _ensure_states() -> None:
 
 
 def _ensure_actions() -> None:
-	for action in ("Submit for Approval", "Approve", "Reject", "Request Finance", "Amend"):
+	for action in (
+		"Submit for Approval",
+		"Approve",
+		"Reject",
+		"Request Finance",
+		"Amend",
+		"Activate",
+		"Hold",
+		"Resume",
+		"Complete",
+		"Close",
+		"Cancel",
+	):
 		if frappe.db.exists("Workflow Action Master", action):
 			continue
 		frappe.get_doc(
@@ -138,6 +158,36 @@ def _ensure_contract_workflow() -> bool:
 		("Rejected", "Amend", "Draft", "Sales Manager", None),
 	]
 	return _ensure_workflow(CONTRACT_WORKFLOW, "Contract", states, transitions)
+
+
+def _ensure_project_workflow() -> bool:
+	"""Project is not submittable — all states stay at docstatus 0; status synced in override."""
+	if not frappe.db.exists("DocType", "Project"):
+		return False
+	states = [
+		("Planning", 0, "Projects User"),
+		("Active", 0, "Projects User"),
+		("On Hold", 0, "Projects Manager"),
+		("Completed", 0, "Projects Manager"),
+		("Closed", 0, "Project Director"),
+		("Cancelled", 0, "Projects Manager"),
+	]
+	# Project Director may be custom; also allow Projects Manager for Close as fallback
+	transitions = [
+		("Planning", "Activate", "Active", "Projects Manager", None),
+		("Planning", "Activate", "Active", "Delivery Manager", None),
+		("Planning", "Activate", "Active", "Project Director", None),
+		("Planning", "Cancel", "Cancelled", "Projects Manager", None),
+		("Active", "Hold", "On Hold", "Projects Manager", None),
+		("Active", "Complete", "Completed", "Projects Manager", None),
+		("Active", "Complete", "Completed", "Delivery Manager", None),
+		("Active", "Cancel", "Cancelled", "Projects Manager", None),
+		("On Hold", "Resume", "Active", "Projects Manager", None),
+		("On Hold", "Cancel", "Cancelled", "Projects Manager", None),
+		("Completed", "Close", "Closed", "Project Director", None),
+		("Completed", "Close", "Closed", "Projects Manager", None),
+	]
+	return _ensure_workflow(PROJECT_WORKFLOW, "Project", states, transitions)
 
 
 def _ensure_workflow(

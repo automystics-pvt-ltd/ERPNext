@@ -30,7 +30,7 @@ class TestAutomysticsCrmHooksPipeline(unittest.TestCase):
 	def test_pipeline_doc_events(self) -> None:
 		from automystics_crm import hooks
 
-		for dt in ("Opportunity", "Quotation", "Contract", "Project"):
+		for dt in ("Opportunity", "Quotation", "Contract", "Project", "Task", "Sales Order"):
 			self.assertIn(dt, hooks.doc_events)
 
 	def test_hooks_required_apps(self) -> None:

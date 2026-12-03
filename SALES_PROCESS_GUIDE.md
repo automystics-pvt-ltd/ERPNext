@@ -30,7 +30,8 @@ Lead → Opportunity → Customer → Quotation → Sales Order → Project.
 2. Capture decision makers, next action, estimated cost (Automystics fields). Native `competitors` Table MultiSelect remains the competitor list.  
 3. Quotation Workflow `Automystics Quotation Approval`: Submit for Approval → Approve (Sales Manager if discount &lt; 10%) or Request Finance / Finance Approve if discount ≥ 10%.  
 4. Contract Workflow `Automystics Contract Approval`; set SLA / renewal fields; expiry reminders at 30 days (renewal) and 7 days (end date).  
-5. One Project per Sales Order / linked Opportunity (duplicate create blocked).
+5. One Project per Sales Order / linked Opportunity (duplicate create blocked).  
+6. On Sales Order submit, a Project is auto-created (Planning) unless **Skip Auto Project**; optional **Project Template** (IT / Networking / CCTV / Solar EPC packs).
 
 ## Automation (Phase 3–4)
 

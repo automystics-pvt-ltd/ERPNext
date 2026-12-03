@@ -17,6 +17,7 @@ def after_install() -> None:
 	_ensure_all_custom_fields()
 	_ensure_lead_automation()
 	_ensure_pipeline()
+	_ensure_project_planning()
 	_ensure_workspace()
 	frappe.clear_cache()
 
@@ -27,6 +28,7 @@ def after_migrate() -> None:
 	_ensure_all_custom_fields()
 	_ensure_lead_automation()
 	_ensure_pipeline()
+	_ensure_project_planning()
 	_ensure_workspace()
 
 
@@ -63,6 +65,13 @@ def _ensure_pipeline() -> None:
 	ensure_sales_stages()
 	ensure_workflows()
 	ensure_pipeline_automation()
+
+
+def _ensure_project_planning() -> None:
+	from automystics_crm.setup.project_templates import ensure_project_templates
+
+	# Workflows already include Project lifecycle via ensure_workflows in _ensure_pipeline.
+	ensure_project_templates()
 
 
 def ensure_roles() -> None:

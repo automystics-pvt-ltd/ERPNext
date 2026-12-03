@@ -54,6 +54,13 @@ doc_events = {
 	},
 	"Project": {
 		"validate": "automystics_crm.overrides.project.validate",
+		"on_update": "automystics_crm.overrides.project.on_update",
+	},
+	"Task": {
+		"validate": "automystics_crm.overrides.task.validate",
+	},
+	"Sales Order": {
+		"on_submit": "automystics_crm.overrides.sales_order.on_submit",
 	},
 }
 

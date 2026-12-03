@@ -212,6 +212,127 @@ PROJECT_CUSTOM_FIELDS = [
 		"options": "Contract",
 		"insert_after": "custom_opportunity",
 	},
+	{
+		"fieldname": "custom_lifecycle_section",
+		"label": "Automystics Lifecycle",
+		"fieldtype": "Section Break",
+		"insert_after": "custom_contract",
+	},
+	{
+		"fieldname": "custom_hold_reason",
+		"label": "Hold Reason",
+		"fieldtype": "Small Text",
+		"insert_after": "custom_lifecycle_section",
+	},
+	{
+		"fieldname": "custom_cancel_reason",
+		"label": "Cancel Reason",
+		"fieldtype": "Small Text",
+		"insert_after": "custom_hold_reason",
+	},
+	{
+		"fieldname": "custom_column_break_lifecycle",
+		"fieldtype": "Column Break",
+		"insert_after": "custom_cancel_reason",
+	},
+	{
+		"fieldname": "custom_closed_on",
+		"label": "Closed On",
+		"fieldtype": "Date",
+		"insert_after": "custom_column_break_lifecycle",
+		"read_only": 1,
+	},
+	{
+		"fieldname": "custom_billing_method",
+		"label": "Billing Method",
+		"fieldtype": "Select",
+		"options": "\nFixed Price\nTime & Material\nMilestone\nRetainer",
+		"insert_after": "custom_closed_on",
+	},
+	{
+		"fieldname": "custom_delivery_manager",
+		"label": "Delivery Manager",
+		"fieldtype": "Link",
+		"options": "User",
+		"insert_after": "custom_billing_method",
+	},
+]
+
+TASK_CUSTOM_FIELDS = [
+	{
+		"fieldname": "custom_gates_section",
+		"label": "Automystics Acceptance Gates",
+		"fieldtype": "Section Break",
+		"insert_after": "description",
+	},
+	{
+		"fieldname": "custom_acceptance_criteria",
+		"label": "Acceptance Criteria",
+		"fieldtype": "Small Text",
+		"insert_after": "custom_gates_section",
+	},
+	{
+		"fieldname": "custom_completion_checklist",
+		"label": "Completion Checklist",
+		"fieldtype": "Small Text",
+		"insert_after": "custom_acceptance_criteria",
+		"description": "One item per line. Tick off before marking Completed.",
+	},
+	{
+		"fieldname": "custom_column_break_gates",
+		"fieldtype": "Column Break",
+		"insert_after": "custom_completion_checklist",
+	},
+	{
+		"fieldname": "custom_acceptance_required",
+		"label": "Acceptance Required",
+		"fieldtype": "Check",
+		"insert_after": "custom_column_break_gates",
+		"default": "0",
+	},
+	{
+		"fieldname": "custom_acceptance_done",
+		"label": "Acceptance Done",
+		"fieldtype": "Check",
+		"insert_after": "custom_acceptance_required",
+		"default": "0",
+	},
+]
+
+TASK_DEPENDS_ON_CUSTOM_FIELDS = [
+	{
+		"fieldname": "custom_dependency_type",
+		"label": "Dependency Type",
+		"fieldtype": "Select",
+		"options": "FS\nSS\nFF\nSF",
+		"default": "FS",
+		"insert_after": "task",
+		"description": "FS=Finish-to-Start, SS=Start-to-Start, FF=Finish-to-Finish, SF=Start-to-Finish",
+	},
+]
+
+SALES_ORDER_CUSTOM_FIELDS = [
+	{
+		"fieldname": "custom_project_section",
+		"label": "Automystics Project",
+		"fieldtype": "Section Break",
+		"insert_after": "project",
+	},
+	{
+		"fieldname": "custom_project_template",
+		"label": "Project Template",
+		"fieldtype": "Link",
+		"options": "Project Template",
+		"insert_after": "custom_project_section",
+		"description": "Used when auto-creating Project on submit.",
+	},
+	{
+		"fieldname": "custom_skip_auto_project",
+		"label": "Skip Auto Project",
+		"fieldtype": "Check",
+		"insert_after": "custom_project_template",
+		"default": "0",
+	},
 ]
 
 
@@ -231,11 +352,22 @@ def ensure_project_custom_fields() -> None:
 	_ensure_fields("Project", PROJECT_CUSTOM_FIELDS, fallback_insert_after="customer")
 
 
+def ensure_task_custom_fields() -> None:
+	_ensure_fields("Task", TASK_CUSTOM_FIELDS, fallback_insert_after="subject")
+	_ensure_fields("Task Depends On", TASK_DEPENDS_ON_CUSTOM_FIELDS, fallback_insert_after="task")
+
+
+def ensure_sales_order_custom_fields() -> None:
+	_ensure_fields("Sales Order", SALES_ORDER_CUSTOM_FIELDS, fallback_insert_after="project")
+
+
 def ensure_all_custom_fields() -> None:
 	ensure_lead_custom_fields()
 	ensure_opportunity_custom_fields()
 	ensure_contract_custom_fields()
 	ensure_project_custom_fields()
+	ensure_task_custom_fields()
+	ensure_sales_order_custom_fields()
 
 
 def _ensure_fields(doctype: str, specs: list[dict], fallback_insert_after: str) -> None:

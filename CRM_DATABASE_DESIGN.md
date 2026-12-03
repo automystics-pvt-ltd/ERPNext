@@ -34,7 +34,10 @@ Company field / permissions provide multi-company isolation **within** a site. S
 | Lead | `custom_lead_score`, `custom_priority`, `custom_next_follow_up`, `custom_estimated_value`, `custom_expected_purchase_date`, `custom_lead_age_days`, `custom_requirement`, `custom_qualification_notes`, `custom_allow_duplicate`, `custom_alternate_phone` | Scoring / follow-up / duplicates |
 | Opportunity | `custom_decision_makers`, `custom_next_action`, `custom_next_action_date`, `custom_estimated_cost`, `custom_win_strategy`, `custom_expected_project_start` | Pipeline; native `competitors` reused |
 | Contract | `custom_sla_terms`, `custom_renewal_date`, `custom_auto_renew`, `custom_notice_period_days`, `custom_linked_opportunity`, `custom_linked_sales_order` | SLA / renewal |
-| Project | `custom_opportunity`, `custom_contract` | Conversion linkage |
+| Project | `custom_opportunity`, `custom_contract`, `custom_hold_reason`, `custom_cancel_reason`, `custom_closed_on`, `custom_billing_method`, `custom_delivery_manager` | Conversion + lifecycle |
+| Task | `custom_acceptance_criteria`, `custom_completion_checklist`, `custom_acceptance_required`, `custom_acceptance_done` | Completion gates |
+| Task Depends On | `custom_dependency_type` (FS/SS/FF/SF) | Dependency semantics |
+| Sales Order | `custom_project_template`, `custom_skip_auto_project` | Auto Project on submit |
 
 ### Planned later (Phases 5–9)
 
