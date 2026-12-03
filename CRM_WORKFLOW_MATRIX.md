@@ -12,10 +12,10 @@ Legend: **Planned** = Phase 2 design · **Live** = active on production
 | Automystics Contract Approval | Contract | Draft → Pending Approval → Approved (submit) / Rejected | 4 | Live (seeded) |
 | Automystics Project Lifecycle | Project | Planning → Active → On Hold → Completed → Closed / Cancelled (docstatus 0; status synced) | 5 | Live (seeded) |
 | Project Budget Override | Project / Budget note | Request → Approved / Rejected | 7 | Planned |
-| Timesheet Approval | Timesheet | Draft → Submitted → Approved / Rejected | 6 | Planned |
-| Resource Allocation Approval | Resource Allocation | Draft → Approved / Rejected | 6 | Planned |
-| Project Change Request | Project Change Request | Draft → Pending → Approved → Implemented / Rejected | 9 | Planned |
-| Deliverable Acceptance | Project Deliverable / Task | Pending Review → Accepted / Rework | 8 | Planned |
+| Automystics Timesheet Approval | Timesheet | Draft → Pending Approval → Approved / Rejected | 6 | Live (seeded) |
+| Automystics Resource Allocation Approval | Resource Allocation | Draft → Pending Approval → Approved / Rejected | 6 | Live (seeded) |
+| Automystics Project Change Approval | Project Change Request | Draft → Pending → (Finance if cost&gt;0) → Approved / Rejected | 9 | Live (seeded) |
+| Deliverable Acceptance | Project Deliverable | Pending → In Review → Accepted / Rework (field-driven) | 8 | Live |
 
 ### Existing (HR — do not collide)
 

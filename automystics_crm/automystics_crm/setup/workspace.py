@@ -35,6 +35,10 @@ def ensure_workspace() -> str:
 		{"label": "Project", "link_to": "Project", "type": "DocType", "doc_view": "List"},
 		{"label": "Task", "link_to": "Task", "type": "DocType", "doc_view": "List"},
 		{"label": "Timesheet", "link_to": "Timesheet", "type": "DocType", "doc_view": "List"},
+		{"label": "Resource Allocation", "link_to": "Resource Allocation", "type": "DocType", "doc_view": "List"},
+		{"label": "Project Risk", "link_to": "Project Risk", "type": "DocType", "doc_view": "List"},
+		{"label": "Project Change Request", "link_to": "Project Change Request", "type": "DocType", "doc_view": "List"},
+		{"label": "Project Deliverable", "link_to": "Project Deliverable", "type": "DocType", "doc_view": "List"},
 		{"label": "Issue", "link_to": "Issue", "type": "DocType", "doc_view": "List"},
 		{"label": "Website Enquiry Form", "url": "/lead-enquiry", "type": "URL"},
 		{"label": "Native CRM Workspace", "url": "/app/crm", "type": "URL"},
@@ -91,7 +95,18 @@ def ensure_workspace() -> str:
 		),
 		(
 			"Projects & Delivery",
-			["Project", "Task", "Timesheet", "Project Template", "Project Update", "Issue"],
+			[
+				"Project",
+				"Task",
+				"Timesheet",
+				"Resource Allocation",
+				"Project Template",
+				"Project Deliverable",
+				"Project Risk",
+				"Project Change Request",
+				"Project Update",
+				"Issue",
+			],
 		),
 		(
 			"Buying for Projects",
@@ -121,6 +136,9 @@ def ensure_workspace() -> str:
 		"Delayed Tasks Summary",
 		"Timesheet Billing Summary",
 		"Accounts Receivable",
+		"Resource Utilization",
+		"Delivery Performance",
+		"Campaign ROI",
 	]
 	existing_reports = [r for r in report_names if frappe.db.exists("Report", r)]
 	if existing_reports:

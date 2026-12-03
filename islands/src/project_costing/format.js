@@ -32,19 +32,24 @@ export function createFormat(host, get_currency) {
 		return rounded < 0 ? `−${render(-rounded)}` : render(rounded);
 	};
 
+	const safe_currency = () => {
+		const c = typeof get_currency === "function" ? get_currency() : get_currency;
+		return c && String(c).trim() ? String(c).trim() : "INR";
+	};
+
 	return {
-		money: (value, currency = get_currency()) =>
+		money: (value, currency = safe_currency()) =>
 			signed(value, (amount) =>
 				host.format
-					? host.format(amount, currency_field, { currency })
-					: browser_currency(amount, currency, false)
+					? host.format(amount, currency_field, { currency: currency || "INR" })
+					: browser_currency(amount, currency || "INR", false)
 			),
 		// An amount shortened, such as "₹ 1.2 L".
-		short: (value, currency = get_currency()) =>
+		short: (value, currency = safe_currency()) =>
 			signed(value, (amount) =>
 				host.format_axis_number
-					? host.format_axis_number(amount, currency_field, { currency })
-					: browser_currency(amount, currency, true)
+					? host.format_axis_number(amount, currency_field, { currency: currency || "INR" })
+					: browser_currency(amount, currency || "INR", true)
 			),
 		number: (value) => plain.format(value || 0),
 		percent: (value, digits = 0) => (value == null ? "—" : `${Number(value).toFixed(digits)}%`),

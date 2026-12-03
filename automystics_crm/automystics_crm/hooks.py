@@ -62,11 +62,26 @@ doc_events = {
 	"Sales Order": {
 		"on_submit": "automystics_crm.overrides.sales_order.on_submit",
 	},
+	"Timesheet": {
+		"validate": "automystics_crm.overrides.timesheet.validate",
+		"on_submit": "automystics_crm.overrides.timesheet.on_submit",
+	},
+	"Material Request": {
+		"validate": "automystics_crm.overrides.material_request.validate",
+	},
+	"Purchase Order": {
+		"validate": "automystics_crm.overrides.purchase_order.validate",
+	},
+	"Issue": {
+		"validate": "automystics_crm.overrides.issue.validate",
+	},
 }
 
 scheduler_events = {
 	"daily": [
 		"automystics_crm.tasks.daily.refresh_lead_aging_and_scores",
+		"automystics_crm.tasks.governance.refresh_issue_sla_breaches",
+		"automystics_crm.tasks.governance.refresh_budget_variance_alerts",
 	],
 }
 

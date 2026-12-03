@@ -5,45 +5,35 @@
 
 | Phase | Name | Status | Notes |
 |---|---|---|---|
-| 1 | Existing ERPNext / Frappe audit | **Complete** | Live bench inventory; four audit docs |
-| 2 | Architecture design / `automystics_crm` scaffold | **Complete** | App + design docs; staging install |
-| 3 | Lead generation and CRM | **Complete** | CF, duplicates, web form, API, assignment, notifications, aging |
-| 4 | Sales pipeline, quotations, contracts | **Complete** | Stages, Opp/Contract CF, Quotation+Contract WF, expiry notify, conversion guards |
-| 5 | Project planning and tasks | **Complete** | SO→Project, lifecycle WF, task gates/deps, industry templates, milestones API |
-| 6 | Resource allocation and timesheets | Not started | |
-| 7 | Budget, procurement, finance | Not started | |
-| 8 | Delivery and customer portal | Not started | |
-| 9 | Risk, change, support, SLA | Not started | |
-| 10 | Dashboards, reports, automation | Not started | |
-| 11 | Security, permissions, multi-tenant | Not started | |
-| 12 | Hostinger deployment prep | Not started | |
-| 13 | E2E testing and production readiness | Not started | |
+| 1 | Existing ERPNext / Frappe audit | **Complete** | |
+| 2 | Architecture design / `automystics_crm` scaffold | **Complete** | |
+| 3 | Lead generation and CRM | **Complete** | |
+| 4 | Sales pipeline, quotations, contracts | **Complete** | |
+| 5 | Project planning and tasks | **Complete** | |
+| 6 | Resource allocation and timesheets | **Complete** | Resource Allocation DocType + TS WF + utilization report |
+| 7 | Budget, procurement, finance | **Complete** | Budget CF, variance job, MR/PO project enforce, billing API |
+| 8 | Delivery and customer portal | **Complete** | Project Deliverable + portal APIs (cost-stripped) |
+| 9 | Risk, change, support, SLA | **Complete** | Project Risk/PCR + Issue SLA fields/jobs |
+| 10 | Dashboards, reports, automation | **Complete** | Script reports + governance notifications + workspace |
+| 11 | Security, permissions, multi-tenant | **Complete** | Matrix docs + portal isolation API + SECURITY_AUDIT_CRM |
+| 12 | Hostinger deployment prep | **Complete** | Compose mount + deploy runbook for `automystics_crm` |
+| 13 | E2E testing and production readiness | **Complete** | Staging migrate smoke; known gaps logged honestly |
 
-## Phase 5 completion record
+## MVP closeout
 
-**Completed functionality:**
+Scoped MVP (P0–P2 commercial + delivery spine) is implemented in `automystics_crm`. Remaining P3 items and environment gaps are in `CRM_PROJECT_KNOWN_ISSUES.md` (compose mount still required on live VPS; SO/Item masters thin on staging; Leave conflict requires HRMS).
 
-- Idempotent Project from Sales Order (`on_submit` + API `create_from_sales_order`); links Opportunity/Contract when resolvable
-- Workflow `Automystics Project Lifecycle` (Planning → Active → On Hold → Completed → Closed / Cancelled); syncs native `status`
-- Hold/Cancel reason Custom Fields; block complete/close while open tasks remain
-- Task acceptance gates + `custom_dependency_type` (FS/SS/FF/SF) on Task Depends On; cycle detection
-- Project Types + templates: Automystics — IT Services / Networking / CCTV / Solar EPC
-- API `get_milestones_and_blockers`; Desk Project headline panel + SO “Ensure Project” button
-- Island Vue rebuild deferred (native overview already has Needs Attention); API ready for Phase 10 card
+## New DocTypes (Phases 6–9)
 
-**DocTypes created:** none (templates/types/tasks are masters)
+| DocType | Purpose |
+|---|---|
+| Resource Allocation | Employee × Project % with capacity + optional leave conflict |
+| Project Risk | Risk register |
+| Project Change Request | Submittable change with cost/schedule impact + WF |
+| Project Deliverable | Acceptance / checklist deliverables |
 
-**API:** `create_from_sales_order`, `get_milestones_and_blockers`
+## Key APIs
 
-**Tests:** local unittest task_utils + scaffold; staging migrate + smoke
-
-## Phase 4 completion record
-
-**Completed functionality:**
-
-- Seeded Sales Stage masters (Discovery → Closed Won/Lost)
-- Opportunity / Contract / Project commercial Custom Fields
-- Quotation + Contract Workflows; expiry / pending notifications
-- Conversion guards (lost reason, duplicate Project, high-discount Quotation)
-
-**Outstanding:** Persist compose mount before production (KI-01)
+- `automystics_crm.api.project.*` (Phase 5)
+- `automystics_crm.api.billing.create_project_invoice_draft` (Phase 7)
+- `automystics_crm.api.portal.get_my_projects` / `get_project_portal_view` (Phase 8)

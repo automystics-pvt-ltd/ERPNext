@@ -1,11 +1,13 @@
-# CRM Project Known Issues / Limitations
+# CRM / PM Known Issues
 
 **Updated:** 2026-12-03 (Asia/Calcutta)
 
-| ID | Severity | Item | Mitigation |
+| ID | Severity | Issue | Mitigation |
 |---|---|---|---|
-| KI-01 | Info | `automystics_crm` on staging only (ephemeral container copy until compose mount) | Add persistent mount like HRMS before production install |
-| KI-02 | Info | UTM analytics sections hidden on Lead/Opportunity/Quotation | Unhide in Phase 3/4 when attribution ships |
-| KI-03 | Info | No CRM/PM Workflows on production yet | Phases 4–6 |
-| KI-04 | Medium | Hostinger KVM4 below dual-VPS brief | Option 1 OK for Stage 1; Option 2 later |
-| KI-05 | High if ignored | Installing Frappe CRM would duplicate pipeline | Forbidden by architecture audit |
+| KI-01 | High | `automystics_crm` ephemeral on staging/prod until compose bind mount | Add `./persistent/apps/automystics_crm` like HRMS; repo `deploy/hostinger/docker-compose.yml` updated — **apply on VPS** |
+| KI-02 | Medium | Staging lacks sales Items → full SO→Project/Quotation submit smoke incomplete | Seed Item + stock settings or run on production masters |
+| KI-03 | Medium | Leave conflict on Resource Allocation requires Leave Application (HRMS) | Optional; skipped when DocType missing |
+| KI-04 | Low | Vue `project_overview` milestones card not rebuilt | Desk headline panel + `get_milestones_and_blockers` API |
+| KI-05 | Low | Website portal pages thin (API-first Phase 8) | Use portal APIs; full portal UX in later iteration |
+| KI-06 | Info | Budget variance alert needs GL Entry.project dimension usage | No alert when no GL rows (never invents spend) |
+| KI-07 | Info | Concurrent load 25/50/100 not load-tested in this agent run | Track for Phase 13 hardening on dedicated load window |

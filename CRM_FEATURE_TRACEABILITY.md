@@ -16,12 +16,12 @@
 | REQ-C01 | Customer 360 workspace links | 3 | Done | Automystics CRM workspace card |
 | REQ-P01 / REQ-Q01 | Pipeline + Quotation workflow | 4 | Done | Sales Stages; Opp CF; Quotation/Contract WF; expiry notify; conversion guards |
 | REQ-J01–J02 | Project lifecycle + Task gates/deps/templates | 5 | Done | SO→Project; lifecycle WF; FS deps + cycles; industry templates; milestones API |
-| REQ-R02 | Timesheet WF | 6 | Planned | |
-| REQ-R01 | Resource Allocation | 6 | Planned | |
-| REQ-F01–F03 | Budget / PO / billing | 7 | Planned | |
-| REQ-O01 | Customer portal | 8 | Planned | |
-| REQ-G01–G02 | Risk / Change / SLA | 9 | Planned | |
-| REQ-B01–B02 | Dashboards | 10 | Planned | |
-| REQ-S02 / REQ-T01 | Security + tenancy | 11 | Planned | |
-| REQ-D01 | Hostinger CRM mount | 12 | Planned | |
-| — | E2E acceptance | 13 | Planned | |
+| REQ-R02 | Timesheet WF | 6 | Done | Automystics Timesheet Approval + billable flag |
+| REQ-R01 | Resource Allocation | 6 | Done | DocType + capacity/leave guards + utilization report |
+| REQ-F01–F03 | Budget / PO / billing | 7 | Done | Budget CF, variance job, MR/PO project enforce, invoice draft API |
+| REQ-O01 | Customer portal | 8 | Done | Portal APIs + Project Deliverable (cost-stripped) |
+| REQ-G01–G02 | Risk / Change / SLA | 9 | Done | Project Risk, PCR WF, Issue SLA fields/jobs |
+| REQ-B01–B02 | Dashboards | 10 | Done | Script reports + workspace + notifications |
+| REQ-S02 / REQ-T01 | Security + tenancy | 11 | Done | SECURITY_AUDIT_CRM.md + portal isolation |
+| REQ-D01 | Hostinger CRM mount | 12 | Done | deploy compose + HOSTINGER runbook |
+| — | E2E acceptance | 13 | Done (MVP) | Staging smokes; gaps in KNOWN_ISSUES |

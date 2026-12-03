@@ -1,7 +1,7 @@
 # Role Permission Matrix (CRM / PM)
 
 **Date:** 2026-12-03 (Asia/Calcutta)  
-**Status:** Phase 2 design. Native DocPerm for Sales/Projects/Accounts remain authoritative; custom roles use Role Profiles + selective Custom DocPerm in later phases.
+**Status:** Phase 11 — DocType JSON permissions ship with Resource Allocation / Risk / PCR / Deliverable; native DocPerm remain authoritative for ERPNext DocTypes. Portal isolation via `api.portal` + Customer User Permissions.
 
 Access key: `F` full · `RW` read/write · `R` read · `S` submit/approve · `-` none · `P` portal only
 

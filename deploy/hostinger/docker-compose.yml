@@ -15,6 +15,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - ./persistent/apps/hrms:/home/frappe/frappe-bench/apps/hrms
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
+      - ./persistent/apps/automystics_crm:/home/frappe/frappe-bench/apps/automystics_crm
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
       - logs:/home/frappe/frappe-bench/logs
@@ -56,6 +57,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - ./persistent/apps/hrms:/home/frappe/frappe-bench/apps/hrms
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
+      - ./persistent/apps/automystics_crm:/home/frappe/frappe-bench/apps/automystics_crm
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
       - logs:/home/frappe/frappe-bench/logs
@@ -71,6 +73,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - ./persistent/apps/hrms:/home/frappe/frappe-bench/apps/hrms
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
+      - ./persistent/apps/automystics_crm:/home/frappe/frappe-bench/apps/automystics_crm
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
       - logs:/home/frappe/frappe-bench/logs
@@ -160,6 +163,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - ./persistent/apps/hrms:/home/frappe/frappe-bench/apps/hrms
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
+      - ./persistent/apps/automystics_crm:/home/frappe/frappe-bench/apps/automystics_crm
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
       - logs:/home/frappe/frappe-bench/logs
@@ -184,6 +188,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - ./persistent/apps/hrms:/home/frappe/frappe-bench/apps/hrms
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
+      - ./persistent/apps/automystics_crm:/home/frappe/frappe-bench/apps/automystics_crm
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
       - logs:/home/frappe/frappe-bench/logs
@@ -212,6 +217,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - ./persistent/apps/hrms:/home/frappe/frappe-bench/apps/hrms
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
+      - ./persistent/apps/automystics_crm:/home/frappe/frappe-bench/apps/automystics_crm
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
       - logs:/home/frappe/frappe-bench/logs
@@ -256,6 +262,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - ./persistent/apps/hrms:/home/frappe/frappe-bench/apps/hrms
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
+      - ./persistent/apps/automystics_crm:/home/frappe/frappe-bench/apps/automystics_crm
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
       - logs:/home/frappe/frappe-bench/logs
@@ -280,6 +287,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
       - ./persistent/apps/hrms:/home/frappe/frappe-bench/apps/hrms
       - ./persistent/apps/automystics_hrms:/home/frappe/frappe-bench/apps/automystics_hrms
+      - ./persistent/apps/automystics_crm:/home/frappe/frappe-bench/apps/automystics_crm
       - ./persistent/apps/india_payroll:/home/frappe/frappe-bench/apps/india_payroll
       - ./persistent/ensure-hrms.sh:/usr/local/bin/ensure-hrms.sh:ro
       - logs:/home/frappe/frappe-bench/logs

@@ -50,6 +50,15 @@
 
 `sales_order` (required); `project_template` (optional Link name).
 
-## Later phases
+## Phase 7 — Billing
 
-Portal project status, billing helpers — documented when added.
+| Method | Auth | Purpose |
+|---|---|---|
+| `automystics_crm.api.billing.create_project_invoice_draft` | Finance/Accounts | Draft SI from Project/SO; **amount required** (never invented) |
+
+## Phase 8 — Portal
+
+| Method | Auth | Purpose |
+|---|---|---|
+| `automystics_crm.api.portal.get_my_projects` | Portal user | Customer-scoped project list |
+| `automystics_crm.api.portal.get_project_portal_view` | Portal user | Milestones/deliverables/issues/quotations — **no cost fields** |
