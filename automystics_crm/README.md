@@ -31,4 +31,11 @@ See repository root `CRM_PROJECT_PROGRESS.md`. Phase 2 delivers scaffold + desig
 
 ## Desk
 
-After migrate: **Automystics CRM** workspace (`/desk` / Awesomebar) with shortcuts to native Lead, Opportunity, Customer, Quotation, Project, Task, Timesheet, Issue, Campaign, Contract.
+After migrate:
+
+| Workspace | Route | Focus |
+|---|---|---|
+| **Automystics CRM** | `/desk/automystics-crm` | Lead, Opportunity, Quotation, Sales Order, Contract, Campaign |
+| **Project Management** | `/desk/project-management` | Project, Task, Timesheet, Resource Allocation, Risk, PCR, Deliverable |
+
+Apps screen tile: **CRM & Project Management** (one tile per app in Frappe). Dock rail lists **CRM** and **Project Management**. Operator guide: `PROJECT_MANAGEMENT_GUIDE.md`.
