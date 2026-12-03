@@ -1,7 +1,7 @@
 # CRM + Project Management Progress
 
 **Updated:** 2026-12-03 (Asia/Calcutta)  
-**Branch:** `cursor/crm-project-architecture-6d7e`
+**Branch:** `main` (CRM merged via PR #10); post-merge smoke docs on `cursor/crm-post-merge-smoke-6d7e`
 
 | Phase | Name | Status | Notes |
 |---|---|---|---|
@@ -21,7 +21,7 @@
 
 ## MVP closeout
 
-Scoped MVP (P0–P2 commercial + delivery spine) is implemented in `automystics_crm`. KI-01 persistent VPS mount applied 2026-12-03 (Asia/Calcutta). Remaining gaps in `CRM_PROJECT_KNOWN_ISSUES.md` (SO/Item masters thin on staging; Leave conflict requires HRMS; portal UX / load test).
+Scoped MVP (P0–P2 commercial + delivery spine) is implemented in `automystics_crm` and **merged to `main` via PR #10** (2026-12-03 Asia/Calcutta). KI-01 mount applied. Post-merge fix-all smoke (2026-12-03 Asia/Calcutta): staging Lead→Opp→Quotation→SO→Project + portal cost-strip + over-alloc **PASS**; prod CRM install + leave-conflict **PASS** (`prod_login=200`). Remaining open: KI-04 Vue rebuild, KI-05 portal UX, KI-06/07 hardening.
 
 ## New DocTypes (Phases 6–9)
 

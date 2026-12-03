@@ -62,11 +62,12 @@ def _ensure_lead_automation() -> None:
 
 
 def _ensure_pipeline() -> None:
-	from automystics_crm.setup.sales_stages import ensure_sales_stages
+	from automystics_crm.setup.sales_stages import ensure_opportunity_types, ensure_sales_stages
 	from automystics_crm.setup.workflows import ensure_workflows
 	from automystics_crm.setup.pipeline_automation import ensure_pipeline_automation
 
 	ensure_sales_stages()
+	ensure_opportunity_types()
 	ensure_workflows()
 	ensure_pipeline_automation()
 
