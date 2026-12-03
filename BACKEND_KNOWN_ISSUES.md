@@ -21,3 +21,7 @@
 | K15 | Info | Staging has no public DNS | Internal site name only |
 | K16 | Low | Prom/Grafana absent | Stage 2 |
 | K17 | Low | DKIM not configured | Prefer authenticated SMTP + DKIM |
+| K18 | Resolved | Tax Regime Selector ESM SyntaxError | esbuild IIFE bundle via ensure-hrms |
+| K19 | Resolved | Missing HRMS page-island assets | Built + mounted shared page-island volume |
+| K20 | Resolved | Truncated assets.json dropped hrms.bundle.js | rebuild/restore assets.json.full + redis flush |
+| K21 | Resolved | Leave/Payroll blocked by missing masters | ensure_site_masters seeds Holiday/Leave/SSA/Payroll Period |

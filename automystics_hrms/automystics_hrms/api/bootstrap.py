@@ -21,6 +21,20 @@ def _demo_seed_allowed() -> bool:
 
 
 @frappe.whitelist()
+def ensure_site_masters() -> dict:
+	"""Ensure Holiday List, Leave Period/Allocations, Shift and Salary masters.
+
+	Safe for production. Requires System Manager / HR Admin / Super Admin.
+	"""
+	roles = set(frappe.get_roles())
+	if not roles.intersection({"System Manager", "HR Admin", "Payroll Admin", "Super Admin"}):
+		frappe.throw(_("Only HR/System managers may ensure site masters."), frappe.PermissionError)
+	from automystics_hrms.setup.site_masters import ensure_site_masters as _ensure
+
+	return _ensure()
+
+
+@frappe.whitelist()
 def seed_demo_data() -> dict:
 	"""Create company, org masters, sample employees, and HQ geofence (idempotent).
 

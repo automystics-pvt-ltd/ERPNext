@@ -256,7 +256,6 @@ if [ -d apps/automystics_hrms ]; then
   fi
 fi
 
-
 if [ -d apps/automystics_crm ]; then
   ./env/bin/pip install -e apps/automystics_crm --quiet || ./env/bin/pip install -e apps/automystics_crm
   grep -qxF automystics_crm sites/apps.txt || echo automystics_crm >> sites/apps.txt
