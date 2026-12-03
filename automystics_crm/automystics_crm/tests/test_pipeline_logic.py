@@ -44,6 +44,12 @@ class TestSalesStagesConstants(unittest.TestCase):
 		self.assertEqual(DEFAULT_SALES_STAGES[-1], "Closed Lost")
 		self.assertEqual(len(DEFAULT_SALES_STAGES), 8)
 
+	def test_default_opportunity_types(self) -> None:
+		from automystics_crm.setup.sales_stages import DEFAULT_OPPORTUNITY_TYPES
+
+		self.assertIn("Sales", DEFAULT_OPPORTUNITY_TYPES)
+		self.assertGreaterEqual(len(DEFAULT_OPPORTUNITY_TYPES), 1)
+
 
 class TestDiscountThreshold(unittest.TestCase):
 	def test_threshold_constant(self) -> None:
