@@ -13,13 +13,30 @@ from automystics_crm.setup.print_formats_accounts import ensure_accounts_print_f
 
 def ensure_accounts_selling() -> None:
 	"""Idempotent Accounts/Selling enablement for Automystics commercial docs."""
-	_ensure_proforma_custom_fields()
-	_ensure_sales_invoice_payment_fields()
-	_ensure_letter_heads_from_company_logo()
-	_ensure_email_templates()
-	ensure_accounts_print_formats()
-	_ensure_proforma_settings()
-	_ensure_property_setters()
+	steps = (
+		_ensure_proforma_custom_fields,
+		_ensure_sales_invoice_payment_fields,
+		_ensure_letter_heads_from_company_logo,
+		_ensure_email_templates,
+		ensure_accounts_print_formats,
+		_ensure_proforma_settings,
+		_ensure_property_setters,
+		_ensure_commercial_domains,
+		_ensure_payment_terms_and_tc,
+		_ensure_mode_of_payment_accounts,
+		_ensure_accounts_settings,
+		_ensure_proforma_permissions,
+		_ensure_default_print_formats,
+		_ensure_fiscal_year_defaults,
+		_ensure_commercial_workspaces_visible,
+		_ensure_commercial_modules_unblocked,
+		_ensure_module_profile,
+	)
+	for step in steps:
+		try:
+			step()
+		except Exception:
+			frappe.log_error(title=f"automystics_crm ensure_accounts_selling: {step.__name__}")
 
 
 def _ensure_proforma_settings() -> None:
@@ -271,3 +288,347 @@ def _ensure_property_setters() -> None:
 	"""Hint default email templates on Quotation / SI where Property Setter helps Desk UX."""
 	# Soft defaults only — do not force print formats over user choices.
 	_ = cint  # keep import used for future size checks
+
+
+COMMERCIAL_MODULES = {
+	"Selling",
+	"Accounts",
+	"CRM",
+	"Automystics CRM",
+	"Projects",
+	"Stock",
+	"Buying",
+	"Portal",
+	"Contacts",
+	"Printing",
+}
+
+COMMERCIAL_ROLES = {
+	"System Manager",
+	"Sales Manager",
+	"Sales User",
+	"Accounts Manager",
+	"Accounts User",
+	"CRM Admin",
+	"Business Owner",
+	"Projects Manager",
+}
+
+
+def _ensure_commercial_domains() -> None:
+	"""Activate ERPNext domains so Selling / Accounts / Services surfaces stay available."""
+	if not frappe.db.exists("DocType", "Domain Settings"):
+		return
+	for domain in ("Services", "Distribution", "Retail", "Manufacturing"):
+		if not frappe.db.exists("Domain", domain):
+			frappe.get_doc({"doctype": "Domain", "domain": domain}).insert(ignore_permissions=True)
+	ds = frappe.get_single("Domain Settings")
+	have = {d.domain for d in ds.active_domains}
+	changed = False
+	for domain in ("Services", "Distribution", "Retail"):
+		if domain not in have:
+			ds.append("active_domains", {"domain": domain})
+			changed = True
+	if changed:
+		ds.save(ignore_permissions=True)
+
+
+def _ensure_payment_terms_and_tc() -> None:
+	"""Seed Payment Terms Templates + Terms and Conditions used on Quotation / SI."""
+	if frappe.db.exists("DocType", "Payment Term") and frappe.db.exists("DocType", "Payment Terms Template"):
+		terms = [
+			("Net 7", 7, 100),
+			("Net 15", 15, 100),
+			("Net 30", 30, 100),
+		]
+		for term_name, days, invoice_portion in terms:
+			if not frappe.db.exists("Payment Term", term_name):
+				frappe.get_doc(
+					{
+						"doctype": "Payment Term",
+						"payment_term_name": term_name,
+						"invoice_portion": invoice_portion,
+						"due_date_based_on": "Day(s) after invoice date",
+						"credit_days": days,
+					}
+				).insert(ignore_permissions=True)
+			tpl = term_name
+			if not frappe.db.exists("Payment Terms Template", tpl):
+				frappe.get_doc(
+					{
+						"doctype": "Payment Terms Template",
+						"template_name": tpl,
+						"allocate_payment_based_on_payment_terms": 1,
+						"terms": [
+							{
+								"payment_term": term_name,
+								"invoice_portion": invoice_portion,
+								"due_date_based_on": "Day(s) after invoice date",
+								"credit_days": days,
+							}
+						],
+					}
+				).insert(ignore_permissions=True)
+		# 50% advance template
+		if not frappe.db.exists("Payment Term", "Advance 50%"):
+			frappe.get_doc(
+				{
+					"doctype": "Payment Term",
+					"payment_term_name": "Advance 50%",
+					"invoice_portion": 50,
+					"due_date_based_on": "Day(s) after invoice date",
+					"credit_days": 0,
+				}
+			).insert(ignore_permissions=True)
+		if not frappe.db.exists("Payment Term", "Balance 50% on delivery"):
+			frappe.get_doc(
+				{
+					"doctype": "Payment Term",
+					"payment_term_name": "Balance 50% on delivery",
+					"invoice_portion": 50,
+					"due_date_based_on": "Day(s) after invoice date",
+					"credit_days": 15,
+				}
+			).insert(ignore_permissions=True)
+		if not frappe.db.exists("Payment Terms Template", "Advance 50 / Balance 50"):
+			frappe.get_doc(
+				{
+					"doctype": "Payment Terms Template",
+					"template_name": "Advance 50 / Balance 50",
+					"allocate_payment_based_on_payment_terms": 1,
+					"terms": [
+						{
+							"payment_term": "Advance 50%",
+							"invoice_portion": 50,
+							"due_date_based_on": "Day(s) after invoice date",
+							"credit_days": 0,
+						},
+						{
+							"payment_term": "Balance 50% on delivery",
+							"invoice_portion": 50,
+							"due_date_based_on": "Day(s) after invoice date",
+							"credit_days": 15,
+						},
+					],
+				}
+			).insert(ignore_permissions=True)
+
+	if frappe.db.exists("DocType", "Terms and Conditions"):
+		tc_name = "Automystics Standard Terms"
+		if not frappe.db.exists("Terms and Conditions", tc_name):
+			frappe.get_doc(
+				{
+					"doctype": "Terms and Conditions",
+					"title": tc_name,
+					"selling": 1,
+					"buying": 0,
+					"terms": (
+						"<ol>"
+						"<li>Prices are in the document currency unless stated otherwise.</li>"
+						"<li>Payment as per Payment Terms on this document.</li>"
+						"<li>A Proforma Invoice is a commercial document only and is not a Tax Invoice.</li>"
+						"<li>Delivery timelines are indicative and subject to confirmation.</li>"
+						"<li>Taxes extra as applicable.</li>"
+						"</ol>"
+					),
+				}
+			).insert(ignore_permissions=True)
+
+
+def _ensure_mode_of_payment_accounts() -> None:
+	"""Ensure Mode of Payment rows have company default accounts (Cash / Bank)."""
+	if not frappe.db.exists("DocType", "Mode of Payment"):
+		return
+	for company in frappe.get_all("Company", fields=["name", "default_cash_account", "default_bank_account"]):
+		cash = company.default_cash_account
+		bank = company.default_bank_account
+		for mop_name, account in (
+			("Cash", cash),
+			("Cheque", bank),
+			("Wire Transfer", bank),
+			("Bank Draft", bank),
+			("Credit Card", bank),
+		):
+			if not account or not frappe.db.exists("Mode of Payment", mop_name):
+				continue
+			mop = frappe.get_doc("Mode of Payment", mop_name)
+			mop.enabled = 1
+			have = {r.company: r for r in mop.accounts}
+			if company.name in have:
+				have[company.name].default_account = account
+			else:
+				mop.append(
+					"accounts",
+					{"company": company.name, "default_account": account},
+				)
+			mop.save(ignore_permissions=True)
+
+
+def _ensure_proforma_permissions() -> None:
+	"""Extend Proforma Invoice permissions beyond Sales User/Manager."""
+	if not frappe.db.exists("DocType", "Proforma Invoice"):
+		return
+	roles = ("Accounts Manager", "Accounts User", "System Manager", "CRM Admin", "Business Owner")
+	for role in roles:
+		if not frappe.db.exists("Role", role):
+			continue
+		exists = frappe.db.exists(
+			"Custom DocPerm",
+			{"parent": "Proforma Invoice", "role": role, "permlevel": 0},
+		) or frappe.db.exists(
+			"DocPerm",
+			{"parent": "Proforma Invoice", "role": role, "permlevel": 0},
+		)
+		if exists:
+			continue
+		frappe.get_doc(
+			{
+				"doctype": "Custom DocPerm",
+				"parent": "Proforma Invoice",
+				"parenttype": "DocType",
+				"parentfield": "permissions",
+				"role": role,
+				"read": 1,
+				"write": 1,
+				"create": 1,
+				"submit": 1,
+				"cancel": 1,
+				"amend": 0,
+				"print": 1,
+				"email": 1,
+				"report": 1,
+				"share": 1,
+			}
+		).insert(ignore_permissions=True)
+	frappe.clear_cache(doctype="Proforma Invoice")
+
+
+def _ensure_default_print_formats() -> None:
+	"""Set Automystics branded formats as DocType defaults when present."""
+	mapping = {
+		"Quotation": "Automystics Quotation",
+		"Sales Invoice": "Automystics Sales Invoice",
+		"Payment Entry": "Automystics Payment Receipt",
+		"Sales Order": "Automystics Proforma Invoice",
+	}
+	for doctype, pf in mapping.items():
+		if not frappe.db.exists("DocType", doctype) or not frappe.db.exists("Print Format", pf):
+			continue
+		name = f"{doctype}-main-default_print_format"
+		if frappe.db.exists("Property Setter", name):
+			frappe.db.set_value("Property Setter", name, "value", pf)
+			continue
+		frappe.get_doc(
+			{
+				"doctype": "Property Setter",
+				"doctype_or_field": "DocType",
+				"doc_type": doctype,
+				"property": "default_print_format",
+				"property_type": "Data",
+				"value": pf,
+				"name": name,
+			}
+		).insert(ignore_permissions=True)
+
+
+def _ensure_fiscal_year_defaults() -> None:
+	"""Ensure the active Fiscal Year covering today is linked to the default company."""
+	today = frappe.utils.getdate()
+	fy = frappe.db.sql(
+		"""
+		select name from `tabFiscal Year`
+		where disabled=0 and %s between year_start_date and year_end_date
+		limit 1
+		""",
+		(today,),
+	)
+	if not fy:
+		return
+	fy_name = fy[0][0]
+	company = None
+	if frappe.db.exists("DocType", "Global Defaults"):
+		company = frappe.db.get_single_value("Global Defaults", "default_company")
+	if not company:
+		company = frappe.db.get_value("Company", {}, "name")
+	if company and frappe.db.exists("Fiscal Year", fy_name):
+		doc = frappe.get_doc("Fiscal Year", fy_name)
+		if hasattr(doc, "companies") and not any(c.company == company for c in doc.companies):
+			doc.append("companies", {"company": company})
+			doc.save(ignore_permissions=True)
+
+
+def _ensure_accounts_settings() -> None:
+	"""Sensible Accounts Settings for payment schedule / tax template fetch."""
+	if not frappe.db.exists("DocType", "Accounts Settings"):
+		return
+	updates = {}
+	meta = frappe.get_meta("Accounts Settings")
+	for field, value in (
+		("automatically_fetch_payment_terms", 1),
+		("show_payment_schedule_in_print", 1),
+		("add_taxes_from_taxes_and_charges_template", 1),
+		("add_taxes_from_item_tax_template", 1),
+		("auto_reconcile_payments", 1),
+	):
+		if meta.has_field(field):
+			updates[field] = value
+	for field, value in updates.items():
+		frappe.db.set_single_value("Accounts Settings", field, value)
+
+
+def _ensure_commercial_workspaces_visible() -> None:
+	for name in ("Accounting", "Selling", "CRM", "Automystics CRM", "Project Management"):
+		if not frappe.db.exists("Workspace", name):
+			continue
+		frappe.db.set_value("Workspace", name, {"public": 1, "is_hidden": 0})
+
+
+def _ensure_commercial_modules_unblocked() -> None:
+	"""Remove Block Module rows that hide Selling/Accounts/CRM/Automystics for commercial roles."""
+	users = set()
+	for role in COMMERCIAL_ROLES:
+		if not frappe.db.exists("Role", role):
+			continue
+		users.update(
+			frappe.get_all(
+				"Has Role",
+				filters={"role": role, "parenttype": "User"},
+				pluck="parent",
+			)
+		)
+	for user in users:
+		if user in ("Guest", "Administrator"):
+			# Administrator has no block list usually; still clean Guest skip
+			if user == "Guest":
+				continue
+		blocked = frappe.get_all(
+			"Block Module",
+			filters={"parent": user, "parenttype": "User", "module": ["in", list(COMMERCIAL_MODULES)]},
+			pluck="name",
+		)
+		for row_name in blocked:
+			frappe.delete_doc("Block Module", row_name, force=1, ignore_permissions=True)
+		if blocked:
+			frappe.clear_cache(user=user)
+
+
+def _ensure_module_profile() -> None:
+	"""Module Profile so new commercial users keep Accounts/Selling/CRM visible."""
+	if not frappe.db.exists("DocType", "Module Profile"):
+		return
+	name = "Automystics Commercial"
+	# Module Profile in Frappe stores block_modules (modules to hide), not allow-list.
+	# Create empty block list = all modules visible for assigned users.
+	if frappe.db.exists("Module Profile", name):
+		doc = frappe.get_doc("Module Profile", name)
+		# Remove commercial modules from block list if present
+		keep = [b for b in doc.block_modules if b.module not in COMMERCIAL_MODULES]
+		if len(keep) != len(doc.block_modules):
+			doc.set("block_modules", [])
+			for b in keep:
+				doc.append("block_modules", {"module": b.module})
+			doc.save(ignore_permissions=True)
+		return
+	frappe.get_doc({"doctype": "Module Profile", "module_profile_name": name, "block_modules": []}).insert(
+		ignore_permissions=True
+	)

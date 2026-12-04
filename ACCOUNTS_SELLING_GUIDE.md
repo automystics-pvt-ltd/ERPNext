@@ -1,7 +1,25 @@
 # Accounts & Selling Guide (erp360)
 
-**Updated:** 2026-12-03 (Asia/Calcutta)  
+**Updated:** 2026-12-04 (Asia/Calcutta)  
 **Stack:** Frappe 16.62 · ERPNext 16.61 · `automystics_crm` extensions (no parallel Accounts app)
+
+## Module configuration (idempotent)
+
+`ensure_accounts_selling()` (on install / migrate) configures:
+
+| Area | What is set |
+|---|---|
+| Domains | Activate **Services**, **Distribution**, **Retail** (create Domain rows if missing) |
+| Modules | Unblock Selling / Accounts / CRM / Automystics CRM / Projects / Stock / Buying / Portal / Contacts / Printing for users with commercial roles |
+| Module Profile | **Automystics Commercial** (commercial modules not blocked) |
+| Payment Terms | Net 7 / 15 / 30 + Advance 50 / Balance 50 templates |
+| Terms | **Automystics Standard Terms** (selling) |
+| Mode of Payment | Cash → default cash A/c; Cheque / Wire / Bank Draft / Credit Card → default bank A/c |
+| Accounts Settings | Auto-fetch payment terms, show schedule in print, pull tax templates, auto-reconcile |
+| Proforma | Enabled; Accounts Manager/User + CRM Admin + Business Owner DocPerms |
+| Print defaults | Automystics Quotation / SI / Payment Receipt / Proforma as DocType defaults |
+| Workspaces | Accounting, Selling, CRM, Automystics CRM, Project Management public + visible |
+| Fiscal Year | Active FY linked to default company |
 
 ## Audit summary (AVAILABLE vs gap closed)
 
