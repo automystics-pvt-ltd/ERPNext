@@ -1,0 +1,63 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2026-12-03 00:00:00.000000",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company"
+  },
+  {
+   "fieldname": "from_date",
+   "label": "From Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "to_date",
+   "label": "To Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "invoice_status",
+   "label": "Invoice Status",
+   "fieldtype": "Select",
+   "options": "\nUnpaid\nPartly Paid\nPaid\nOverdue"
+  },
+  {
+   "fieldname": "payment_status",
+   "label": "Payment Filter",
+   "fieldtype": "Select",
+   "options": "\nUnallocated"
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2026-12-03 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Automystics CRM",
+ "name": "Customer Account Statement",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Sales Invoice",
+ "report_name": "Customer Account Statement",
+ "report_type": "Script Report",
+ "roles": [
+  {"role": "Accounts Manager"},
+  {"role": "Accounts User"},
+  {"role": "Sales Manager"},
+  {"role": "CRM Admin"},
+  {"role": "System Manager"}
+ ]
+}

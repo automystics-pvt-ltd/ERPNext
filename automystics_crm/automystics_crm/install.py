@@ -19,6 +19,7 @@ def after_install() -> None:
 	_ensure_pipeline()
 	_ensure_project_planning()
 	_ensure_extended()
+	_ensure_accounts_selling()
 	_ensure_workspace()
 	frappe.clear_cache()
 
@@ -31,6 +32,7 @@ def after_migrate() -> None:
 	_ensure_pipeline()
 	_ensure_project_planning()
 	_ensure_extended()
+	_ensure_accounts_selling()
 	_ensure_workspace()
 
 
@@ -84,6 +86,12 @@ def _ensure_extended() -> None:
 
 	ensure_extended_workflows()
 	ensure_governance_automation()
+
+
+def _ensure_accounts_selling() -> None:
+	from automystics_crm.setup.accounts_selling import ensure_accounts_selling
+
+	ensure_accounts_selling()
 
 
 def ensure_roles() -> None:

@@ -47,6 +47,9 @@ def ensure_crm_workspace() -> str:
 			{"label": "Contact", "link_to": "Contact", "type": "DocType", "doc_view": "List"},
 			{"label": "Quotation", "link_to": "Quotation", "type": "DocType", "doc_view": "List"},
 			{"label": "Sales Order", "link_to": "Sales Order", "type": "DocType", "doc_view": "List"},
+			{"label": "Proforma Invoice", "link_to": "Proforma Invoice", "type": "DocType", "doc_view": "List"},
+			{"label": "Sales Invoice", "link_to": "Sales Invoice", "type": "DocType", "doc_view": "List"},
+			{"label": "Payment Entry", "link_to": "Payment Entry", "type": "DocType", "doc_view": "List"},
 			{"label": "Contract", "link_to": "Contract", "type": "DocType", "doc_view": "List"},
 			{"label": "Campaign", "link_to": "Campaign", "type": "DocType", "doc_view": "List"},
 			{"label": "Project Management", "url": "/desk/project-management", "type": "URL"},
@@ -68,6 +71,10 @@ def ensure_crm_workspace() -> str:
 			["Quotation", "Sales Order", "Contract", "Sales Invoice", "Payment Entry"],
 		),
 		(
+			"Billing & Receivables",
+			["Proforma Invoice", "Sales Invoice", "Payment Entry", "Payment Terms Template", "Mode of Payment"],
+		),
+		(
 			"Handoff to Delivery",
 			["Sales Order", "Project", "Project Template"],
 		),
@@ -77,6 +84,8 @@ def ensure_crm_workspace() -> str:
 		"Sales Pipeline Analytics",
 		"Opportunity Summary by Sales Stage",
 		"Accounts Receivable",
+		"Customer Account Statement",
+		"Customer Ledger Summary",
 		"Campaign ROI",
 	]
 	return _insert_workspace(
