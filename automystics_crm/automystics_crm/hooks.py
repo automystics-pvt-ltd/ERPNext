@@ -55,6 +55,13 @@ doc_events = {
 	"Contract": {
 		"validate": "automystics_crm.overrides.contract.validate",
 	},
+	"Company": {
+		"validate": "automystics_crm.overrides.company.validate",
+		"on_update": "automystics_crm.overrides.company.on_update",
+	},
+	"Sales Invoice": {
+		"validate": "automystics_crm.api.accounts.refresh_sales_invoice_payment_fields",
+	},
 	"Project": {
 		"validate": "automystics_crm.overrides.project.validate",
 		"on_update": "automystics_crm.overrides.project.on_update",
