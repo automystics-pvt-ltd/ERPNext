@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fffdf5;
+  --foreground: #0b1f14;
+  --forest: #122a1a;
+  --gold: #d4af37;
+  --ivory: #fffdf5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .motion-safe-kenburns,
+  .animate-kenburns,
+  .animate-fadeUp,
+  .animate-shimmer {
+    animation: none !important;
+  }
+}
+
+.sample-badge {
+  @apply inline-flex items-center rounded-sm border border-gold/40 bg-forest-900/70 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-ivory;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-forest-950 transition hover:bg-gold-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-md border border-ivory/40 bg-transparent px-5 py-3 text-sm font-semibold text-ivory transition hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+}
+
+.btn-dark {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-forest-800 px-5 py-3 text-sm font-semibold text-ivory transition hover:bg-forest-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-600 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+.status-pill {
+  @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide;
+}
