@@ -26,6 +26,7 @@ def ensure_accounts_selling() -> None:
 		_ensure_mode_of_payment_accounts,
 		_ensure_accounts_settings,
 		_ensure_proforma_permissions,
+		_ensure_payment_entry_permissions,
 		_ensure_default_print_formats,
 		_ensure_fiscal_year_defaults,
 		_ensure_commercial_workspaces_visible,
@@ -464,43 +465,105 @@ def _ensure_mode_of_payment_accounts() -> None:
 			mop.save(ignore_permissions=True)
 
 
+def _upsert_custom_docperm(doctype: str, role: str, perms: dict) -> None:
+	"""Insert or strengthen Custom DocPerm. Frappe uses Custom DocPerm exclusively once present."""
+	if not frappe.db.exists("Role", role) or not frappe.db.exists("DocType", doctype):
+		return
+	name = frappe.db.exists("Custom DocPerm", {"parent": doctype, "role": role, "permlevel": 0})
+	payload = {
+		"read": 1,
+		"write": 1,
+		"create": 1,
+		"submit": 1,
+		"cancel": 1,
+		"amend": 0,
+		"print": 1,
+		"email": 1,
+		"report": 1,
+		"share": 1,
+		"export": 1,
+	}
+	payload.update(perms)
+	if name:
+		doc = frappe.get_doc("Custom DocPerm", name)
+		changed = False
+		for key, value in payload.items():
+			# never weaken an existing grant
+			if hasattr(doc, key) and int(getattr(doc, key) or 0) < int(value or 0):
+				setattr(doc, key, value)
+				changed = True
+			elif hasattr(doc, key) and key in ("amend",) and int(getattr(doc, key) or 0) != int(value or 0):
+				# keep amend as requested when currently unset and we want 0
+				pass
+		if changed:
+			doc.save(ignore_permissions=True)
+		return
+	row = {
+		"doctype": "Custom DocPerm",
+		"parent": doctype,
+		"parenttype": "DocType",
+		"parentfield": "permissions",
+		"role": role,
+		"permlevel": 0,
+	}
+	row.update(payload)
+	frappe.get_doc(row).insert(ignore_permissions=True)
+
+
 def _ensure_proforma_permissions() -> None:
-	"""Extend Proforma Invoice permissions beyond Sales User/Manager."""
+	"""Proforma Invoice: keep Sales + Accounts roles (Custom DocPerm replaces DocPerm)."""
 	if not frappe.db.exists("DocType", "Proforma Invoice"):
 		return
-	roles = ("Accounts Manager", "Accounts User", "System Manager", "CRM Admin", "Business Owner")
-	for role in roles:
-		if not frappe.db.exists("Role", role):
-			continue
-		exists = frappe.db.exists(
-			"Custom DocPerm",
-			{"parent": "Proforma Invoice", "role": role, "permlevel": 0},
-		) or frappe.db.exists(
-			"DocPerm",
-			{"parent": "Proforma Invoice", "role": role, "permlevel": 0},
-		)
-		if exists:
-			continue
-		frappe.get_doc(
-			{
-				"doctype": "Custom DocPerm",
-				"parent": "Proforma Invoice",
-				"parenttype": "DocType",
-				"parentfield": "permissions",
-				"role": role,
-				"read": 1,
-				"write": 1,
-				"create": 1,
-				"submit": 1,
-				"cancel": 1,
-				"amend": 0,
-				"print": 1,
-				"email": 1,
-				"report": 1,
-				"share": 1,
-			}
-		).insert(ignore_permissions=True)
+	full = {
+		"read": 1,
+		"write": 1,
+		"create": 1,
+		"submit": 1,
+		"cancel": 1,
+		"amend": 0,
+		"print": 1,
+		"email": 1,
+		"report": 1,
+		"share": 1,
+	}
+	for role in (
+		"Sales User",
+		"Sales Manager",
+		"Accounts Manager",
+		"Accounts User",
+		"System Manager",
+		"CRM Admin",
+		"Business Owner",
+	):
+		_upsert_custom_docperm("Proforma Invoice", role, full)
 	frappe.clear_cache(doctype="Proforma Invoice")
+
+
+def _ensure_payment_entry_permissions() -> None:
+	"""Payment Entry had Custom DocPerm only for Finance Manager — Accounts roles lost create/read."""
+	if not frappe.db.exists("DocType", "Payment Entry"):
+		return
+	full = {
+		"read": 1,
+		"write": 1,
+		"create": 1,
+		"submit": 1,
+		"cancel": 1,
+		"amend": 1,
+		"print": 1,
+		"email": 1,
+		"report": 1,
+		"share": 1,
+	}
+	for role in ("Accounts Manager", "Accounts User", "System Manager", "Finance Manager"):
+		# Finance Manager: at least read/submit; keep create if already set
+		perms = dict(full)
+		if role == "Finance Manager":
+			perms["create"] = 1
+			perms["cancel"] = 1
+			perms["amend"] = 1
+		_upsert_custom_docperm("Payment Entry", role, perms)
+	frappe.clear_cache(doctype="Payment Entry")
 
 
 def _ensure_default_print_formats() -> None:
