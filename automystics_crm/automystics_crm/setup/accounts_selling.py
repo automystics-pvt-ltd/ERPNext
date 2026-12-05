@@ -27,9 +27,12 @@ def ensure_accounts_selling() -> None:
 		_ensure_accounts_settings,
 		_ensure_proforma_permissions,
 		_ensure_payment_entry_permissions,
+		_ensure_quotation_permissions,
+		_ensure_sales_order_permissions,
 		_ensure_default_print_formats,
 		_ensure_fiscal_year_defaults,
 		_ensure_commercial_workspaces_visible,
+		_ensure_selling_workspace_shortcuts,
 		_ensure_commercial_modules_unblocked,
 		_ensure_module_profile,
 	)
@@ -564,6 +567,138 @@ def _ensure_payment_entry_permissions() -> None:
 			perms["amend"] = 1
 		_upsert_custom_docperm("Payment Entry", role, perms)
 	frappe.clear_cache(doctype="Payment Entry")
+
+
+def _selling_full_perms() -> dict:
+	return {
+		"read": 1,
+		"write": 1,
+		"create": 1,
+		"submit": 1,
+		"cancel": 1,
+		"amend": 1,
+		"print": 1,
+		"email": 1,
+		"report": 1,
+		"share": 1,
+		"export": 1,
+	}
+
+
+def _ensure_quotation_permissions() -> None:
+	"""Quotation is Sales-only by default — Accounts cannot see it in Awesome Bar / Desk."""
+	if not frappe.db.exists("DocType", "Quotation"):
+		return
+	full = _selling_full_perms()
+	# Must restate Sales/Maintenance when introducing Custom DocPerm (replaces DocPerm).
+	for role in (
+		"Sales User",
+		"Sales Manager",
+		"Maintenance User",
+		"Maintenance Manager",
+		"Accounts Manager",
+		"Accounts User",
+		"System Manager",
+		"CRM Admin",
+		"Business Owner",
+	):
+		_upsert_custom_docperm("Quotation", role, full)
+	frappe.clear_cache(doctype="Quotation")
+
+
+def _ensure_sales_order_permissions() -> None:
+	"""Accounts User only had SO read; commercial spine needs create/submit for Accounts too."""
+	if not frappe.db.exists("DocType", "Sales Order"):
+		return
+	full = _selling_full_perms()
+	for role in (
+		"Sales User",
+		"Sales Manager",
+		"Maintenance User",
+		"Accounts Manager",
+		"Accounts User",
+		"Stock User",
+		"System Manager",
+		"CRM Admin",
+		"Business Owner",
+	):
+		perms = dict(full)
+		# Stock User: keep read-focused unless already stronger
+		if role == "Stock User":
+			perms = {
+				"read": 1,
+				"write": 0,
+				"create": 0,
+				"submit": 0,
+				"cancel": 0,
+				"amend": 0,
+				"print": 1,
+				"email": 1,
+				"report": 1,
+				"share": 0,
+				"export": 1,
+			}
+		_upsert_custom_docperm("Sales Order", role, perms)
+	frappe.clear_cache(doctype="Sales Order")
+
+
+def _ensure_selling_workspace_shortcuts() -> None:
+	"""Selling workspace lost DocType shortcuts (only reports left) — restore Quotation entry points."""
+	if not frappe.db.exists("Workspace", "Selling"):
+		return
+	ws = frappe.get_doc("Workspace", "Selling")
+	wanted = (
+		("Quotation", "ol-offer", "blue"),
+		("Sales Order", "stock", "green"),
+		("Customer", "user", "orange"),
+		("Sales Invoice", "file", "red"),
+		("Proforma Invoice", "file", "purple"),
+	)
+	existing = {
+		(getattr(s, "link_to", None) or getattr(s, "label", None))
+		for s in (ws.shortcuts or [])
+		if getattr(s, "type", None) == "DocType"
+	}
+	changed = False
+	for link_to, icon, color in wanted:
+		if not frappe.db.exists("DocType", link_to):
+			continue
+		if link_to in existing:
+			continue
+		ws.append(
+			"shortcuts",
+			{
+				"type": "DocType",
+				"label": link_to,
+				"link_to": link_to,
+				"icon": icon,
+				"color": color,
+			},
+		)
+		changed = True
+	# Ensure a Link row for Quotation under Documents if missing
+	has_quotation_link = any(
+		getattr(l, "link_to", None) == "Quotation" and getattr(l, "link_type", None) == "DocType"
+		for l in (ws.links or [])
+	)
+	if not has_quotation_link and frappe.db.exists("DocType", "Quotation"):
+		# Prefer inserting after a Card Break named Documents / Sales if present
+		ws.append(
+			"links",
+			{
+				"type": "Link",
+				"label": "Quotation",
+				"link_type": "DocType",
+				"link_to": "Quotation",
+				"onboard": 1,
+			},
+		)
+		changed = True
+	if changed:
+		ws.flags.ignore_links = True
+		ws.flags.ignore_validate = True
+		ws.save(ignore_permissions=True)
+		frappe.clear_cache(doctype="Workspace")
 
 
 def _ensure_default_print_formats() -> None:
